@@ -41,9 +41,6 @@
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
   th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #eee; vertical-align: top; }
   th { color: var(--muted); font-size: 12px; text-transform: uppercase; }
-  .ultimos { list-style: none; margin: 0; padding: 0; }
-  .ultimos li { display: flex; justify-content: space-between; gap: 10px; padding: 10px 2px; border-bottom: 1px solid #eee; font-size: 14px; }
-  .ultimos li:last-child { border-bottom: none; }
   .muted { color: var(--muted); font-size: 13px; }
   footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 16px 30px; }
   @media (max-width: 600px) {
@@ -176,13 +173,6 @@
       <p id="okForm" class="ok-msg"></p>
       <p id="zapContrato"></p>
     </div>
-  </div>
-
-  <!-- ÚLTIMOS CONTRATOS -->
-  <div class="card">
-    <h2>Últimos contratos</h2>
-    <ul id="listaUltimos" class="ultimos"></ul>
-    <p id="ultimosVazio" class="muted" style="display:none">Nenhum contrato encontrado.</p>
   </div>
 </main>
 
@@ -546,47 +536,6 @@ function executarBusca() {
   });
 }
 
-function carregarUltimos() {
-  $('ultimosVazio').style.display = 'block';
-  $('ultimosVazio').textContent = 'Carregando últimos contratos...';
-  chamarBackend('listarContratos', { limite: 5 }).then(function (resp) {
-    var ul = $('listaUltimos');
-    ul.innerHTML = '';
-    if (!resp.ok || !resp.resultados.length) { $('ultimosVazio').style.display = 'block'; $('ultimosVazio').textContent = 'Nenhum contrato encontrado.'; return; }
-    $('ultimosVazio').style.display = 'none';
-    resp.resultados.forEach(function (c) {
-      var li = document.createElement('li');
-      var esq = document.createElement('span');
-      esq.textContent = '#' + String(c.numero).padStart(6, '0') + ' — ' + c.vendedor + ' • ' + c.produto.replace(/^\d+ - /, '').replace(/ - Disponível$/, '');
-      var dir = document.createElement('strong');
-      dir.textContent = formatarMoeda(c.valor);
-      li.appendChild(esq);
-      li.appendChild(dir);
-      var aVer = document.createElement('a');
-      aVer.href = linkContrato_(c.numero, c.token);
-      aVer.target = '_blank';
-      aVer.rel = 'noopener';
-      aVer.textContent = 'Ver';
-      aVer.style.marginLeft = '10px';
-      li.appendChild(aVer);
-      var aZap = document.createElement('a');
-      aZap.href = urlZapReenvio_(c);
-      aZap.target = '_blank';
-      aZap.rel = 'noopener';
-      aZap.textContent = 'Reenviar';
-      aZap.style.fontWeight = 'bold';
-      aZap.style.marginLeft = '10px';
-      li.appendChild(aZap);
-      var aEd = document.createElement('a');
-      aEd.href = '#';
-      aEd.textContent = 'Editar';
-      aEd.style.marginLeft = '10px';
-      aEd.addEventListener('click', function (e) { e.preventDefault(); carregarParaEditar(c); });
-      li.appendChild(aEd);
-      ul.appendChild(li);
-    });
-  }).catch(function () { $('ultimosVazio').style.display = 'block'; });
-}
 
 function gerarContrato() {
   mostrarErro(''); mostrarOk('');
@@ -634,7 +583,6 @@ function gerarContrato() {
       cancelarEdicao();
       mostrarOk('Contrato nº ' + resp.numero + ' atualizado com sucesso!');
       $('zapContrato').innerHTML = zapHtml;
-      carregarUltimos();
     }).catch(function (err) {
       mostrarErro(err.message);
     }).finally(function () {
@@ -685,8 +633,7 @@ function gerarContrato() {
     // Limpa o produto para o próximo contrato; mantém o vendedor.
     $('prodNome').value = ''; $('prodMarca').value = ''; $('prodCor').value = ''; $('prodAcessorios').value = '';
     $('contratoValor').value = '';
-    carregarUltimos();
-  }).catch(function (err) {
+    }).catch(function (err) {
     mostrarErro(err.message);
   }).finally(function () {
     btn.disabled = false;
@@ -771,7 +718,6 @@ function init() {
   document.addEventListener('click', function (e) {
     if (!$('listaVendedores').contains(e.target) && e.target !== $('vendNome')) $('listaVendedores').style.display = 'none';
   });
-  carregarUltimos();
 }
 
 if (typeof document !== 'undefined' && document.getElementById) init();
