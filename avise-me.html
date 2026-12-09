@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avise-me quando chegar — Mercado Musical</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f5f5f5;
+    color: #1a1a1a;
+    line-height: 1.55;
+  }
+  header {
+    background: #FED42A;
+    padding: 30px 20px 26px;
+    text-align: center;
+  }
+  header h1 { font-size: 27px; font-weight: 800; color: #000; line-height: 1.2; }
+  header p { margin-top: 8px; font-size: 15px; color: #000; }
+  main { max-width: 640px; margin: 0 auto; padding: 20px 16px 32px; }
+  section {
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  h2 { font-size: 18px; font-weight: 800; margin-bottom: 14px; }
+  label.campo { display: block; margin-bottom: 16px; position: relative; }
+  label.campo > span {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  label.campo small {
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    color: #555;
+    margin-top: 5px;
+  }
+  input[type="text"], input[type="tel"], select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+    background: #fff;
+    color: #1a1a1a;
+  }
+  button {
+    width: 100%;
+    padding: 16px;
+    background: #FED42A;
+    color: #000;
+    border: 2px solid #000;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  button:disabled { opacity: 0.6; cursor: wait; }
+  button.secundario {
+    background: #fff;
+    border: 1px solid #000;
+    font-size: 15px;
+    padding: 12px;
+    margin-top: 12px;
+  }
+  .erro {
+    background: #fdecea;
+    border: 1px solid #e57373;
+    color: #7f1d1d;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+  .erro a { color: #7f1d1d; font-weight: 700; }
+  .sucesso-icone { font-size: 40px; text-align: center; margin-bottom: 8px; }
+  #secao-sucesso h2 { text-align: center; }
+  #secao-sucesso p { font-size: 15px; margin-bottom: 8px; text-align: center; }
+  #produto-sucesso { font-weight: 700; }
+  footer {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 16px 32px;
+    text-align: center;
+    font-size: 14px;
+    color: #555;
+  }
+  footer a { color: #1a1a1a; font-weight: 700; }
+  @media (max-width: 600px) {
+    header h1 { font-size: 23px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Avise-me quando chegar</h1>
+  <p>Não temos o que você procura agora? Deixa seu nome e WhatsApp que a gente te avisa assim que chegar.</p>
+</header>
+<main>
+  <section id="secao-form">
+    <form id="form-avise" novalidate>
+      <label class="campo">
+        <span>Seu nome</span>
+        <input type="text" id="nome" placeholder="Ex.: Maria Silva" autocomplete="name">
+      </label>
+      <label class="campo">
+        <span>WhatsApp</span>
+        <input type="tel" id="whatsapp" placeholder="Ex.: (41) 99999-9999" autocomplete="tel">
+        <small>A gente usa só para te avisar quando o produto chegar.</small>
+      </label>
+      <label class="campo">
+        <span>Qual instrumento é?</span>
+        <select id="instrumento" required>
+          <option value="" selected>Escolha...</option>
+          <option value="Guitarra">Guitarra</option>
+          <option value="Violão">Violão</option>
+          <option value="Baixo">Baixo</option>
+          <option value="Teclado">Teclado</option>
+          <option value="Bateria">Bateria</option>
+          <option value="Ukulele">Ukulele</option>
+          <option value="Pedal">Pedal</option>
+          <option value="Cavaquinho">Cavaquinho</option>
+          <option value="Violino">Violino</option>
+          <option value="Sopro">Sopro</option>
+          <option value="Amplificador">Amplificador</option>
+          <option value="Áudio">Áudio</option>
+          <option value="Outro">Outro</option>
+        </select>
+      </label>
+      <label class="campo">
+        <span>Modelo (opcional)</span>
+        <input type="text" id="modelo" placeholder="Ex.: Takamine, folk, Les Paul..." autocomplete="off">
+        <small>Pode ser a marca ou o tipo — não precisa saber o modelo de cabeça.</small>
+      </label>
+      <label class="campo">
+        <span>Cor (opcional)</span>
+        <input type="text" id="cor" placeholder="Ex.: vermelha, preta, sunburst" autocomplete="off">
+      </label>
+      <p class="erro" id="erro" hidden></p>
+      <button type="submit" id="btn-enviar">Me avisa quando chegar</button>
+    </form>
+  </section>
+  <section id="secao-sucesso" hidden>
+    <p class="sucesso-icone">🔔</p>
+    <h2>Pronto!</h2>
+    <p id="texto-sucesso">Assim que chegar a gente te avisa no WhatsApp.</p>
+    <p id="produto-sucesso"></p>
+    <button type="button" class="secundario" id="btn-outro">Avisar de outro produto</button>
+  </section>
+</main>
+<footer>
+  <p><a href="https://wa.me/554132465900">WhatsApp (41) 3246-5900</a> · Shopping Boulevard, Loja 2006, Xaxim, Curitiba</p>
+  <p>Mercado Musical — instrumentos musicais</p>
+</footer>
+<script>
+  // ==========================================================================
+  // AVISE-ME QUANDO CHEGAR — Loja Mercado Musical Curitiba (v1.1, 2026-12-09)
+  // Formulário de follow-up de produto que a loja NÃO tem no momento.
+  // O aviso vai para a planilha "Follow-up Produtos - Mercado Musical"
+  // (aba "Avisos") pelo Apps Script (Code.gs). Quando o produto chegar,
+  // o Diego avisa a Muse, que consulta a planilha e manda o WhatsApp —
+  // a notificação NÃO é automática.
+  //
+  // CAMPOS OBRIGATÓRIOS: nome, WhatsApp e instrumento (seletor).
+  // CAMPOS OPCIONAIS: modelo (texto livre — pode ser a marca, ex.:
+  // "Takamine", ou um tipo genérico, ex.: "folk") e cor (texto livre).
+  // A correspondência na hora de avisar é FLEXÍVEL (ver README):
+  // vale qualquer produto daquela marca (do instrumento certo), modelos
+  // e cores parecidos também valem.
+  //
+  // CONFIG: cole aqui a URL do Web App (/exec) depois do deploy.
+  // ?mock=1 — modo demonstração: simula o envio com sucesso, sem gravar nada.
+  // ==========================================================================
+  var CONFIG = {
+    API_URL: 'https://script.google.com/macros/s/AKfycbzgESCOFgKl_Swc7F3MvyJapo2wY-KKlg833sxfoDiY5L20cjcov784eitUYmbtONyvTA/exec' // Web App "Avise-me — Mercado Musical" (deploy 2026-12-09)
+  };
+
+  // Instrumentos do seletor (mesmos tipos do avaliador + Bateria, Ukulele,
+  // Cavaquinho, Violino, Sopro, Amplificador, Áudio e Outro).
+  var TIPOS = ['Guitarra', 'Violão', 'Baixo', 'Teclado', 'Bateria', 'Ukulele',
+    'Pedal', 'Cavaquinho', 'Violino', 'Sopro', 'Amplificador', 'Áudio', 'Outro'];
+
+  // Validação do WhatsApp — COPIADA do avaliador de usados (v21), sem mudar:
+  // aceita com ou sem máscara; tira +55 e zero de discagem antes de validar;
+  // exige 10 ou 11 dígitos (DDD + número). Devolve só os dígitos ou null.
+  function normalizarWhatsApp(texto) {
+    var d = (texto || '').replace(/\D/g, '');
+    // Código do país (+55) e zero de discagem (0): tira antes de validar,
+    // senão quem cola o número completo ("+55 41 99999-9999") toma erro.
+    if (d.length === 12 || d.length === 13) {
+      if (d.slice(0, 2) === '55') d = d.slice(2);
+      else if (d.charAt(0) === '0') d = d.slice(1);
+    } else if (d.length === 11 && d.charAt(0) === '0') {
+      d = d.slice(1);
+    }
+    if (d.length === 10 || d.length === 11) return d;
+    return null;
+  }
+
+  // Modelo e cor são OPCIONAIS (a pessoa geralmente não sabe o modelo de
+  // cabeça — escreve a marca ou um tipo genérico). Só nome, WhatsApp e
+  // instrumento bloqueiam o envio quando vazios/inválidos.
+  function validarFormulario(nome, whatsappRaw, instrumento, modelo, cor) {
+    var n = (nome || '').trim();
+    var inst = (instrumento || '').trim();
+    var mod = (modelo || '').trim();
+    var c = (cor || '').trim();
+    var w = normalizarWhatsApp(whatsappRaw);
+    if (!n) return { ok: false, erro: 'Informe seu nome.' };
+    if (!w) return { ok: false, erro: 'Informe seu WhatsApp com DDD, ex.: (41) 99999-9999.' };
+    if (TIPOS.indexOf(inst) === -1) return { ok: false, erro: 'Escolha o instrumento que você procura.' };
+    return { ok: true, nome: n, whatsapp: w, instrumento: inst, modelo: mod, cor: c };
+  }
+
+  function montarPayload(v) {
+    return { nome: v.nome, whatsapp: v.whatsapp, instrumento: v.instrumento,
+      modelo: v.modelo, cor: v.cor, origem: 'avise-me' };
+  }
+
+  // Monta "Guitarra Les Paul vermelha" — pula modelo/cor quando vazios,
+  // senão ficariam espaços duplos ("Guitarra  vermelha").
+  function descreverProduto(v) {
+    return [v.instrumento, v.modelo, v.cor].filter(function (p) { return p; }).join(' ');
+  }
+
+  function ehMock() {
+    try {
+      return new URLSearchParams(window.location.search).get('mock') === '1';
+    } catch (e) { return false; }
+  }
+
+  var ultimoEnvioMock = null;
+
+  // Envia o aviso para o Apps Script. O corpo é JSON, mas o Content-Type é
+  // text/plain: o Apps Script não responde ao preflight (OPTIONS) que o
+  // navegador manda quando o Content-Type é application/json, e o envio
+  // nunca chegaria. Com text/plain não há preflight e o servidor lê o JSON
+  // de e.postData.contents do mesmo jeito. (Mesmo truque do avaliador.)
+  //
+  // DIFERENTE do avaliador: aqui o envio é o ponto central — se falhar,
+  // NÃO mostramos sucesso. Quem chama trata o erro e pede para tentar
+  // de novo ou chamar no WhatsApp da loja.
+  async function enviarAviso(payload) {
+    if (ehMock()) {
+      ultimoEnvioMock = payload;
+      return { ok: true, linha: 0, mock: true };
+    }
+    if (!CONFIG.API_URL) {
+      return { ok: false, erro: 'Sistema ainda não configurado.' };
+    }
+    var resp = await fetch(CONFIG.API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify(payload)
+    });
+    return await resp.json();
+  }
+
+  // ---------- interface ----------
+  var elNome = document.getElementById('nome');
+  var elWhatsapp = document.getElementById('whatsapp');
+  var elInstrumento = document.getElementById('instrumento');
+  var elModelo = document.getElementById('modelo');
+  var elCor = document.getElementById('cor');
+  var elErro = document.getElementById('erro');
+  var elBtn = document.getElementById('btn-enviar');
+  var elForm = document.getElementById('form-avise');
+  var elSecaoForm = document.getElementById('secao-form');
+  var elSecaoSucesso = document.getElementById('secao-sucesso');
+  var elProdutoSucesso = document.getElementById('produto-sucesso');
+
+  function mostrarErro(html) {
+    elErro.innerHTML = html;
+    elErro.hidden = false;
+  }
+  function esconderErro() {
+    elErro.innerHTML = '';
+    elErro.hidden = true;
+  }
+  function mostrarSucesso(v) {
+    elSecaoForm.hidden = true;
+    elProdutoSucesso.textContent = 'Você procura: ' + descreverProduto(v);
+    elSecaoSucesso.hidden = false;
+  }
+  function resetarFormulario() {
+    elNome.value = '';
+    elWhatsapp.value = '';
+    elInstrumento.value = '';
+    elModelo.value = '';
+    elCor.value = '';
+    esconderErro();
+    elSecaoSucesso.hidden = true;
+    elSecaoForm.hidden = false;
+    elNome.focus();
+  }
+
+  var MSG_FALHA = 'Não consegui registrar agora. Tenta de novo ou chama a gente no ' +
+    '<a href="https://wa.me/554132465900">WhatsApp (41) 3246-5900</a>.';
+
+  async function aoEnviar(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    esconderErro();
+    var v = validarFormulario(elNome.value, elWhatsapp.value, elInstrumento.value, elModelo.value, elCor.value);
+    if (!v.ok) { mostrarErro(v.erro); return; }
+    elBtn.disabled = true;
+    elBtn.textContent = 'Registrando...';
+    try {
+      var r = await enviarAviso(montarPayload(v));
+      if (r && r.ok) {
+        mostrarSucesso(v);
+      } else if (r && r.erro) {
+        mostrarErro(r.erro);
+      } else {
+        mostrarErro(MSG_FALHA);
+      }
+    } catch (err) {
+      mostrarErro(MSG_FALHA);
+    } finally {
+      elBtn.disabled = false;
+      elBtn.textContent = 'Me avisa quando chegar';
+    }
+  }
+
+  elForm.addEventListener('submit', aoEnviar);
+  document.getElementById('btn-outro').addEventListener('click', resetarFormulario);
+
+  // Exposto para os testes locais (testes.js). Não é interface pública.
+  window.__test = {
+    CONFIG: CONFIG,
+    TIPOS: TIPOS,
+    normalizarWhatsApp: normalizarWhatsApp,
+    validarFormulario: validarFormulario,
+    montarPayload: montarPayload,
+    descreverProduto: descreverProduto,
+    enviarAviso: enviarAviso,
+    aoEnviar: aoEnviar,
+    resetarFormulario: resetarFormulario,
+    ehMock: ehMock,
+    MSG_FALHA: MSG_FALHA,
+    get ultimoEnvioMock() { return ultimoEnvioMock; }
+  };
+</script>
+</body>
+</html>
