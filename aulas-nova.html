@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aulas Online Grátis — Mercado Musical</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f5f5f5;
+    color: #1a1a1a;
+    line-height: 1.55;
+  }
+  .topo-loja {
+    background: #000;
+    text-align: center;
+    padding: 11px 16px;
+  }
+  .topo-loja a {
+    color: #FED42A;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .topo-loja a:hover { text-decoration: underline; }
+  header {
+    background: #FED42A;
+    padding: 30px 20px 26px;
+    text-align: center;
+  }
+  header h1 { font-size: 27px; font-weight: 800; color: #000; line-height: 1.2; }
+  header p { margin-top: 8px; font-size: 15px; color: #000; }
+  main { max-width: 860px; margin: 0 auto; padding: 20px 16px 32px; }
+  section {
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  h2 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+  .intro { font-size: 15px; color: #333; margin-bottom: 4px; }
+  fieldset { border: 0; margin-bottom: 16px; }
+  fieldset legend {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    padding: 0;
+  }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { position: relative; }
+  .chip input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .chip span {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid #ccc;
+    border-radius: 999px;
+    background: #fff;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .chip input:checked + span {
+    background: #FED42A;
+    border-color: #000;
+    font-weight: 700;
+  }
+  .chip input:focus + span { outline: 2px solid #000; outline-offset: 2px; }
+  #titulo-lista { font-size: 18px; font-weight: 800; margin: 4px 0 14px; }
+  .grade {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 640px) {
+    .grade { grid-template-columns: 1fr; }
+  }
+  .video {
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .video .player { position: relative; padding-top: 56.25%; background: #000; }
+  .video .player iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: 0;
+  }
+  .video .info { padding: 12px 14px 14px; }
+  .video .info h3 { font-size: 15px; font-weight: 700; line-height: 1.35; margin-bottom: 4px; }
+  .video .info .canal { font-size: 13px; font-weight: 700; color: #555; margin-bottom: 4px; }
+  .video .info p { font-size: 14px; color: #333; }
+  .tag-ingles {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: #eee;
+    border: 1px solid #ccc;
+    border-radius: 999px;
+    padding: 1px 8px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .nota {
+    font-size: 13px;
+    color: #555;
+    margin-top: 16px;
+  }
+  .busca-row { display: flex; gap: 8px; }
+  .busca-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 16px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 999px;
+    background: #fff;
+  }
+  .busca-row input:focus { outline: 2px solid #000; outline-offset: 2px; }
+  .btn-busca {
+    padding: 12px 20px;
+    background: #FED42A;
+    border: 1px solid #000;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+    color: #000;
+    display: inline-block;
+  }
+  .grupo-acordes { font-size: 13px; font-weight: 700; color: #555; margin: 12px 0 6px; }
+  .diagrama-wrap { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
+  .diagrama {
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    padding: 16px 20px;
+    text-align: center;
+    max-width: 280px;
+  }
+  .diagrama svg { max-width: 220px; height: auto; display: block; margin: 0 auto; }
+  .posicao { font-size: 13px; color: #333; margin-top: 10px; text-align: left; line-height: 1.6; }
+  footer {
+    background: #000;
+    color: #fff;
+    text-align: center;
+    padding: 26px 20px 30px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  footer strong { color: #FED42A; }
+  footer a { color: #FED42A; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="topo-loja"><a href="https://www.lojamercadomusical.com.br">← Mercado Musical — voltar para a loja</a></div>
+<header>
+  <h1>🎸 Aulas Online Grátis</h1>
+  <p>Mercado Musical — aprenda a tocar sem sair daqui</p>
+</header>
+
+<main>
+  <section>
+    <h2>Escolha o instrumento e o nível</h2>
+    <p class="intro">Selecione abaixo e assista às aulas grátis na hora, aqui mesmo no site. As aulas são de professores e canais do YouTube — é só apertar o play.</p>
+    <fieldset style="margin-top:16px">
+      <legend>Instrumento</legend>
+      <div class="chips" id="chips-instrumento">
+        <label class="chip"><input type="radio" name="instrumento" value="violao" checked><span>🎸 Violão</span></label>
+        <label class="chip"><input type="radio" name="instrumento" value="ukulele"><span>🪕 Ukulele</span></label>
+        <label class="chip"><input type="radio" name="instrumento" value="guitarra"><span>⚡ Guitarra</span></label>
+        <label class="chip"><input type="radio" name="instrumento" value="baixo"><span>🎵 Baixo</span></label>
+        <label class="chip"><input type="radio" name="instrumento" value="teclado"><span>🎹 Teclado</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Nível</legend>
+      <div class="chips" id="chips-nivel">
+        <label class="chip"><input type="radio" name="nivel" value="iniciante" checked><span>Iniciante</span></label>
+        <label class="chip"><input type="radio" name="nivel" value="intermediario"><span>Intermediário</span></label>
+      </div>
+    </fieldset>
+  </section>
+
+  <section>
+    <div id="titulo-lista">Violão — Iniciante</div>
+    <div class="grade" id="grade"></div>
+    <p class="nota">As aulas são vídeos gratuitos e públicos do YouTube, de canais de professores. Os créditos são dos canais que criaram cada aula. Se algum vídeo não abrir, pode ser a conexão — tente recarregar a página.</p>
+  </section>
+
+  <section>
+    <h2>🔎 Busca de música</h2>
+    <p class="intro">Quer aprender uma música específica? Digite o nome dela (ou do artista) e veja a videoaula aqui mesmo, sem sair da página.</p>
+    <div class="busca-row" style="margin-top:14px">
+      <input type="search" id="busca-musica" placeholder="Ex.: Trem Bala, Evidências, Stand By Me..." aria-label="Buscar música">
+      <button class="btn-busca" id="btn-buscar" type="button">Buscar</button>
+    </div>
+    <div id="resultado-busca" style="margin-top:16px"></div>
+  </section>
+
+  <section>
+    <h2>🎵 Dicionário de acordes</h2>
+    <p class="intro">Escolha o instrumento e clique num acorde para ver o desenho dele: as bolinhas mostram onde colocar cada dedo. Os números são os dedos: 1 indicador, 2 médio, 3 anelar, 4 mínimo. ○ = corda solta, × = não toca. No teclado, as teclas do acorde ficam destacadas em amarelo.</p>
+    <fieldset style="margin-top:14px">
+      <legend>Instrumento do dicionário</legend>
+      <div class="chips" id="chips-inst-dic">
+        <label class="chip"><input type="radio" name="inst-dic" value="violao" checked><span>🎸 Violão/Guitarra</span></label>
+        <label class="chip"><input type="radio" name="inst-dic" value="baixo"><span>🎵 Baixo</span></label>
+        <label class="chip"><input type="radio" name="inst-dic" value="ukulele"><span>🪕 Ukulele</span></label>
+        <label class="chip"><input type="radio" name="inst-dic" value="teclado"><span>🎹 Teclado</span></label>
+      </div>
+    </fieldset>
+    <div id="chips-acordes" style="margin-top:14px"></div>
+    <div class="diagrama-wrap" style="margin-top:16px">
+      <div class="diagrama">
+        <div id="nome-acorde" style="font-size:22px;font-weight:800;margin-bottom:6px">C</div>
+        <div id="desenho-acorde"></div>
+        <div id="posicao-acorde" class="posicao"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>Mercado Musical</strong><br>
+  Shopping Boulevard, Loja 2006 — BR-116, Linha Verde, 16303, Xaxim, Curitiba/PR<br>
+  WhatsApp: (41) 3246-5900 &nbsp;•&nbsp; <a href="https://www.lojamercadomusical.com.br">lojamercadomusical.com.br</a><br>
+  Horários: seg a sex 11h às 21h • sáb 11h às 21h • dom 14h às 18h
+</footer>
+
+<script>
+var AULAS = {
+  "violao-iniciante": [
+    { id: "c18seTLlnBE", titulo: "Primeira AULA DE VIOLÃO para INICIANTES: do zero à primeira música (2 acordes e 1 batida)", canal: "Clube do Violão — Joel Ortis", desc: "Do zero até a primeira música: afinação, nome das cordas, primeiros acordes e batida." },
+    { id: "KwePMy8GOpc", titulo: "Primeira Aula de Violão Iniciantes — Nível Zero", canal: "Iniciantes do Violão — Mário Cristão", desc: "Postura, função das duas mãos e a primeira levada fácil no violão." },
+    { id: "vFsj5pUdpyk", titulo: "MINI CURSO DE VIOLÃO INICIANTE! A PRIMEIRA Música no VIOLÃO - 3 ACORDES", canal: "Heitor Castro", desc: "Sua primeira música com só 3 acordes fáceis, com batida simples." },
+    { id: "c5csk_MhWvA", titulo: "7 MODÕES do AMADO BATISTA no violão com só 3 acordes (Lá, Mi e Ré)", canal: "Clube do Violão — Joel Ortis", desc: "7 clássicos sertanejos com 3 acordes e 1 batida, com os acordes na tela." },
+    { id: "Wq0Xa1NlnvI", titulo: "3 Sucessos Que Parecem DIFÍCEIS... Mas São Muito FÁCEIS! Hits Anos 60", canal: "Violão Sem Drama — Roberta Feroli", desc: "Stand By Me, California Dreamin' e House of the Rising Sun com 4 acordes básicos." },
+    { id: "4-vhWFx-QHo", titulo: "7 MODÕES com só 3 ACORDES e 1 BATIDA pro churrasco (fácil pra iniciante)", canal: "Clube do Violão — Joel Ortis", desc: "8 modões conhecidos com 3 acordes e 1 batida, para tocar com os amigos." }
+  ],
+  "violao-intermediario": [
+    { id: "hZCqd97eths", titulo: "Parece DIFÍCIL, Mas NÃO É: Aprenda Spending My Time do Roxette no Violão!", canal: "Violão Sem Drama — Roberta Feroli", desc: "Acordes simplificados sem pestana e as duas batidas da música, passo a passo." },
+    { id: "dZME3HfkYqc", titulo: "Vou Deixar – Skank | Video Cifra", canal: "Pega o Violão — Fer Bonfim", desc: "Dois acordes com pestana, riffs e solos para ampliar o repertório." },
+    { id: "mqOBtyBP0qY", titulo: "Como Fazer Pestana EM 5 MINUTOS com Biohacking", canal: "Cauê Magrini", desc: "A técnica da pestana com menos esforço e sem dor no dedo." },
+    { id: "DEUTzcC1Mds", titulo: "Como fazer PESTANA no Violão! O Truque para DESBLOQUEAR!", canal: "Vioflex — Prof. Erick", desc: "Posição do dedo, ponto de apoio e treino de troca de acordes com pestana." },
+    { id: "F1SlsFB13K0", titulo: "Como saber o PRÓXIMO ACORDE de qualquer música (sem cifra e sem decorar)", canal: "Jonatha Guitar", desc: "Campo harmônico, tônica e dominante, e exercício para destravar a pestana em 7 dias." },
+    { id: "kESCYLMFGbo", titulo: "MELHORE SEU DEDILHADO - 5 exercícios - Aula de violão", canal: "Sidimar Antunes", desc: "5 exercícios para melhorar o dedilhado e ganhar fluência no violão." }
+  ],
+  "ukulele-iniciante": [
+    { id: "jCQ1FeYCi6A", titulo: "Primeira Aula de Ukulele: Aprenda do Zero e Toque Sua Primeira Música Hoje | Aula 1 Completa", canal: "Toque Ukulele — Paulo Sousa", desc: "Primeiros acordes, batida básica e a primeira música no ukulele." },
+    { id: "cTv-vqmfKkw", titulo: "AULA DE UKULELÊ grátis para iniciantes e crianças! Aprenda sua primeira música!", canal: "Terena Stella", desc: "Primeiros passos e a primeira música, de forma simples e didática." },
+    { id: "4dU0JZ8J9SA", titulo: "A BARATA DIZ QUE TEM no Ukulele | Aula Fácil para Iniciantes!", canal: "Musicativar", desc: "Aprenda a cantiga A Barata com acordes e ritmo, passo a passo." },
+    { id: "8Y5fiqXmfPg", titulo: "Como Tocar Sol Loiro no Ukulele: Tutorial com Dois Acordes simplificados (Armandinho)", canal: "Vinnie Rodrigues", desc: "A música Sol Loiro com só 2 acordes e batida simples." },
+    { id: "Qt2GLRr9Atw", titulo: "Acordes básicos para iniciantes no ukulele", canal: "Toca Ukulele — João Tostes", desc: "Os acordes mais comuns do ukulele, com PDF para baixar e treinar." },
+    { id: "QexJocSo4RA", titulo: "Aula 1 | Aprenda a tocar Ukulele do zero com este mini curso grátis | COMECE POR AQUI", canal: "Escola de Ukulele", desc: "Mini curso gratuito: do zero aos primeiros acordes e à primeira música no ukulele." }
+  ],
+  "ukulele-intermediario": [
+    { id: "8kyycMK-AAo", titulo: "1 batida no ukulele, muitas músicas pra tocar! Sua primeira batida", canal: "Toca Ukulele — João Tostes", desc: "Uma batida só para tocar muitas músicas, com exercícios de 50 a 176 bpm." },
+    { id: "nqCXQZumIdw", titulo: "Aprenda as diferenças entre afinações Low G e High G no ukulele", canal: "Toca Ukulele — João Tostes", desc: "Low G x High G: o que muda no som e quando usar cada afinação." },
+    { id: "_reLpIwiwY0", titulo: "Henehene Kou 'Aka Lesson - Intermediate Chords", canal: "Ukulele Underground — Aldrine Guerrero", desc: "Acordes intermediários com inversões na música Henehene Kou 'Aka. (em inglês)", ingles: true },
+    { id: "dT6HwjLQ_I8", titulo: "The Holly And The Ivy - Ukulele Fingerstyle Tutorial", canal: "Uke On Demand", desc: "Fingerstyle no ukulele: melodia e acompanhamento tocados juntos. (em inglês)", ingles: true },
+    { id: "wWE17D0ts9k", titulo: "5 Principais Batidas, Ritmos, Strumming - Iniciante - Intermediário - Ukulele", canal: "Ukulele Fácil Para Todos", desc: "As 5 batidas e ritmos principais do ukulele, do iniciante ao intermediário." },
+    { id: "WXRZnL9JVSs", titulo: "Ukulele: o que estudar?  (Intermediários) - 12 dicas", canal: "Ukulele com Vinícius Vivas", desc: "12 dicas do que estudar para sair do básico e evoluir no ukulele." }
+  ],
+  "guitarra-iniciante": [
+    { id: "pUMdyEB_Zgs", titulo: "Guitarra Zero - Aula 1: Palhetada Alternada e Sincronismo", canal: "Opus 3 | Aprenda Música", desc: "Ensina palhetada alternada, independência dos dedos e sincronismo entre as mãos." },
+    { id: "-j3ILpR0gR8", titulo: "Guitarra Zero: Aula 7 - Primeiros Acordes", canal: "Opus 3 | Aprenda Música", desc: "Ensina os primeiros acordes na guitarra elétrica." },
+    { id: "yOqDZBRYVu0", titulo: "Guitarra Zero: Aula 8 - Palavras ao Vento (Simplificada)", canal: "Opus 3 | Aprenda Música", desc: "Ensina a tocar a primeira música completa, em versão simplificada." },
+    { id: "s8QGxsZrIXo", titulo: "Cifras e Notas Naturais (Aula 1) - Mini Curso Grátis de Guitarra para Iniciantes", canal: "RODRIGO FERRAREZI - GUITARRA INTENSIVA®", desc: "Ensina cifras e as notas naturais, a base teórica para começar do zero." },
+    { id: "XAVqIBNVeuY", titulo: "Como ler tablaturas: entenda estes 5 símbolos na guitarra", canal: "Rafael Santos - Escola de Guitarra Online", desc: "Ensina a ler tablatura e os 5 símbolos essenciais da guitarra." },
+    { id: "P9of9clJ9zk", titulo: "10 RIFFS QUE TODO INICIANTE NA GUITARRA DEVE SABER", canal: "Thomas Toledo", desc: "10 riffs clássicos para começar na guitarra, com tablatura na tela." }
+  ],
+  "guitarra-intermediario": [
+    { id: "1kxc1zfd2tQ", titulo: "Pentatônica - Como aplicar os 5 desenhos, tocar um lick difícil e a aula de Bruce Lee", canal: "Ozielzinho", desc: "Ensina os 5 desenhos da escala pentatônica e como aplicá-los na criação de licks." },
+    { id: "1BSfjr6JwE8", titulo: "COMO USAR O CAGED? | JEITO SIMPLIFICADO PARA INICIANTES", canal: "Opus 3 | Aprenda Música", desc: "Explica o sistema CAGED de forma simplificada para mapear o braço da guitarra." },
+    { id: "4kSk3eXV9ws", titulo: "Curso Acorde/Escala - Aula 3", canal: "Kiko Bragamonte", desc: "Ensina a enxergar as escalas a partir dos acordes, com prática guiada sobre backing track." },
+    { id: "0I9THFb4F1s", titulo: "Bends (Aula 14) - Mini Curso Grátis de Guitarra para Iniciantes", canal: "RODRIGO FERRAREZI - GUITARRA INTENSIVA®", desc: "Ensina a técnica de bend, dobrando a corda para mudar a nota." },
+    { id: "5v_LjlJOL48", titulo: "Power Chords (Aula 20) - Mini Curso Grátis de Guitarra para Iniciantes", canal: "RODRIGO FERRAREZI - GUITARRA INTENSIVA®", desc: "Ensina power chords, a base dos riffs de rock." },
+    { id: "0QJ5RywN4nk", titulo: "Como IMPROVISAR fácil com TODAS as ESCALAS MAIORES em 12 tons!", canal: "Daniel Bertamini", desc: "Como improvisar com as escalas maiores em todos os tons, passo a passo." }
+  ],
+  "baixo-iniciante": [
+    { id: "Sz6rLemlvxc", titulo: "AULA 1 de BAIXO Nível zero - Passo à Passo - INICIANTE - FÁCIL", canal: "Heitor Castro (Aula de violão e Piano)", desc: "Primeira aula do zero, passo a passo, para quem nunca tocou baixo." },
+    { id: "vDEglHjH7XA", titulo: "AULA 1 DE BAIXO - NÍVEL ZERO - TOCANDO SUA PRIMEIRA MÚSICA NA IGREJA", canal: "André Sarmanho", desc: "Aula nível zero que ensina a tocar a primeira música completa no baixo." },
+    { id: "28bgju73fG8", titulo: "AULA 1 - Como tocar BAIXO do ZERO até sua primeira música", canal: "Gui Barreto", desc: "Do zero até a primeira música, com os conceitos necessários para começar a tocar." },
+    { id: "VNJg_-tvcJA", titulo: "Top 6 RIFFS para INICIANTES NO BAIXO", canal: "Marcos Moreira", desc: "Ensina 6 riffs clássicos de baixo de forma simples, trabalhando a mão esquerda." },
+    { id: "H-JaVyRN-VM", titulo: "Aprenda Groove de Guarânia no Contrabaixo - Aula para Iniciantes!", canal: "Primeiros Acordes", desc: "Ensina o groove da guarânia (ritmo sertanejo) com harmonia e exercício prático." },
+    { id: "xteQMUcd-LU", titulo: "🔹 SEU PRIMEIRO GROOVE NO BAIXO! (Aula 1 para Iniciantes - Nível Zero)", canal: "André Sarmanho", desc: "Seu primeiro groove no baixo, do zero, com ritmo e notas passo a passo." }
+  ],
+  "baixo-intermediario": [
+    { id: "_9if1m1cEDM", titulo: "BAIXISTAS ESPERTOS praticam esses 7 ESTUDOS TODOS OS DIAS! | ToqueMaisBaixo Ep300", canal: "ToqueMaisBaixo by DUVALLE", desc: "Rotina com 7 estudos diários: cromatismo, mão direita, escalas, acordes e grooves." },
+    { id: "xDMh53fR_ig", titulo: "BAIXISTA! Pratique esses 5 EXERCÍCIOS todos os dias e VEJA O RESULTADO! | ToqueMaisBaixo Ep274", canal: "ToqueMaisBaixo by DUVALLE", desc: "Cinco práticas diárias de técnica, escalas, arpejos, grooves e improvisação." },
+    { id: "tNQcI3YUoPY", titulo: "[ AULA #8 ] - Escala Pentatônica Maior e Menor", canal: "Francisco Falcon", desc: "Disseca as escalas pentatônicas maior e menor e mostra como aplicá-las nas linhas de baixo." },
+    { id: "rRFG5Nioc2c", titulo: "COMO TOCAR BAIXO NO PAGODE | Sua Primeira Levada Passo a Passo", canal: "Zaza Baixista", desc: "Ensina a primeira levada de pagode com subdivisão rítmica, ghost notes e variações." },
+    { id: "rsujx17vqno", titulo: "FORRÓ NO BAIXO: 4 Níveis para Você DOMINAR Esse Ritmo!", canal: "André Sarmanho", desc: "Ensina o forró no baixo em 4 níveis progressivos, do básico ao avançado." },
+    { id: "YVKFBriL9tY", titulo: "LEVADA DE SLAP - INTERMEDIÁRIO VIDEO AULA DE BAIXO por KAKA BASS", canal: "Kaka Bass - Aulas de Contrabaixo", desc: "Levada de slap no baixo para o nível intermediário, com exercícios." }
+  ],
+  "teclado-iniciante": [
+    { id: "jh8gYNRLD6Y", titulo: "Aula 1 de teclado - do ZERO até sua primeira música (com PDF e Playback)", canal: "Milo Andreo", desc: "Ensina as 7 notas, como achá-las no teclado, noções de partitura e os acordes de Dó maior e Lá menor até tocar a primeira música." },
+    { id: "jRTU59RMbYI", titulo: "Como tocar Teclado do ZERO (aula 1 para iniciantes passo a passo)", canal: "Descomplicando a Música", desc: "Aula passo a passo para quem nunca tocou: encontra as notas no teclado e forma os primeiros acordes." },
+    { id: "KfA3WBRrgLI", titulo: "AULA 2 - Curso de teclado Grátis | Seus Primeiros Acordes no Teclado | CURSO PARA INICIANTES TECLADO", canal: "Anderson Gadioli Teclado Tutoriais", desc: "Ensina os primeiros acordes no teclado, parte de um curso gratuito para iniciantes." },
+    { id: "v7yhT6w1zsU", titulo: "10 Louvores com Apenas 2 Acordes Fáceis /NÍVEL 0 /AULA 1/-TECLADO PARA INICIANTES/como tocar teclado", canal: "INICIANTES DO TECLADO | Prof. Everton Santos", desc: "Ensina a tocar 10 louvores usando apenas 2 acordes (Mi maior e Lá maior), ideal para o nível zero." },
+    { id: "nR7JTAeZySs", titulo: "Como decorar as escalas no teclado/piano - MÉTODO VISUAL", canal: "Descomplicando a Música", desc: "Método visual com 6 exercícios para memorizar as escalas maiores no teclado sem precisar decorar nota por nota." },
+    { id: "kYgE9wGjHHg", titulo: "12 Acordes no Teclado para Iniciante (dá pra tocar VÁRIAS MÚSICAS)", canal: "Milo Andreo", desc: "12 acordes no teclado para iniciante, que já dão para tocar várias músicas." }
+  ],
+  "teclado-intermediario": [
+    { id: "dwYCLEZjM9s", titulo: "MEMORIZE AS ESCALAS COM APENAS 1 DICA!", canal: "Evandro Nunes", desc: "Ensina a montar todas as escalas maiores com uma única dica, usando o ciclo das quintas." },
+    { id: "zUAt0BkBml8", titulo: "Campo Harmônico sem mistério – 1 aula para 1.000 dúvidas", canal: "Descomplicando a Música", desc: "Aula completa sobre campo harmônico e tonalidade, base para acompanhar qualquer música e mudar de tom." },
+    { id: "0oqLLoGs4r4", titulo: "Como criar uma samba de partido alto no teclado", canal: "Primeiros Acordes", desc: "Ensina a criar um arranjo de samba de partido-alto, com harmonia, melodia sincopada e ritmo na mão esquerda." },
+    { id: "-E_AkyrtkOg", titulo: "Você está estudando teclado do jeito errado (e nem percebe)", canal: "Caio Vinicius - Desvendando os Segredos da Música", desc: "Mostra 5 passos para evoluir do iniciante ao intermediário, com campo harmônico, transições e inversões de acordes." },
+    { id: "oi753QkRbI0", titulo: "Como tocar Interstellar no Teclado (Aula de Teclado)", canal: "Milo Andreo", desc: "Tutorial passo a passo da trilha de Interstellar, com melodia na mão direita e acompanhamento na esquerda." },
+    { id: "nixhlrS-AKY", titulo: "DOMINE A INVERSÃO DE ACORDES - Aula de Teclado", canal: "Alex Junior - Música Sem Limites", desc: "Como dominar a inversão de acordes no teclado para acompanhar qualquer música." }
+  ]
+};
+
+var NOMES = {
+  "violao": "Violão",
+  "ukulele": "Ukulele",
+  "guitarra": "Guitarra",
+  "baixo": "Baixo",
+  "teclado": "Teclado",
+  "iniciante": "Iniciante",
+  "intermediario": "Intermediário"
+};
+
+function sel(nome) {
+  var els = document.querySelectorAll('input[name="' + nome + '"]');
+  for (var i = 0; i < els.length; i++) { if (els[i].checked) return els[i].value; }
+  return null;
+}
+
+function esc(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function render() {
+  var inst = sel("instrumento");
+  var niv = sel("nivel");
+  var chave = inst + "-" + niv;
+  var lista = AULAS[chave] || [];
+  document.getElementById("titulo-lista").textContent = NOMES[inst] + " — " + NOMES[niv] + " (" + lista.length + " aulas)";
+  var html = "";
+  for (var i = 0; i < lista.length; i++) {
+    var v = lista[i];
+    var tag = v.ingles ? '<span class="tag-ingles">em inglês</span>' : "";
+    html += '<div class="video">'
+      + '<div class="player"><iframe src="https://www.youtube.com/embed/' + v.id + '" title="' + esc(v.titulo) + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>'
+      + '<div class="info"><h3>' + esc(v.titulo) + tag + '</h3>'
+      + '<div class="canal">' + esc(v.canal) + '</div>'
+      + '<p>' + esc(v.desc) + '</p></div>'
+      + '</div>';
+  }
+  document.getElementById("grade").innerHTML = html;
+}
+
+var inputs = document.querySelectorAll('input[name="instrumento"], input[name="nivel"]');
+for (var i = 0; i < inputs.length; i++) {
+  inputs[i].addEventListener("change", render);
+}
+render();
+
+/* ------------------------------------------------------------------ */
+/* DICIONÁRIO DE ACORDES — diagramas próprios em SVG.                 */
+/* f = casa em cada corda, da 6ª à 1ª (0 = solta, -1 = não toca).     */
+/* d = dedo em cada corda (1 indicador, 2 médio, 3 anelar, 4 mínimo). */
+/* b = casa da pestana (0 = sem pestana). base = 1ª casa mostrada.    */
+/* ------------------------------------------------------------------ */
+var ACORDES = [
+  { n: "C",  g: "Maiores", f: [-1,3,2,0,1,0], d: [0,3,2,0,1,0], b: 0, base: 1 },
+  { n: "D",  g: "Maiores", f: [-1,-1,0,2,3,2], d: [0,0,0,1,3,2], b: 0, base: 1 },
+  { n: "E",  g: "Maiores", f: [0,2,2,1,0,0], d: [0,2,3,1,0,0], b: 0, base: 1 },
+  { n: "F",  g: "Maiores", f: [1,3,3,2,1,1], d: [1,3,4,2,1,1], b: 1, base: 1 },
+  { n: "G",  g: "Maiores", f: [3,2,0,0,0,3], d: [2,1,0,0,0,3], b: 0, base: 1 },
+  { n: "A",  g: "Maiores", f: [-1,0,2,2,2,0], d: [0,0,1,2,3,0], b: 0, base: 1 },
+  { n: "B",  g: "Maiores", f: [-1,2,4,4,4,2], d: [0,1,3,4,2,1], b: 2, base: 1 },
+  { n: "Am", g: "Menores", f: [-1,0,2,2,1,0], d: [0,0,2,3,1,0], b: 0, base: 1 },
+  { n: "Bm", g: "Menores", f: [-1,2,4,4,3,2], d: [0,1,3,4,2,1], b: 2, base: 1 },
+  { n: "Cm", g: "Menores", f: [-1,3,5,5,4,3], d: [0,1,3,4,2,1], b: 3, base: 3 },
+  { n: "Dm", g: "Menores", f: [-1,-1,0,2,3,1], d: [0,0,0,1,3,2], b: 0, base: 1 },
+  { n: "Em", g: "Menores", f: [0,2,2,0,0,0], d: [0,2,3,0,0,0], b: 0, base: 1 },
+  { n: "Fm", g: "Menores", f: [1,3,3,1,1,1], d: [1,3,4,1,1,1], b: 1, base: 1 },
+  { n: "Gm", g: "Menores", f: [3,5,5,3,3,3], d: [1,3,4,1,1,1], b: 3, base: 3 },
+  { n: "C7",  g: "Com sétima", f: [-1,3,2,3,1,0], d: [0,3,2,4,1,0], b: 0, base: 1 },
+  { n: "D7",  g: "Com sétima", f: [-1,-1,0,2,1,2], d: [0,0,0,1,2,3], b: 0, base: 1 },
+  { n: "E7",  g: "Com sétima", f: [0,2,0,1,0,0], d: [0,2,0,1,0,0], b: 0, base: 1 },
+  { n: "F7",  g: "Com sétima", f: [1,3,1,2,1,1], d: [1,3,1,2,1,1], b: 1, base: 1 },
+  { n: "G7",  g: "Com sétima", f: [3,2,0,0,0,1], d: [3,2,0,0,0,1], b: 0, base: 1 },
+  { n: "A7",  g: "Com sétima", f: [-1,0,2,0,2,0], d: [0,0,2,0,3,0], b: 0, base: 1 },
+  { n: "B7",  g: "Com sétima", f: [-1,2,1,2,0,2], d: [0,2,1,3,0,4], b: 0, base: 1 },
+  { n: "Am7", g: "Com sétima", f: [-1,0,2,0,1,0], d: [0,0,2,0,1,0], b: 0, base: 1 },
+  { n: "Dm7", g: "Com sétima", f: [-1,-1,0,2,1,1], d: [0,0,0,1,2,3], b: 0, base: 1 },
+  { n: "Em7", g: "Com sétima", f: [0,2,0,0,0,0], d: [0,2,0,0,0,0], b: 0, base: 1 }
+];
+/* ------------------------------------------------------------------ */
+/* BAIXO — braço de 4 cordas, afinação EADG (da 4ª à 1ª: Mi, Lá, Ré,  */
+/* Sol). Digitações em posição fundamental (raiz é a nota mais grave) */
+/* com 3ª, 5ª e 7ª; nos acordes com 7ª a 5ª é omitida quando não cabe  */
+/* na primeira posição (voicing raiz–3ª–7ª, padrão do jazz).          */
+/* ------------------------------------------------------------------ */
+var ACORDES_BAIXO = [
+  { n: "C",  g: "Maiores", f: [-1,3,2,0], d: [0,2,1,0], b: 0, base: 1 },
+  { n: "D",  g: "Maiores", f: [-1,5,4,2], d: [0,4,3,1], b: 0, base: 1 },
+  { n: "E",  g: "Maiores", f: [0,2,2,1], d: [0,2,2,1], b: 0, base: 1 },
+  { n: "F",  g: "Maiores", f: [1,3,3,2], d: [1,3,3,2], b: 0, base: 1 },
+  { n: "G",  g: "Maiores", f: [3,2,0,0], d: [2,1,0,0], b: 0, base: 1 },
+  { n: "A",  g: "Maiores", f: [5,4,2,2], d: [4,3,1,1], b: 2, base: 1 },
+  { n: "B",  g: "Maiores", f: [7,6,4,4], d: [4,3,1,1], b: 4, base: 3 },
+  { n: "Am", g: "Menores", f: [5,0,2,5], d: [4,0,1,4], b: 0, base: 1 },
+  { n: "Bm", g: "Menores", f: [7,5,4,4], d: [4,2,1,1], b: 4, base: 3 },
+  { n: "Cm", g: "Menores", f: [-1,3,1,0], d: [0,3,1,0], b: 0, base: 1 },
+  { n: "Dm", g: "Menores", f: [-1,5,3,2], d: [0,4,2,1], b: 0, base: 1 },
+  { n: "Em", g: "Menores", f: [0,2,2,0], d: [0,1,1,0], b: 2, base: 1 },
+  { n: "Fm", g: "Menores", f: [1,3,3,1], d: [1,3,3,1], b: 0, base: 1 },
+  { n: "Gm", g: "Menores", f: [3,1,0,0], d: [3,1,0,0], b: 0, base: 1 },
+  { n: "C7",  g: "Com sétima", f: [-1,3,2,3], d: [0,2,1,2], b: 0, base: 1 },
+  { n: "D7",  g: "Com sétima", f: [-1,5,4,5], d: [0,2,1,2], b: 0, base: 1 },
+  { n: "E7",  g: "Com sétima", f: [0,2,0,1], d: [0,2,0,1], b: 0, base: 1 },
+  { n: "F7",  g: "Com sétima", f: [1,3,1,2], d: [1,3,1,2], b: 0, base: 1 },
+  { n: "G7",  g: "Com sétima", f: [3,5,3,4], d: [1,3,1,2], b: 0, base: 1 },
+  { n: "A7",  g: "Com sétima", f: [5,4,2,0], d: [4,3,1,0], b: 0, base: 1 },
+  { n: "B7",  g: "Com sétima", f: [-1,2,1,2], d: [0,2,1,2], b: 0, base: 1 },
+  { n: "Am7", g: "Com sétima", f: [5,3,2,0], d: [4,2,1,0], b: 0, base: 1 },
+  { n: "Dm7", g: "Com sétima", f: [-1,5,3,5], d: [0,3,1,3], b: 0, base: 1 },
+  { n: "Em7", g: "Com sétima", f: [0,2,0,0], d: [0,1,0,0], b: 0, base: 1 }
+];
+
+/* ------------------------------------------------------------------ */
+/* UKULELE — braço de 4 cordas, afinação GCEA (da 4ª à 1ª: Sol, Dó,   */
+/* Mi, Lá). Digitações padrão do ukulele, com a raiz presente.        */
+/* ------------------------------------------------------------------ */
+var ACORDES_UKULELE = [
+  { n: "C",  g: "Maiores", f: [0,0,0,3], d: [0,0,0,3], b: 0, base: 1 },
+  { n: "D",  g: "Maiores", f: [2,2,2,0], d: [1,2,3,0], b: 0, base: 1 },
+  { n: "E",  g: "Maiores", f: [1,4,0,2], d: [1,3,0,2], b: 0, base: 1 },
+  { n: "F",  g: "Maiores", f: [2,0,1,0], d: [2,0,1,0], b: 0, base: 1 },
+  { n: "G",  g: "Maiores", f: [0,2,3,2], d: [0,1,3,2], b: 0, base: 1 },
+  { n: "A",  g: "Maiores", f: [2,1,0,0], d: [2,1,0,0], b: 0, base: 1 },
+  { n: "B",  g: "Maiores", f: [4,3,2,2], d: [4,3,1,1], b: 2, base: 1 },
+  { n: "Am", g: "Menores", f: [2,0,0,0], d: [2,0,0,0], b: 0, base: 1 },
+  { n: "Bm", g: "Menores", f: [4,2,2,2], d: [4,1,1,1], b: 2, base: 1 },
+  { n: "Cm", g: "Menores", f: [0,3,3,3], d: [0,1,1,1], b: 3, base: 1 },
+  { n: "Dm", g: "Menores", f: [2,2,1,0], d: [2,3,1,0], b: 0, base: 1 },
+  { n: "Em", g: "Menores", f: [0,4,3,2], d: [0,4,3,2], b: 0, base: 1 },
+  { n: "Fm", g: "Menores", f: [1,0,1,3], d: [1,0,1,3], b: 0, base: 1 },
+  { n: "Gm", g: "Menores", f: [0,2,3,1], d: [0,1,3,2], b: 0, base: 1 },
+  { n: "C7",  g: "Com sétima", f: [0,0,0,1], d: [0,0,0,1], b: 0, base: 1 },
+  { n: "D7",  g: "Com sétima", f: [2,2,2,3], d: [1,2,3,4], b: 0, base: 1 },
+  { n: "E7",  g: "Com sétima", f: [1,2,0,2], d: [1,2,0,3], b: 0, base: 1 },
+  { n: "F7",  g: "Com sétima", f: [2,3,1,3], d: [2,3,1,4], b: 0, base: 1 },
+  { n: "G7",  g: "Com sétima", f: [0,2,1,2], d: [0,1,2,3], b: 0, base: 1 },
+  { n: "A7",  g: "Com sétima", f: [0,1,0,0], d: [0,1,0,0], b: 0, base: 1 },
+  { n: "B7",  g: "Com sétima", f: [2,3,2,2], d: [1,3,2,4], b: 0, base: 1 },
+  { n: "Am7", g: "Com sétima", f: [0,0,0,0], d: [0,0,0,0], b: 0, base: 1 },
+  { n: "Dm7", g: "Com sétima", f: [2,2,1,3], d: [2,3,1,4], b: 0, base: 1 },
+  { n: "Em7", g: "Com sétima", f: [0,2,0,2], d: [0,1,0,2], b: 0, base: 1 }
+];
+
+/* ------------------------------------------------------------------ */
+/* TECLADO — notas do acorde e classes de altura (pcs: Dó=0 … Si=11)  */
+/* para destacar as teclas no desenho do piano (uma oitava Dó–Dó).    */
+/* ------------------------------------------------------------------ */
+var ACORDES_TECLADO = [
+  { n: "C",  g: "Maiores", notas: ["Dó", "Mi", "Sol"], pcs: [0, 4, 7] },
+  { n: "D",  g: "Maiores", notas: ["Ré", "Fá#", "Lá"], pcs: [2, 6, 9] },
+  { n: "E",  g: "Maiores", notas: ["Mi", "Sol#", "Si"], pcs: [4, 8, 11] },
+  { n: "F",  g: "Maiores", notas: ["Fá", "Lá", "Dó"], pcs: [5, 9, 0] },
+  { n: "G",  g: "Maiores", notas: ["Sol", "Si", "Ré"], pcs: [7, 11, 2] },
+  { n: "A",  g: "Maiores", notas: ["Lá", "Dó#", "Mi"], pcs: [9, 1, 4] },
+  { n: "B",  g: "Maiores", notas: ["Si", "Ré#", "Fá#"], pcs: [11, 3, 6] },
+  { n: "Am", g: "Menores", notas: ["Lá", "Dó", "Mi"], pcs: [9, 0, 4] },
+  { n: "Bm", g: "Menores", notas: ["Si", "Ré", "Fá#"], pcs: [11, 2, 6] },
+  { n: "Cm", g: "Menores", notas: ["Dó", "Mib", "Sol"], pcs: [0, 3, 7] },
+  { n: "Dm", g: "Menores", notas: ["Ré", "Fá", "Lá"], pcs: [2, 5, 9] },
+  { n: "Em", g: "Menores", notas: ["Mi", "Sol", "Si"], pcs: [4, 7, 11] },
+  { n: "Fm", g: "Menores", notas: ["Fá", "Láb", "Dó"], pcs: [5, 8, 0] },
+  { n: "Gm", g: "Menores", notas: ["Sol", "Sib", "Ré"], pcs: [7, 10, 2] },
+  { n: "C7",  g: "Com sétima", notas: ["Dó", "Mi", "Sol", "Sib"], pcs: [0, 4, 7, 10] },
+  { n: "D7",  g: "Com sétima", notas: ["Ré", "Fá#", "Lá", "Dó"], pcs: [2, 6, 9, 0] },
+  { n: "E7",  g: "Com sétima", notas: ["Mi", "Sol#", "Si", "Ré"], pcs: [4, 8, 11, 2] },
+  { n: "F7",  g: "Com sétima", notas: ["Fá", "Lá", "Dó", "Mib"], pcs: [5, 9, 0, 3] },
+  { n: "G7",  g: "Com sétima", notas: ["Sol", "Si", "Ré", "Fá"], pcs: [7, 11, 2, 5] },
+  { n: "A7",  g: "Com sétima", notas: ["Lá", "Dó#", "Mi", "Sol"], pcs: [9, 1, 4, 7] },
+  { n: "B7",  g: "Com sétima", notas: ["Si", "Ré#", "Fá#", "Lá"], pcs: [11, 3, 6, 9] },
+  { n: "Am7", g: "Com sétima", notas: ["Lá", "Dó", "Mi", "Sol"], pcs: [9, 0, 4, 7] },
+  { n: "Dm7", g: "Com sétima", notas: ["Ré", "Fá", "Lá", "Dó"], pcs: [2, 5, 9, 0] },
+  { n: "Em7", g: "Com sétima", notas: ["Mi", "Sol", "Si", "Ré"], pcs: [4, 7, 11, 2] }
+];
+
+function svgTeclado(a) {
+  var brancas = [ { pc: 0, nome: "Dó" }, { pc: 2, nome: "Ré" }, { pc: 4, nome: "Mi" }, { pc: 5, nome: "Fá" }, { pc: 7, nome: "Sol" }, { pc: 9, nome: "Lá" }, { pc: 11, nome: "Si" }, { pc: 0, nome: "Dó" } ];
+  var pretas = [ { pc: 1, apos: 0 }, { pc: 3, apos: 1 }, { pc: 6, apos: 3 }, { pc: 8, apos: 4 }, { pc: 10, apos: 5 } ];
+  var w = 28, x0 = 4, y0 = 8, h = 100, hb = 58;
+  var s = '<svg viewBox="0 0 232 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Teclas do acorde ' + a.n + ' no teclado">';
+  var i, j;
+  for (i = 0; i < brancas.length; i++) {
+    var x = x0 + i * w;
+    var on = a.pcs.indexOf(brancas[i].pc) !== -1;
+    s += '<rect x="' + x + '" y="' + y0 + '" width="' + w + '" height="' + h + '" fill="' + (on ? '#FED42A' : '#fff') + '" stroke="#333" stroke-width="1.5"/>';
+    s += '<text x="' + (x + w / 2) + '" y="' + (y0 + h - 8) + '" font-size="9" font-weight="700" text-anchor="middle">' + brancas[i].nome + '</text>';
+  }
+  for (j = 0; j < pretas.length; j++) {
+    var xb = x0 + (pretas[j].apos + 1) * w - 9;
+    var onb = a.pcs.indexOf(pretas[j].pc) !== -1;
+    s += '<rect x="' + xb + '" y="' + y0 + '" width="18" height="' + hb + '" fill="' + (onb ? '#FED42A' : '#000') + '" stroke="#333" stroke-width="1.5"/>';
+  }
+  s += '</svg>';
+  return s;
+}
+
+
+function svgAcorde(a) {
+  var n = a.f.length;
+  var xs = (n === 4) ? [41, 83, 125, 167] : [34, 62, 90, 118, 146, 174];
+  var y0 = 46, fh = 34, nF = 5;
+  var s = '<svg viewBox="0 0 208 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama do acorde ' + a.n + '">';
+  if (a.base > 1) {
+    s += '<text x="14" y="' + (y0 + fh / 2 + 4) + '" font-size="13" font-weight="700" text-anchor="middle">' + a.base + 'ª</text>';
+  }
+  var i, j;
+  for (i = 0; i < n; i++) {
+    s += '<line x1="' + xs[i] + '" y1="' + y0 + '" x2="' + xs[i] + '" y2="' + (y0 + fh * nF) + '" stroke="#999" stroke-width="1.5"/>';
+  }
+  for (j = 0; j <= nF; j++) {
+    var y = y0 + fh * j;
+    var w = (j === 0 && a.base === 1) ? 5 : 1.5;
+    s += '<line x1="' + (xs[0] - 6) + '" y1="' + y + '" x2="' + (xs[n - 1] + 6) + '" y2="' + y + '" stroke="#333" stroke-width="' + w + '"/>';
+  }
+  for (i = 0; i < n; i++) {
+    if (a.f[i] === 0) {
+      s += '<circle cx="' + xs[i] + '" cy="' + (y0 - 15) + '" r="6" fill="none" stroke="#333" stroke-width="1.5"/>';
+    } else if (a.f[i] === -1) {
+      s += '<text x="' + xs[i] + '" y="' + (y0 - 9) + '" font-size="14" font-weight="700" text-anchor="middle">×</text>';
+    }
+  }
+  if (a.b > 0) {
+    var min = n - 1, max = 0;
+    for (i = 0; i < n; i++) { if (a.f[i] === a.b) { if (i < min) min = i; if (i > max) max = i; } }
+    var by = y0 + fh * (a.b - a.base) + fh / 2;
+    s += '<rect x="' + (xs[min] - 11) + '" y="' + (by - 9) + '" width="' + (xs[max] - xs[min] + 22) + '" height="18" rx="9" fill="#000"/>';
+    s += '<text x="' + ((xs[min] + xs[max]) / 2) + '" y="' + (by + 4) + '" font-size="11" font-weight="700" fill="#FED42A" text-anchor="middle">1</text>';
+  }
+  for (i = 0; i < n; i++) {
+    var fret = a.f[i];
+    if (fret > 0 && !(a.b > 0 && fret === a.b && a.d[i] === 1)) {
+      var cy = y0 + fh * (fret - a.base) + fh / 2;
+      s += '<circle cx="' + xs[i] + '" cy="' + cy + '" r="11" fill="#000"/>';
+      if (a.d[i] > 0) {
+        s += '<text x="' + xs[i] + '" y="' + (cy + 4) + '" font-size="11" font-weight="700" fill="#FED42A" text-anchor="middle">' + a.d[i] + '</text>';
+      }
+    }
+  }
+  s += '</svg>';
+  return s;
+}
+
+function textoPosicao(a, rotulos) {
+  var nomes = rotulos || ["6ª", "5ª", "4ª", "3ª", "2ª", "1ª"];
+  var partes = [];
+  for (var i = 0; i < a.f.length; i++) {
+    var f = a.f[i];
+    if (f === -1) partes.push(nomes[i] + ": não toca");
+    else if (f === 0) partes.push(nomes[i] + ": solta");
+    else partes.push(nomes[i] + ": casa " + f + (a.d[i] ? " (dedo " + a.d[i] + ")" : ""));
+  }
+  return partes.join(" • ");
+}
+
+var DIC_INST = "violao";
+var ROTULOS = {
+  "violao": ["6ª", "5ª", "4ª", "3ª", "2ª", "1ª"],
+  "baixo": ["4ª (Mi)", "3ª (Lá)", "2ª (Ré)", "1ª (Sol)"],
+  "ukulele": ["4ª (Sol)", "3ª (Dó)", "2ª (Mi)", "1ª (Lá)"]
+};
+
+function dadosDic() {
+  if (DIC_INST === "baixo") return ACORDES_BAIXO;
+  if (DIC_INST === "ukulele") return ACORDES_UKULELE;
+  if (DIC_INST === "teclado") return ACORDES_TECLADO;
+  return ACORDES;
+}
+
+function trocarInstDic(inst) {
+  DIC_INST = inst;
+  var atual = document.getElementById("nome-acorde").textContent || "C";
+  montarChipsAcordes();
+  mostrarAcorde(atual);
+}
+
+function mostrarAcorde(nome) {
+  var lista = dadosDic();
+  var a = null;
+  for (var i = 0; i < lista.length; i++) { if (lista[i].n === nome) { a = lista[i]; break; } }
+  if (!a) return;
+  document.getElementById("nome-acorde").textContent = a.n;
+  if (DIC_INST === "teclado") {
+    document.getElementById("desenho-acorde").innerHTML = svgTeclado(a);
+    document.getElementById("posicao-acorde").textContent = "Notas: " + a.notas.join(" • ");
+  } else {
+    document.getElementById("desenho-acorde").innerHTML = svgAcorde(a);
+    document.getElementById("posicao-acorde").textContent = textoPosicao(a, ROTULOS[DIC_INST]);
+  }
+  var botoes = document.querySelectorAll('#chips-acordes input[name="acorde"]');
+  for (var j = 0; j < botoes.length; j++) { botoes[j].checked = (botoes[j].value === nome); }
+}
+
+function montarChipsAcordes() {
+  var lista = dadosDic();
+  var atual = document.getElementById("nome-acorde").textContent || "C";
+  var grupos = ["Maiores", "Menores", "Com sétima"];
+  var html = "";
+  for (var g = 0; g < grupos.length; g++) {
+    html += '<div class="grupo-acordes">' + grupos[g] + '</div><div class="chips">';
+    for (var i = 0; i < lista.length; i++) {
+      if (lista[i].g !== grupos[g]) continue;
+      html += '<label class="chip"><input type="radio" name="acorde" value="' + lista[i].n + '"' + (lista[i].n === atual ? " checked" : "") + '><span>' + lista[i].n + '</span></label>';
+    }
+    html += '</div>';
+  }
+  document.getElementById("chips-acordes").innerHTML = html;
+  var inputs = document.querySelectorAll('#chips-acordes input[name="acorde"]');
+  for (var k = 0; k < inputs.length; k++) {
+    inputs[k].addEventListener("change", function () { mostrarAcorde(this.value); });
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* BUSCA DE MÚSICA — pelo servidor da loja (YouTube Data API v3).     */
+/* A chave da API fica só no servidor; a página chama o /exec e mostra */
+/* os 6 vídeos como cartões, igual às aulas da rotação. O player de    */
+/* busca embutido do YouTube não funciona (mostra "vídeo indisponível")*/
+/* por isso a busca passou a usar o servidor. O botão "Buscar no       */
+/* YouTube" continua como opção secundária (abre em nova aba).         */
+/* ------------------------------------------------------------------ */
+var BUSCA_API_URL = 'https://script.google.com/macros/s/AKfycbx9b4p3HrOlBt8VO-m9L-2aIrqF53EJBbR_i9Fm2dVKcTkihyeAaQ2kdG7EPMSa8XqU/exec';
+function buscarMusica() {
+  var campo = document.getElementById("busca-musica");
+  var termo = campo.value.trim();
+  var out = document.getElementById("resultado-busca");
+  if (!termo) {
+    out.innerHTML = '<p class="nota">Digite o nome da música ou do artista acima.</p>';
+    return;
+  }
+  out.innerHTML = '<p class="nota">Buscando aulas de "' + esc(termo) + '"... aguarde um instante.</p>';
+  var yt = "https://www.youtube.com/results?search_query=" + encodeURIComponent("aula " + termo);
+  fetch(BUSCA_API_URL + '?action=buscar&q=' + encodeURIComponent(termo))
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      if (!j.ok || !j.videos || !j.videos.length) {
+        out.innerHTML = '<p class="nota">Não encontrei aulas de "' + esc(termo) + '" agora. Tente outro nome ou abra a busca direto no YouTube:</p>'
+          + '<p style="margin-top:12px"><a class="btn-busca" href="' + yt + '" target="_blank" rel="noopener">Buscar no YouTube ↗</a></p>';
+        return;
+      }
+      var html = '<div style="font-size:18px;font-weight:800;margin:4px 0 6px">Aulas de "' + esc(termo) + '" no YouTube</div>'
+        + '<p class="intro" style="margin-bottom:12px">Os resultados aparecem aqui mesmo, dentro da página — é só apertar o play. Se preferir, dá pra abrir a busca direto no YouTube:</p>';
+      for (var i = 0; i < j.videos.length; i++) {
+        var v = j.videos[i];
+        html += '<div class="video">'
+          + '<div class="player"><iframe src="https://www.youtube.com/embed/' + v.id + '" title="' + esc(v.titulo) + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>'
+          + '<div class="info"><h3>' + esc(v.titulo) + '</h3>'
+          + '<div class="canal">' + esc(v.canal) + '</div></div>'
+          + '</div>';
+      }
+      html += '<p style="margin-top:12px"><a class="btn-busca" href="' + yt + '" target="_blank" rel="noopener">Buscar no YouTube ↗</a></p>';
+      out.innerHTML = html;
+    })
+    .catch(function () {
+      out.innerHTML = '<p class="nota">A busca não respondeu agora. Tente de novo ou abra a busca direto no YouTube:</p>'
+        + '<p style="margin-top:12px"><a class="btn-busca" href="' + yt + '" target="_blank" rel="noopener">Buscar no YouTube ↗</a></p>';
+    });
+}
+
+montarChipsAcordes();
+mostrarAcorde("C");
+var instDic = document.querySelectorAll('input[name="inst-dic"]');
+for (var q = 0; q < instDic.length; q++) {
+  instDic[q].addEventListener("change", function () { trocarInstDic(this.value); });
+}
+document.getElementById("btn-buscar").addEventListener("click", buscarMusica);
+document.getElementById("busca-musica").addEventListener("keydown", function (e) { if (e.key === "Enter") buscarMusica(); });
+</script>
+</body>
+</html>
