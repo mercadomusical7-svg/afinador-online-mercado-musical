@@ -24,6 +24,14 @@
   .secao { margin-top: 20px; }
   .secao h3 { margin: 0 0 6px; font-size: 16px; }
   .secao p { font-size: 14px; line-height: 1.6; color: #444; margin: 0 0 10px; }
+  .clausulas { margin-top: 20px; border-top: 1px solid #eee; padding-top: 16px; }
+  .clausulas h3 { margin: 0 0 10px; font-size: 16px; }
+  .clausulas ol { margin: 0; padding-left: 20px; }
+  .clausulas li { font-size: 14px; line-height: 1.6; color: #444; margin-bottom: 10px; }
+  .clausulas li b { color: #222; }
+  .aceite-ok { background: #e6f4ea; border: 1px solid #34a853; border-radius: 8px; padding: 14px 16px; font-size: 15px; font-weight: bold; color: #137333; margin-top: 20px; text-align: center; }
+  .aceite-area { text-align: center; margin-top: 20px; }
+  .aceite-area p { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
   .erro { color: #d32f2f; font-size: 15px; }
   .muted { color: var(--muted); font-size: 13px; }
   .btn-amarelo { display: inline-block; background: var(--amarelo); border: none; border-radius: 8px; padding: 12px 22px; font-size: 15px; font-weight: bold; cursor: pointer; color: #000; text-decoration: none; margin-top: 16px; }
@@ -81,6 +89,31 @@ function linha(rotulo, valor, destaque) {
   if (valor === '' || valor == null) return '';
   return '<div class="linha"><b>' + esc(rotulo) + '</b><span class="valor' + (destaque ? ' valor-destaque' : '') + '">' + esc(valor) + '</span></div>';
 }
+/* Cláusulas do contrato (resumidas e revisadas com o Diego, 2026-12-09).
+   O texto muda conforme o tipo: COMPRA ou CONSIGNAÇÃO. A vigência é o
+   recebimento pelo vendedor via WhatsApp — não há assinatura física. */
+function clausulas_(tipo) {
+  var cons = tipo === 'CONSIGNACAO';
+  var lista = [
+    ['Do objeto', cons
+      ? 'O presente contrato tem por objeto o(s) equipamento(s) descrito(s) acima, deixado(s) em consignação pelo VENDEDOR na loja do COMPRADOR (Loja Mercado Musical).'
+      : 'O presente contrato tem por objeto o(s) equipamento(s) descrito(s) acima, vendido(s) pelo VENDEDOR ao COMPRADOR (Loja Mercado Musical).'],
+    ['Das obrigações', 'O VENDEDOR declara que o(s) equipamento(s) é(são) de sua propriedade, encontra(m)-se nas condições descritas neste contrato e é(são) de procedência lícita. O VENDEDOR é o responsável legal pela procedência e origem do(s) equipamento(s), e qualquer dano causado à loja em relação à origem ou procedência será de responsabilidade do VENDEDOR.'],
+    ['Do preço e do pagamento', cons
+      ? 'Após a venda do(s) equipamento(s), o COMPRADOR pagará ao VENDEDOR o valor total descrito acima, em até 30 (trinta) dias após a venda, via transferência bancária (Pix).'
+      : 'O COMPRADOR pagará ao VENDEDOR o valor total descrito acima, via transferência bancária (Pix).'],
+    ['Das condições gerais', cons
+      ? 'O VENDEDOR não tem direito ao arrependimento da consignação e deve deixar o produto na loja por prazo mínimo de 30 (trinta) dias corridos após a assinatura deste contrato. Caso queira retirar o produto antes do prazo, deverá pagar multa de 20% sobre o valor anunciado.'
+      : 'O VENDEDOR não tem direito ao arrependimento da venda após a assinatura deste contrato. Caso queira desfazer a venda, deverá pagar multa de 20% sobre o valor de venda anunciado.'],
+    ['Da vigência e do aceite', 'Este contrato passa a valer a partir do recebimento pelo VENDEDOR, enviado pela loja via WhatsApp, valendo o recebimento como aceite de todos os termos aqui descritos, sem necessidade de assinatura física.'],
+    ['Do foro', 'Para dirimir quaisquer controvérsias oriundas deste contrato, as partes elegem o foro da comarca de Curitiba.']
+  ];
+  var html = '<div class="clausulas"><h3>Termos do contrato</h3><ol>';
+  for (var i = 0; i < lista.length; i++) {
+    html += '<li><b>' + esc(lista[i][0]) + ':</b> ' + esc(lista[i][1]) + '</li>';
+  }
+  return html + '</ol></div>';
+}
 function mostrar(c) {
   var endereco = [c.rua, c.enderecoNumero ? 'nº ' + c.enderecoNumero : '', c.complemento, c.bairro, c.cidade, c.estado].filter(Boolean).join(', ');
   var tipoTxt = c.tipo === 'COMPRA' ? 'Compra' : (c.tipo === 'CONSIGNACAO' ? 'Consignação' : c.tipo);
@@ -96,10 +129,39 @@ function mostrar(c) {
     linha('Instrumento / Produto', c.produto) +
     (c.servico ? linha('Serviço', c.servico) : '') +
     linha('Valor', moeda(c.valor), true) +
-    '<div class="secao"><h3>Sobre este contrato</h3>' +
-    '<p>Este documento registra a ' + esc(tipoTxt.toLowerCase()) + ' do instrumento acima pela Loja Mercado Musical, conforme os termos combinados na loja. A avaliação final e a conferência do instrumento são feitas presencialmente.</p>' +
-    '<p>Em caso de dúvida, fale com a loja no WhatsApp (41) 3246-5900.</p></div>';
+    clausulas_(c.tipo) +
+    '<div id="aceiteArea"></div>';
   document.getElementById('acao').innerHTML = '<a class="btn-amarelo" href="https://wa.me/554132465900?text=' + encodeURIComponent('Olá! Vim pelo contrato nº ' + c.numero + ' e tenho uma dúvida.') + '" target="_blank" rel="noopener">Falar com a loja no WhatsApp</a> <button class="btn-amarelo" type="button" onclick="window.print()">Imprimir</button>';
+  mostrarAceite(c);
+}
+function mostrarAceite(c) {
+  var area = document.getElementById('aceiteArea');
+  if (!area) return;
+  if (c.aceite) {
+    area.innerHTML = '<div class="aceite-ok">✓ Contrato aceito em ' + esc(c.aceite) + '</div>';
+    return;
+  }
+  area.innerHTML = '<div class="aceite-area"><p>Ao tocar no botão abaixo você confirma que leu e aceita todos os termos deste contrato.</p><button class="btn-amarelo" type="button" id="btnAceitar">Aceito os termos do contrato</button><p id="aceiteMsg" class="muted" style="margin-top:10px"></p></div>';
+  document.getElementById('btnAceitar').addEventListener('click', function () {
+    var btn = document.getElementById('btnAceitar');
+    var msg = document.getElementById('aceiteMsg');
+    btn.disabled = true;
+    btn.textContent = 'Registrando...';
+    chamarBackend('aceitar', { numero: NUMERO, token: TOKEN }).then(function (resp) {
+      if (resp.ok && resp.aceite) {
+        c.aceite = resp.aceite;
+        mostrarAceite(c);
+      } else {
+        btn.disabled = false;
+        btn.textContent = 'Aceito os termos do contrato';
+        msg.textContent = resp.erro || 'Não consegui registrar o aceite agora. Tente de novo.';
+      }
+    }).catch(function () {
+      btn.disabled = false;
+      btn.textContent = 'Aceito os termos do contrato';
+      msg.textContent = 'Não consegui registrar o aceite agora. Tente de novo.';
+    });
+  });
 }
 function mostrarErro(msg) {
   document.getElementById('conteudo').innerHTML = '<p class="erro">' + esc(msg) + '</p><p class="muted">Confira o link enviado pela loja ou fale com a loja no WhatsApp (41) 3246-5900.</p>';
