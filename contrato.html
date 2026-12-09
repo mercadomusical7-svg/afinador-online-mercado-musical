@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contrato — Mercado Musical</title>
+<style>
+  :root { --amarelo: #FED42A; --preto: #1a1a1a; --cinza-fundo: #f2f2f2; --cinza-borda: #d9d9d9; --texto: #222; --muted: #666; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: var(--cinza-fundo); color: var(--texto); }
+  .voltar { display: block; background: var(--preto); color: #fff; text-decoration: none; padding: 10px 20px; font-size: 14px; font-weight: bold; }
+  .voltar span { color: var(--amarelo); }
+  header { background: var(--amarelo); color: #000; padding: 18px 20px; }
+  header h1 { margin: 0; font-size: 24px; }
+  header p { margin: 4px 0 0; font-size: 14px; }
+  main { max-width: 760px; margin: 0 auto; padding: 20px 16px 40px; }
+  .card { background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+  .card h2 { margin: 0 0 4px; font-size: 22px; }
+  .card .sub { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+  .linha { display: flex; justify-content: space-between; gap: 12px; padding: 10px 2px; border-bottom: 1px solid #eee; font-size: 15px; flex-wrap: wrap; }
+  .linha b { color: var(--muted); font-weight: normal; font-size: 13px; text-transform: uppercase; }
+  .linha .valor { font-weight: bold; text-align: right; }
+  .valor-destaque { font-size: 22px; color: #000; }
+  .secao { margin-top: 20px; }
+  .secao h3 { margin: 0 0 6px; font-size: 16px; }
+  .secao p { font-size: 14px; line-height: 1.6; color: #444; margin: 0 0 10px; }
+  .erro { color: #d32f2f; font-size: 15px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .btn-amarelo { display: inline-block; background: var(--amarelo); border: none; border-radius: 8px; padding: 12px 22px; font-size: 15px; font-weight: bold; cursor: pointer; color: #000; text-decoration: none; margin-top: 16px; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 16px 30px; }
+  @media print { .voltar, .btn-amarelo, footer { display: none; } body { background: #fff; } .card { box-shadow: none; } }
+</style>
+</head>
+<body>
+<a class="voltar" href="https://www.lojamercadomusical.com.br">← <span>Mercado Musical</span> — voltar para a loja</a>
+<header>
+  <h1>Contrato</h1>
+  <p>Loja Mercado Musical — Curitiba</p>
+</header>
+<main>
+  <div class="card" id="conteudo">
+    <p class="muted">Carregando contrato...</p>
+  </div>
+  <p id="acao" style="text-align:center"></p>
+</main>
+<footer>
+  Mercado Musical — Shopping Boulevard, Loja 2006, BR-116, Linha Verde, 16303, Xaxim, Curitiba — WhatsApp (41) 3246-5900
+</footer>
+<script>
+const CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbyecN8HGQH_9rt3YRLBmY_b0LGOWfMqwWM33JuaniPkQR8TN28Uj5Z4j9D5HTfQVw_q/exec' }; // Web App "Sistema de Contratos - Mercado Musical"
+const params = new URLSearchParams(location.search);
+const state = { mock: params.get('mock') === '1' };
+const NUMERO = params.get('n') || params.get('numero') || '';
+const TOKEN = params.get('t') || params.get('token') || '';
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function moeda(v) {
+  return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
+function chamarBackend(action, p) {
+  p = p || {};
+  p.action = action;
+  if (state.mock) return Promise.resolve(mockBackend_(action, p));
+  if (!CONFIG.API_URL) return Promise.reject(new Error('Backend não configurado.'));
+  return fetch(CONFIG.API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(p)
+  }).then(function (r) { return r.json(); });
+}
+function mockBackend_(action, p) {
+  if (action === 'contrato') {
+    if (String(p.token || '') !== 'abc123def456') return { ok: false, erro: 'Link inválido ou expirado. Peça um novo link à loja.' };
+    return { ok: true, contrato: { numero: '125', tipo: 'COMPRA', vendedor: 'Marcos Silva', rg: '1234567', cpf: '123.456.789-01', cep: '81690-300', rua: 'Rua João Bettega', enderecoNumero: '100', complemento: '', bairro: 'Portão', cidade: 'Curitiba', estado: 'PR', telefone: '(41) 98765-4321', email: 'marcos@email.com', servico: '', valor: 4500, data: '09/12/2026', produto: '250 - Guitarra Tagima T-640 - Disponível' } };
+  }
+  return { ok: false, erro: 'Ação desconhecida: ' + action };
+}
+function linha(rotulo, valor, destaque) {
+  if (valor === '' || valor == null) return '';
+  return '<div class="linha"><b>' + esc(rotulo) + '</b><span class="valor' + (destaque ? ' valor-destaque' : '') + '">' + esc(valor) + '</span></div>';
+}
+function mostrar(c) {
+  var endereco = [c.rua, c.enderecoNumero ? 'nº ' + c.enderecoNumero : '', c.complemento, c.bairro, c.cidade, c.estado].filter(Boolean).join(', ');
+  var tipoTxt = c.tipo === 'COMPRA' ? 'Compra' : (c.tipo === 'CONSIGNACAO' ? 'Consignação' : c.tipo);
+  document.getElementById('conteudo').innerHTML =
+    '<h2>Contrato nº ' + esc(c.numero) + '</h2>' +
+    '<p class="sub">' + esc(tipoTxt) + ' — ' + esc(c.data) + '</p>' +
+    linha('Vendedor', c.vendedor) +
+    linha('RG', c.rg) +
+    linha('CPF', c.cpf) +
+    linha('Telefone', c.telefone) +
+    (c.email ? linha('E-mail', c.email) : '') +
+    linha('Endereço', endereco) +
+    linha('Instrumento / Produto', c.produto) +
+    (c.servico ? linha('Serviço', c.servico) : '') +
+    linha('Valor', moeda(c.valor), true) +
+    '<div class="secao"><h3>Sobre este contrato</h3>' +
+    '<p>Este documento registra a ' + esc(tipoTxt.toLowerCase()) + ' do instrumento acima pela Loja Mercado Musical, conforme os termos combinados na loja. A avaliação final e a conferência do instrumento são feitas presencialmente.</p>' +
+    '<p>Em caso de dúvida, fale com a loja no WhatsApp (41) 3246-5900.</p></div>';
+  document.getElementById('acao').innerHTML = '<a class="btn-amarelo" href="https://wa.me/554132465900?text=' + encodeURIComponent('Olá! Vim pelo contrato nº ' + c.numero + ' e tenho uma dúvida.') + '" target="_blank" rel="noopener">Falar com a loja no WhatsApp</a> <button class="btn-amarelo" type="button" onclick="window.print()">Imprimir</button>';
+}
+function mostrarErro(msg) {
+  document.getElementById('conteudo').innerHTML = '<p class="erro">' + esc(msg) + '</p><p class="muted">Confira o link enviado pela loja ou fale com a loja no WhatsApp (41) 3246-5900.</p>';
+}
+// Proteção: o link tem um código único por contrato. Sem o código certo,
+// nem trocando o número no endereço dá para abrir outro contrato.
+// A página é só leitura — não tem como editar, alterar ou apagar nada.
+if (!NUMERO || !TOKEN) {
+  mostrarErro('Link incompleto. Abra o link enviado pela loja.');
+} else {
+  chamarBackend('contrato', { numero: NUMERO, token: TOKEN }).then(function (resp) {
+    if (resp.ok && resp.contrato) mostrar(resp.contrato);
+    else mostrarErro(resp.erro || 'Contrato não encontrado.');
+  }).catch(function () {
+    mostrarErro('Não consegui carregar o contrato agora. Tente de novo em alguns instantes.');
+  });
+}
+</script>
+</body>
+</html>
