@@ -29,7 +29,7 @@
   }
   h2 { font-size: 18px; font-weight: 800; margin-bottom: 14px; }
   h2 + p { font-size: 15px; margin-bottom: 4px; }
-  label.campo { display: block; margin-bottom: 16px; }
+  label.campo { display: block; margin-bottom: 16px; position: relative; }
   label.campo > span {
     display: block;
     font-size: 14px;
@@ -95,6 +95,37 @@
     cursor: pointer;
   }
   button:disabled { opacity: 0.6; cursor: wait; }
+  .sugestoes {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    margin-top: 4px;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.15);
+    z-index: 10;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+  .sugestoes.mostrar { display: block; }
+  .sugestoes button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    color: #1a1a1a;
+    border: 0;
+    border-radius: 0;
+    padding: 11px 12px;
+    font-size: 15px;
+    font-weight: 400;
+    cursor: pointer;
+  }
+  .sugestoes button:hover, .sugestoes button:focus { background: #FFF8D6; }
+  .sugestoes button small { color: #555; }
   .erro {
     display: none;
     color: #b00020;
@@ -197,7 +228,7 @@
 
   <section>
     <h2>Como funciona</h2>
-    <p>Digite marca, modelo, ano e estado do instrumento. A gente busca o preço dele novo ao vivo no Mercado Livre e mostra na hora quanto ele vale usado, em média. <strong>Você não precisa saber o preço do novo.</strong></p>
+    <p>Digite marca, modelo, ano e estado do instrumento. Conforme você digita, aparecem sugestões com o nome certo do modelo — toque numa sugestão para preencher. A gente busca o preço dele novo ao vivo no Mercado Livre e mostra na hora quanto ele vale usado, em média. <strong>Você não precisa saber o preço do novo.</strong></p>
   </section>
 
   <section>
@@ -217,12 +248,15 @@
 
       <label class="campo">
         <span>Marca</span>
-        <input type="text" id="marca" placeholder="Ex.: Tagima">
+        <input type="text" id="marca" placeholder="Ex.: Tagima" autocomplete="off">
+        <div class="sugestoes" id="sug-marca"></div>
       </label>
 
       <label class="campo">
         <span>Modelo</span>
-        <input type="text" id="modelo" placeholder="Ex.: T-635">
+        <input type="text" id="modelo" placeholder="Ex.: T-635" autocomplete="off">
+        <div class="sugestoes" id="sug-modelo"></div>
+        <small>Se aparecer a sugestão com o nome certo, toque nela — a busca vai com o nome exato.</small>
       </label>
 
       <label class="campo">
@@ -327,6 +361,245 @@
   };
   var ANO_ATUAL = 2026;
 
+  // Normaliza texto para comparar: minúsculo, sem acento, só letras e números.
+  function norm(s) {
+    return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+  }
+
+  // BANCO DE MODELOS — só NOMES, nenhum preço aqui. O preço do novo continua
+  // vindo ao vivo do Mercado Livre. Cada entrada tem a marca, o nome canônico
+  // do modelo e apelidos/variações (erros de digitação comuns e formas curtas).
+  var BANCO_MODELOS = [
+    // Violão
+    { b: 'Tonante', m: 'TN39N', a: ['TN39'] },
+    { b: 'Tonante', m: 'TN39P', a: ['TN39'] },
+    { b: 'Tonante', m: 'TN36P', a: ['TN36'] },
+    { b: 'Tonante', m: 'TN36N', a: ['TN36'] },
+    { b: 'Tonante', m: 'Etna 40', a: ['Etna'] },
+    { b: 'Tonante', m: 'Opala 40', a: ['Opala'] },
+    { b: 'Tonante', m: 'Lorenzzo 39', a: ['Lorenzzo', 'Lorenzo'] },
+    { b: 'Tonante', m: 'Citrino 36', a: ['Citrino'] },
+    { b: 'Tonante', m: 'Viola Caipira', a: ['Viola'] },
+    { b: 'Giannini', m: 'S14BK', a: ['S14', 'S14 BK'] },
+    { b: 'Giannini', m: 'N14N', a: ['N14', 'N14 N'] },
+    { b: 'Giannini', m: 'GSF3', a: ['GSF 3'] },
+    { b: 'Giannini', m: 'GNF1D', a: ['GNF1', 'GNF 1D'] },
+    { b: 'Giannini', m: 'GF1D', a: ['GF1', 'GF 1D'] },
+    { b: 'Giannini', m: 'GTG-36S', a: ['GTG36S', 'GTG 36'] },
+    { b: 'Giannini', m: 'GNF 3', a: ['GNF3'] },
+    { b: 'Giannini', m: 'GDR Plus', a: ['GDR'] },
+    { b: 'Giannini', m: 'GAD Plus', a: ['GAD'] },
+    { b: 'Giannini', m: 'Start NRBK', a: ['Start', 'NRBK'] },
+    { b: 'Tagima', m: 'TW15', a: ['TW 15'] },
+    { b: 'Tagima', m: 'Kansas', a: ['Kansas'] },
+    { b: 'Tagima', m: 'Juninho Afram', a: ['Afram'] },
+    { b: 'Tagima', m: 'T-635', a: ['T635', 'T 635'] },
+    { b: 'Tagima', m: 'T-640', a: ['T640', 'T 640'] },
+    { b: 'Crafter', m: 'GAE 6', a: ['GAE6', 'GAE'] },
+    { b: 'Cort', m: 'Folk Earth', a: ['Earth'] },
+    { b: 'Cort', m: 'Jumbo CJ1', a: ['CJ1', 'CJ 1', 'Jumbo'] },
+    { b: 'Ibanez', m: 'A300W', a: ['A300', 'A 300W'] },
+    { b: 'Seizi', m: 'Supreme Ryu', a: ['Ryu', 'Supreme'] },
+    { b: 'Seizi', m: 'Supreme Kaiju', a: ['Kaiju'] },
+    { b: 'Rozini', m: 'RX315', a: ['RX 315'] },
+    { b: 'Rozini', m: 'VRX201', a: ['VRX 201'] },
+    { b: 'Rozini', m: 'Viola Caipira', a: ['Viola'] },
+    { b: 'Zelmer', m: 'Heritage Spruce', a: ['Heritage', 'Spruce'] },
+    { b: 'Zelmer', m: 'Heritage Greyburst', a: ['Heritage Greyburst', 'Greyburst'] },
+    { b: 'Zelmer', m: 'Myth 36', a: ['Myth'] },
+    { b: 'Zelmer', m: 'Nylon 39', a: ['Nylon 39'] },
+    // "Forrest" é o Strinberg FS4D Forest — o cliente escreve "Strenberg Forrest" e acha nada.
+    { b: 'Strinberg', m: 'FS4D', a: ['FS4D Forest', 'FS4D Forrest', 'Forest FS4D', 'Forrest FS4D', 'Forest', 'Forrest', 'FS4D MGS', 'FS4D CD', 'FS-4D', 'FS 4D'] },
+    { b: 'Strinberg', m: 'SD200C', a: ['SD200C TOS', 'SD200', 'SD 200C', 'SD-200C', 'SD200C NS'] },
+    { b: 'Strinberg', m: 'FS1A', a: ['FS1A', 'FS 1A'] },
+    { b: 'Takamine', m: 'GD12CE', a: ['GD12', 'GD 12CE'] },
+    { b: 'Michael', m: 'VME 700', a: ['VME700', 'VME 700'] },
+    { b: 'Marques', m: 'Jumbo', a: ['Jumbo'] },
+    { b: 'Fender', m: 'CD60CE', a: ['CD60CE', 'CD 60CE', 'CD-60CE'] },
+    { b: 'Fender', m: 'CD-60', a: ['CD60', 'CD 60'] },
+    { b: 'Yamaha', m: 'C40', a: ['C40'] },
+    { b: 'Yamaha', m: 'F310', a: ['F310', 'F 310'] },
+    // Guitarra
+    { b: 'Tagima', m: 'Almach', a: ['Almach'] },
+    { b: 'Tagima', m: 'TW530', a: ['TW 530'] },
+    { b: 'Tagima', m: 'TG-520', a: ['TG520', 'TG 520'] },
+    { b: 'Tagima', m: 'TG-500', a: ['TG500', 'TG 500'] },
+    { b: 'Tagima', m: 'MG30', a: ['MG 30'] },
+    { b: 'Michael', m: 'GMS250LH', a: ['GMS250', 'GMS 250LH', 'GMS250 LH'] },
+    { b: 'Michael', m: 'GMT420', a: ['GMT 420'] },
+    { b: 'Michael', m: 'GMS400', a: ['GMS 400'] },
+    { b: 'Giannini', m: 'G-300', a: ['G300', 'G 300'] },
+    { b: 'Giannini', m: 'G101', a: ['G 101'] },
+    { b: 'Cort', m: 'G50 HSS', a: ['G50', 'G 50 HSS'] },
+    { b: 'Cort', m: 'G50 SSS', a: ['G50 SSS'] },
+    { b: 'Seizi', m: 'Katana Venom', a: ['Venom', 'Katana'] },
+    { b: 'Seizi', m: 'Budokan', a: ['Budokan'] },
+    { b: 'Seizi', m: 'Katana Musashi', a: ['Musashi'] },
+    { b: 'Vintage', m: 'V100', a: ['V100', 'V 100'] },
+    { b: 'Ibanez', m: 'GRG270', a: ['GRG 270', 'GRG270'] },
+    { b: 'Stagg', m: 'L350', a: ['L 350'] },
+    { b: 'Tonante', m: 'Valentines', a: ['Valentines'] },
+    { b: 'Tonante', m: 'Cecille', a: ['Cecille'] },
+    { b: 'Aria', m: 'J-1', a: ['J1', 'J 1'] },
+    { b: 'Aria', m: 'TEG-002', a: ['TEG002', 'TEG 002'] },
+    { b: 'Waldman', m: 'WIGR-220', a: ['WIGR220', 'WIGR 220'] },
+    { b: 'Waldman', m: 'WIGR131X', a: ['WIGR 131X'] },
+    { b: 'Waldman', m: 'WIGR-120', a: ['WIGR120', 'WIGR 120'] },
+    { b: 'Strinberg', m: 'STS100', a: ['STS 100'] },
+    { b: 'Squier', m: 'Affinity Stratocaster', a: ['Affinity', 'Squier Strat'] },
+    { b: 'Gibson', m: 'Les Paul Standard', a: ['Les Paul', 'Les Paul Standard'] },
+    // Baixo
+    { b: 'Tagima', m: 'Jang 5', a: ['Jang5', 'Jang'] },
+    { b: 'Tagima', m: 'TW-73', a: ['TW73', 'TW 73'] },
+    { b: 'Tagima', m: 'TW-66', a: ['TW66', 'TW 66'] },
+    { b: 'Tagima', m: 'TJB-4S', a: ['TJB4S', 'TJB 4S', 'TJB4'] },
+    { b: 'Aria', m: '5C', a: ['5C'] },
+    { b: 'Michael', m: 'BMJ500', a: ['BMJ 500'] },
+    { b: 'Waldman', m: 'GJJ-200XL', a: ['GJJ200XL', 'GJJ 200XL'] },
+    { b: 'Waldman', m: 'GJJF350A', a: ['GJJF 350A'] },
+    { b: 'Tonante', m: 'Theodor', a: ['Theodor'] },
+    { b: 'Tonante', m: 'Jazzmine', a: ['Jazzmine'] },
+    { b: 'Giannini', m: 'GB100', a: ['GB 100'] },
+    // Teclado
+    { b: 'Yamaha', m: 'P45', a: ['P 45', 'P-45'] },
+    { b: 'Yamaha', m: 'PSR E360', a: ['PSR E360', 'E360'] },
+    { b: 'Yamaha', m: 'YPT-280', a: ['YPT280', 'YPT 280'] },
+    { b: 'Casio', m: 'CTS200', a: ['CT-S200', 'CTS 200', 'CT S200'] },
+    { b: 'Roland', m: 'Revas KB 330', a: ['Revas', 'KB330', 'KB 330'] },
+    { b: 'Kurzweil', m: 'SP76', a: ['SP 76'] },
+    { b: 'Harmonics', m: 'HE-300', a: ['HE300', 'HE 300'] }
+  ];
+
+  // Apelidos e erros de digitação comuns de marca -> marca certa.
+  var APELIDOS_MARCA = {
+    'strenberg': 'Strinberg', 'stinberg': 'Strinberg', 'strinber': 'Strinberg', 'strimberg': 'Strinberg',
+    'tajima': 'Tagima', 'tagyma': 'Tagima',
+    'gianini': 'Giannini', 'gianinni': 'Giannini',
+    'cort': 'Cort', 'tonante': 'Tonante', 'crafter': 'Crafter', 'seizi': 'Seizi', 'rozini': 'Rozini',
+    'zelmer': 'Zelmer', 'takamine': 'Takamine', 'michael': 'Michael', 'marques': 'Marques',
+    'ibanez': 'Ibanez', 'vintage': 'Vintage', 'stagg': 'Stagg', 'aria': 'Aria', 'waldman': 'Waldman',
+    'yamaha': 'Yamaha', 'casio': 'Casio', 'roland': 'Roland', 'kurzweil': 'Kurzweil',
+    'harmonics': 'Harmonics', 'fender': 'Fender', 'gibson': 'Gibson', 'squier': 'Squier',
+    'epiphone': 'Epiphone', 'taylor': 'Taylor'
+  };
+
+  // Índice: chave normalizada -> entrada do banco (busca exata).
+  var INDICE_MODELOS = {};
+  (function montarIndice() {
+    function add(chave, e) {
+      var k = norm(chave);
+      if (!k) return;
+      if (!INDICE_MODELOS[k]) INDICE_MODELOS[k] = e;
+    }
+    for (var i = 0; i < BANCO_MODELOS.length; i++) {
+      var e = BANCO_MODELOS[i];
+      add(e.b + ' ' + e.m, e);
+      add(e.m, e);
+      for (var j = 0; j < (e.a || []).length; j++) {
+        add(e.a[j], e);
+        add(e.b + ' ' + e.a[j], e);
+      }
+    }
+  })();
+
+  // Corrige a marca digitada (apelido ou erro comum) para o nome certo; se a
+  // marca não estiver no banco, devolve o que foi digitado.
+  function marcaCanon(marca) {
+    var n = norm(marca);
+    if (!n) return '';
+    if (APELIDOS_MARCA[n]) return APELIDOS_MARCA[n];
+    for (var i = 0; i < BANCO_MODELOS.length; i++) {
+      if (norm(BANCO_MODELOS[i].b) === n) return BANCO_MODELOS[i].b;
+    }
+    return marca;
+  }
+
+  // Resolve marca/modelo digitados para o nome canônico do banco.
+  // Ex.: "Strenberg Forrest" -> { b: 'Strinberg', m: 'FS4D' }.
+  // Devolve null quando não há correspondência no banco.
+  function resolverModelo(marca, modelo) {
+    var marcaCan = marcaCanon(marca);
+    var modeloNorm = norm(modelo);
+    if (!modeloNorm) return null;
+    var e = null;
+    // 1) marca + modelo exatos.
+    if (marcaCan) e = INDICE_MODELOS[norm(marcaCan + ' ' + modelo)];
+    // 2) modelo ou apelido exato.
+    if (!e) e = INDICE_MODELOS[modeloNorm];
+    // 3) por trecho: o digitado está contido no modelo canônico (ou num apelido) ou vice-versa.
+    if (!e) {
+      var candidatos = [];
+      for (var i = 0; i < BANCO_MODELOS.length; i++) {
+        var ent = BANCO_MODELOS[i];
+        var mNorm = norm(ent.m);
+        var achou = modeloNorm.length >= 3 &&
+          (mNorm.indexOf(modeloNorm) !== -1 || modeloNorm.indexOf(mNorm) !== -1);
+        if (!achou) {
+          for (var j = 0; j < (ent.a || []).length; j++) {
+            var aNorm = norm(ent.a[j]);
+            if (modeloNorm.length >= 3 &&
+                (aNorm.indexOf(modeloNorm) !== -1 || modeloNorm.indexOf(aNorm) !== -1)) {
+              achou = true;
+              break;
+            }
+          }
+        }
+        if (achou) candidatos.push(ent);
+      }
+      if (candidatos.length) {
+        if (marcaCan) {
+          for (var k = 0; k < candidatos.length; k++) {
+            if (candidatos[k].b === marcaCan) { e = candidatos[k]; break; }
+          }
+        }
+        if (!e) e = candidatos[0];
+      }
+    }
+    if (!e) return null;
+    return { b: e.b, m: e.m };
+  }
+
+  // Sugestões de modelo enquanto o cliente digita (até 6). Se a marca já foi
+  // preenchida, só sugere modelos dessa marca.
+  function sugestoesModelo(texto, marca) {
+    var t = norm(texto);
+    if (!t || t.length < 2) return [];
+    var marcaCan = marca ? marcaCanon(marca) : '';
+    var out = [];
+    for (var i = 0; i < BANCO_MODELOS.length; i++) {
+      var e = BANCO_MODELOS[i];
+      if (marcaCan && e.b !== marcaCan) continue;
+      var alvo = norm(e.b + ' ' + e.m) + ' ' + norm(e.m);
+      var hit = alvo.indexOf(t) !== -1;
+      if (!hit) {
+        for (var j = 0; j < (e.a || []).length; j++) {
+          var aNorm = norm(e.a[j]);
+          if (aNorm.indexOf(t) !== -1 || t.indexOf(aNorm) !== -1) { hit = true; break; }
+        }
+      }
+      if (hit) out.push(e);
+      if (out.length >= 6) break;
+    }
+    return out;
+  }
+
+  // Sugestões de marca enquanto o cliente digita (até 6). Vale também para
+  // erros de digitação (ex.: "stren" sugere Strinberg).
+  function sugestoesMarca(texto) {
+    var t = norm(texto);
+    if (!t || t.length < 2) return [];
+    var vistos = {};
+    var out = [];
+    function add(b) { if (!vistos[b]) { vistos[b] = true; out.push(b); } }
+    for (var i = 0; i < BANCO_MODELOS.length; i++) {
+      if (norm(BANCO_MODELOS[i].b).indexOf(t) !== -1) add(BANCO_MODELOS[i].b);
+    }
+    for (var chave in APELIDOS_MARCA) {
+      if (chave.indexOf(t) !== -1 || t.indexOf(chave) !== -1) add(APELIDOS_MARCA[chave]);
+    }
+    return out.slice(0, 6);
+  }
+
   function formatarReais(valor) {
     return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
   }
@@ -394,7 +667,7 @@
     var valorMax = arredondar10(precoNovo * faixa.max * fatorEstado.mult);
     var media = arredondar10((valorMin + valorMax) / 2);
     document.getElementById('resultado-titulo').textContent =
-      'Seu ' + nome.toLowerCase() + ' vale mais ou menos';
+      'Seu ' + nome.charAt(0).toLowerCase() + nome.slice(1) + ' vale mais ou menos';
     document.getElementById('resultado-novo').textContent = formatarReais(precoNovo);
     document.getElementById('resultado-fonte').textContent = fonteTexto;
     document.getElementById('resultado-media').textContent = formatarReais(media);
@@ -450,7 +723,12 @@
     }
     var faixa = faixaParaIdade(idade);
     var fatorEstado = FATOR_ESTADO[estado];
-    var nome = [tipo, marca, modelo].filter(function (p) { return p; }).join(' ');
+    // Nome canônico do banco quando houver correspondência (corrige erros de digitação).
+    var resolvido = resolverModelo(marca, modelo);
+    var marcaBusca = resolvido ? resolvido.b : (marcaCanon(marca) || marca);
+    var modeloBusca = resolvido ? resolvido.m : modelo;
+    var nome = resolvido ? [tipo, resolvido.b, resolvido.m].join(' ') :
+      [tipo, marca, modelo].filter(function (p) { return p; }).join(' ');
 
     var btn = document.getElementById('btn-ver');
     btn.disabled = true;
@@ -458,21 +736,41 @@
     var status = document.getElementById('status');
     status.style.display = 'block';
 
-    // O preço do novo vem SÓ do Mercado Livre, ao vivo.
-    var consulta = [marca, modelo].filter(function (p) { return p; }).join(' ');
-    buscarPrecoML(consulta).then(function (precoML) {
+    // O preço do novo vem SÓ do Mercado Livre, ao vivo. Tenta primeiro a busca
+    // exata com o nome canônico; se não achar nada, tenta buscas mais amplas.
+    var consultas = [];
+    function addConsulta(q) {
+      q = (q || '').replace(/\s+/g, ' ').trim();
+      if (q && consultas.indexOf(q) === -1) consultas.push(q);
+    }
+    addConsulta(marcaBusca + ' ' + modeloBusca);
+    addConsulta(modeloBusca);
+    var termos = modeloBusca.split(/\s+/);
+    if (termos.length > 1) addConsulta(marcaBusca + ' ' + termos.slice(0, -1).join(' '));
+
+    function finalizarBusca() {
       btn.disabled = false;
       btn.textContent = 'Ver quanto vale';
       status.style.display = 'none';
-      if (precoML) {
-        mostrarResultado(nome, precoML, 'Menor preço do novo no Mercado Livre', faixa, fatorEstado, idade, anoInformado);
-        return;
-      }
+    }
+    function mostrarManual() {
       contextoAtual = { nome: nome, faixa: faixa, fatorEstado: fatorEstado, idade: idade, anoInformado: anoInformado };
       document.getElementById('erro-manual').style.display = 'none';
       document.getElementById('preco-manual').style.display = 'block';
       document.getElementById('preco-manual').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+    }
+    function tentar(indice) {
+      if (indice >= consultas.length) { finalizarBusca(); mostrarManual(); return; }
+      buscarPrecoML(consultas[indice]).then(function (preco) {
+        if (preco) {
+          finalizarBusca();
+          mostrarResultado(nome, preco, 'Menor preço do novo no Mercado Livre', faixa, fatorEstado, idade, anoInformado);
+        } else {
+          tentar(indice + 1);
+        }
+      });
+    }
+    tentar(0);
   });
 
   document.getElementById('btn-calcular-manual').addEventListener('click', function () {
@@ -487,6 +785,42 @@
     if (!contextoAtual) return;
     mostrarResultado(contextoAtual.nome, preco, 'Preço do novo informado por você',
       contextoAtual.faixa, contextoAtual.fatorEstado, contextoAtual.idade, contextoAtual.anoInformado);
+  });
+
+  // Sugestões clicáveis enquanto o cliente digita marca e modelo.
+  function ligarSugestoes(inputId, caixaId, buscar, aoEscolher) {
+    var input = document.getElementById(inputId);
+    var caixa = document.getElementById(caixaId);
+    function fechar() { caixa.classList.remove('mostrar'); caixa.innerHTML = ''; }
+    input.addEventListener('input', function () {
+      var itens = buscar(input.value);
+      if (!itens.length) { fechar(); return; }
+      caixa.innerHTML = '';
+      itens.forEach(function (item) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = item.rotulo;
+        b.addEventListener('click', function () { aoEscolher(item); fechar(); input.focus(); });
+        caixa.appendChild(b);
+      });
+      caixa.classList.add('mostrar');
+    });
+    input.addEventListener('blur', function () { setTimeout(fechar, 150); });
+    input.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechar(); });
+  }
+  ligarSugestoes('marca', 'sug-marca', function (texto) {
+    return sugestoesMarca(texto).map(function (b) { return { rotulo: b, valor: b }; });
+  }, function (item) {
+    document.getElementById('marca').value = item.valor;
+  });
+  ligarSugestoes('modelo', 'sug-modelo', function (texto) {
+    var marca = document.getElementById('marca').value;
+    return sugestoesModelo(texto, marca).map(function (e) {
+      return { rotulo: e.b + ' ' + e.m, valor: e };
+    });
+  }, function (item) {
+    document.getElementById('marca').value = item.valor.b;
+    document.getElementById('modelo').value = item.valor.m;
   });
 </script>
 
