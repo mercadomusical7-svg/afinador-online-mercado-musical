@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aulas Online Grátis — Mercado Musical</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f5f5f5;
+    color: #1a1a1a;
+    line-height: 1.55;
+  }
+  header {
+    background: #FED42A;
+    padding: 30px 20px 26px;
+    text-align: center;
+  }
+  header h1 { font-size: 27px; font-weight: 800; color: #000; line-height: 1.2; }
+  header p { margin-top: 8px; font-size: 15px; color: #000; }
+  main { max-width: 860px; margin: 0 auto; padding: 20px 16px 32px; }
+  section {
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  h2 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+  .intro { font-size: 15px; color: #333; margin-bottom: 4px; }
+  fieldset { border: 0; margin-bottom: 16px; }
+  fieldset legend {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    padding: 0;
+  }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { position: relative; }
+  .chip input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .chip span {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid #ccc;
+    border-radius: 999px;
+    background: #fff;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .chip input:checked + span {
+    background: #FED42A;
+    border-color: #000;
+    font-weight: 700;
+  }
+  .chip input:focus + span { outline: 2px solid #000; outline-offset: 2px; }
+  #titulo-lista { font-size: 18px; font-weight: 800; margin: 4px 0 14px; }
+  .grade {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 640px) {
+    .grade { grid-template-columns: 1fr; }
+  }
+  .video {
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .video .player { position: relative; padding-top: 56.25%; background: #000; }
+  .video .player iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: 0;
+  }
+  .video .info { padding: 12px 14px 14px; }
+  .video .info h3 { font-size: 15px; font-weight: 700; line-height: 1.35; margin-bottom: 4px; }
+  .video .info .canal { font-size: 13px; font-weight: 700; color: #555; margin-bottom: 4px; }
+  .video .info p { font-size: 14px; color: #333; }
+  .tag-ingles {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: #eee;
+    border: 1px solid #ccc;
+    border-radius: 999px;
+    padding: 1px 8px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .nota {
+    font-size: 13px;
+    color: #555;
+    margin-top: 16px;
+  }
+  .busca-row { display: flex; gap: 8px; }
+  .busca-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 16px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 999px;
+    background: #fff;
+  }
+  .busca-row input:focus { outline: 2px solid #000; outline-offset: 2px; }
+  .btn-busca {
+    padding: 12px 20px;
+    background: #FED42A;
+    border: 1px solid #000;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+    color: #000;
+    display: inline-block;
+  }
+  .sugestoes { margin-top: 12px; font-size: 13px; color: #555; }
+  .sugestoes button {
+    display: inline-block;
+    margin: 4px 4px 0 0;
+    padding: 5px 12px;
+    font-size: 13px;
+    border: 1px solid #ccc;
+    border-radius: 999px;
+    background: #fff;
+    cursor: pointer;
+  }
+  .grupo-acordes { font-size: 13px; font-weight: 700; color: #555; margin: 12px 0 6px; }
+  .diagrama-wrap { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
+  .diagrama {
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    padding: 16px 20px;
+    text-align: center;
+    max-width: 280px;
+  }
+  .diagrama svg { max-width: 220px; height: auto; display: block; margin: 0 auto; }
+  .posicao { font-size: 13px; color: #333; margin-top: 10px; text-align: left; line-height: 1.6; }
+  footer {
+    background: #000;
+    color: #fff;
+    text-align: center;
+    padding: 26px 20px 30px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  footer strong { color: #FED42A; }
+  footer a { color: #FED42A; text-decoration: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎸 Aulas Online Grátis</h1>
+  <p>Mercado Musical — aprenda a tocar sem sair daqui</p>
+</header>
+
+<main>
+  <section>
+    <h2>Escolha o instrumento e o nível</h2>
+    <p class="intro">Selecione abaixo e assista às aulas grátis na hora, aqui mesmo no site. As aulas são de professores e canais do YouTube — é só apertar o play.</p>
+    <fieldset style="margin-top:16px">
+      <legend>Instrumento</legend>
+      <div class="chips" id="chips-instrumento">
+        <label class="chip"><input type="radio" name="instrumento" value="violao" checked><span>🎸 Violão</span></label>
+        <label class="chip"><input type="radio" name="instrumento" value="ukulele"><span>🪕 Ukulele</span></label>
+        <label class="chip"><input type="radio" name="instrumento" value="guitarra"><span>⚡ Guitarra</span></label>
+        <label class="chip"><input type="radio" name="instrumento" value="baixo"><span>🎵 Baixo</span></label>
+        <label class="chip"><input type="radio" name="instrumento" value="teclado"><span>🎹 Teclado</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Nível</legend>
+      <div class="chips" id="chips-nivel">
+        <label class="chip"><input type="radio" name="nivel" value="iniciante" checked><span>Iniciante</span></label>
+        <label class="chip"><input type="radio" name="nivel" value="intermediario"><span>Intermediário</span></label>
+      </div>
+    </fieldset>
+  </section>
+
+  <section>
+    <div id="titulo-lista">Violão — Iniciante</div>
+    <div class="grade" id="grade"></div>
+    <p class="nota">As aulas são vídeos gratuitos e públicos do YouTube, de canais de professores. Os créditos são dos canais que criaram cada aula. Se algum vídeo não abrir, pode ser a conexão — tente recarregar a página.</p>
+  </section>
+
+  <section>
+    <h2>🔎 Busca de música</h2>
+    <p class="intro">Quer aprender uma música específica? Digite o nome dela (ou do artista) e veja a videoaula aqui mesmo, sem sair da página.</p>
+    <div class="busca-row" style="margin-top:14px">
+      <input type="search" id="busca-musica" placeholder="Ex.: Trem Bala, Evidências, Stand By Me..." aria-label="Buscar música">
+      <button class="btn-busca" id="btn-buscar" type="button">Buscar</button>
+    </div>
+    <div class="sugestoes" id="sugestoes"></div>
+    <div id="resultado-busca" style="margin-top:16px"></div>
+  </section>
+
+  <section>
+    <h2>🎵 Dicionário de acordes</h2>
+    <p class="intro">Clique num acorde para ver o desenho dele no braço do violão: as bolinhas mostram onde colocar cada dedo. Os números são os dedos: 1 indicador, 2 médio, 3 anelar, 4 mínimo. ○ = corda solta, × = não toca.</p>
+    <div id="chips-acordes" style="margin-top:14px"></div>
+    <div class="diagrama-wrap" style="margin-top:16px">
+      <div class="diagrama">
+        <div id="nome-acorde" style="font-size:22px;font-weight:800;margin-bottom:6px">C</div>
+        <div id="desenho-acorde"></div>
+        <div id="posicao-acorde" class="posicao"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>Mercado Musical</strong><br>
+  Shopping Boulevard, Loja 2006 — BR-116, Linha Verde, 16303, Xaxim, Curitiba/PR<br>
+  WhatsApp: (41) 3246-5900 &nbsp;•&nbsp; <a href="https://www.lojamercadomusical.com.br">lojamercadomusical.com.br</a><br>
+  Horários: seg a sex 11h às 21h • sáb 11h às 21h • dom 14h às 18h
+</footer>
+
+<script>
+var AULAS = {
+  "violao-iniciante": [
+    { id: "c18seTLlnBE", titulo: "Primeira AULA DE VIOLÃO para INICIANTES: do zero à primeira música (2 acordes e 1 batida)", canal: "Clube do Violão — Joel Ortis", desc: "Do zero até a primeira música: afinação, nome das cordas, primeiros acordes e batida." },
+    { id: "KwePMy8GOpc", titulo: "Primeira Aula de Violão Iniciantes — Nível Zero", canal: "Iniciantes do Violão — Mário Cristão", desc: "Postura, função das duas mãos e a primeira levada fácil no violão." },
+    { id: "vFsj5pUdpyk", titulo: "MINI CURSO DE VIOLÃO INICIANTE! A PRIMEIRA Música no VIOLÃO - 3 ACORDES", canal: "Heitor Castro", desc: "Sua primeira música com só 3 acordes fáceis, com batida simples." },
+    { id: "c5csk_MhWvA", titulo: "7 MODÕES do AMADO BATISTA no violão com só 3 acordes (Lá, Mi e Ré)", canal: "Clube do Violão — Joel Ortis", desc: "7 clássicos sertanejos com 3 acordes e 1 batida, com os acordes na tela." },
+    { id: "Wq0Xa1NlnvI", titulo: "3 Sucessos Que Parecem DIFÍCEIS... Mas São Muito FÁCEIS! Hits Anos 60", canal: "Violão Sem Drama — Roberta Feroli", desc: "Stand By Me, California Dreamin' e House of the Rising Sun com 4 acordes básicos." },
+    { id: "4-vhWFx-QHo", titulo: "7 MODÕES com só 3 ACORDES e 1 BATIDA pro churrasco (fácil pra iniciante)", canal: "Clube do Violão — Joel Ortis", desc: "8 modões conhecidos com 3 acordes e 1 batida, para tocar com os amigos." }
+  ],
+  "violao-intermediario": [
+    { id: "hZCqd97eths", titulo: "Parece DIFÍCIL, Mas NÃO É: Aprenda Spending My Time do Roxette no Violão!", canal: "Violão Sem Drama — Roberta Feroli", desc: "Acordes simplificados sem pestana e as duas batidas da música, passo a passo." },
+    { id: "dZME3HfkYqc", titulo: "Vou Deixar – Skank | Video Cifra", canal: "Pega o Violão — Fer Bonfim", desc: "Dois acordes com pestana, riffs e solos para ampliar o repertório." },
+    { id: "mqOBtyBP0qY", titulo: "Como Fazer Pestana EM 5 MINUTOS com Biohacking", canal: "Cauê Magrini", desc: "A técnica da pestana com menos esforço e sem dor no dedo." },
+    { id: "DEUTzcC1Mds", titulo: "Como fazer PESTANA no Violão! O Truque para DESBLOQUEAR!", canal: "Vioflex — Prof. Erick", desc: "Posição do dedo, ponto de apoio e treino de troca de acordes com pestana." },
+    { id: "F1SlsFB13K0", titulo: "Como saber o PRÓXIMO ACORDE de qualquer música (sem cifra e sem decorar)", canal: "Jonatha Guitar", desc: "Campo harmônico, tônica e dominante, e exercício para destravar a pestana em 7 dias." }
+  ],
+  "ukulele-iniciante": [
+    { id: "jCQ1FeYCi6A", titulo: "Primeira Aula de Ukulele: Aprenda do Zero e Toque Sua Primeira Música Hoje | Aula 1 Completa", canal: "Toque Ukulele — Paulo Sousa", desc: "Primeiros acordes, batida básica e a primeira música no ukulele." },
+    { id: "cTv-vqmfKkw", titulo: "AULA DE UKULELÊ grátis para iniciantes e crianças! Aprenda sua primeira música!", canal: "Terena Stella", desc: "Primeiros passos e a primeira música, de forma simples e didática." },
+    { id: "4dU0JZ8J9SA", titulo: "A BARATA DIZ QUE TEM no Ukulele | Aula Fácil para Iniciantes!", canal: "Musicativar", desc: "Aprenda a cantiga A Barata com acordes e ritmo, passo a passo." },
+    { id: "8Y5fiqXmfPg", titulo: "Como Tocar Sol Loiro no Ukulele: Tutorial com Dois Acordes simplificados (Armandinho)", canal: "Vinnie Rodrigues", desc: "A música Sol Loiro com só 2 acordes e batida simples." },
+    { id: "Qt2GLRr9Atw", titulo: "Acordes básicos para iniciantes no ukulele", canal: "Toca Ukulele — João Tostes", desc: "Os acordes mais comuns do ukulele, com PDF para baixar e treinar." }
+  ],
+  "ukulele-intermediario": [
+    { id: "8kyycMK-AAo", titulo: "1 batida no ukulele, muitas músicas pra tocar! Sua primeira batida", canal: "Toca Ukulele — João Tostes", desc: "Uma batida só para tocar muitas músicas, com exercícios de 50 a 176 bpm." },
+    { id: "nqCXQZumIdw", titulo: "Aprenda as diferenças entre afinações Low G e High G no ukulele", canal: "Toca Ukulele — João Tostes", desc: "Low G x High G: o que muda no som e quando usar cada afinação." },
+    { id: "_reLpIwiwY0", titulo: "Henehene Kou 'Aka Lesson - Intermediate Chords", canal: "Ukulele Underground — Aldrine Guerrero", desc: "Acordes intermediários com inversões na música Henehene Kou 'Aka. (em inglês)", ingles: true },
+    { id: "dT6HwjLQ_I8", titulo: "The Holly And The Ivy - Ukulele Fingerstyle Tutorial", canal: "Uke On Demand", desc: "Fingerstyle no ukulele: melodia e acompanhamento tocados juntos. (em inglês)", ingles: true }
+  ],
+  "guitarra-iniciante": [
+    { id: "pUMdyEB_Zgs", titulo: "Guitarra Zero - Aula 1: Palhetada Alternada e Sincronismo", canal: "Opus 3 | Aprenda Música", desc: "Ensina palhetada alternada, independência dos dedos e sincronismo entre as mãos." },
+    { id: "-j3ILpR0gR8", titulo: "Guitarra Zero: Aula 7 - Primeiros Acordes", canal: "Opus 3 | Aprenda Música", desc: "Ensina os primeiros acordes na guitarra elétrica." },
+    { id: "yOqDZBRYVu0", titulo: "Guitarra Zero: Aula 8 - Palavras ao Vento (Simplificada)", canal: "Opus 3 | Aprenda Música", desc: "Ensina a tocar a primeira música completa, em versão simplificada." },
+    { id: "s8QGxsZrIXo", titulo: "Cifras e Notas Naturais (Aula 1) - Mini Curso Grátis de Guitarra para Iniciantes", canal: "RODRIGO FERRAREZI - GUITARRA INTENSIVA®", desc: "Ensina cifras e as notas naturais, a base teórica para começar do zero." },
+    { id: "XAVqIBNVeuY", titulo: "Como ler tablaturas: entenda estes 5 símbolos na guitarra", canal: "Rafael Santos - Escola de Guitarra Online", desc: "Ensina a ler tablatura e os 5 símbolos essenciais da guitarra." }
+  ],
+  "guitarra-intermediario": [
+    { id: "1kxc1zfd2tQ", titulo: "Pentatônica - Como aplicar os 5 desenhos, tocar um lick difícil e a aula de Bruce Lee", canal: "Ozielzinho", desc: "Ensina os 5 desenhos da escala pentatônica e como aplicá-los na criação de licks." },
+    { id: "1BSfjr6JwE8", titulo: "COMO USAR O CAGED? | JEITO SIMPLIFICADO PARA INICIANTES", canal: "Opus 3 | Aprenda Música", desc: "Explica o sistema CAGED de forma simplificada para mapear o braço da guitarra." },
+    { id: "4kSk3eXV9ws", titulo: "Curso Acorde/Escala - Aula 3", canal: "Kiko Bragamonte", desc: "Ensina a enxergar as escalas a partir dos acordes, com prática guiada sobre backing track." },
+    { id: "0I9THFb4F1s", titulo: "Bends (Aula 14) - Mini Curso Grátis de Guitarra para Iniciantes", canal: "RODRIGO FERRAREZI - GUITARRA INTENSIVA®", desc: "Ensina a técnica de bend, dobrando a corda para mudar a nota." },
+    { id: "5v_LjlJOL48", titulo: "Power Chords (Aula 20) - Mini Curso Grátis de Guitarra para Iniciantes", canal: "RODRIGO FERRAREZI - GUITARRA INTENSIVA®", desc: "Ensina power chords, a base dos riffs de rock." }
+  ],
+  "baixo-iniciante": [
+    { id: "Sz6rLemlvxc", titulo: "AULA 1 de BAIXO Nível zero - Passo à Passo - INICIANTE - FÁCIL", canal: "Heitor Castro (Aula de violão e Piano)", desc: "Primeira aula do zero, passo a passo, para quem nunca tocou baixo." },
+    { id: "vDEglHjH7XA", titulo: "AULA 1 DE BAIXO - NÍVEL ZERO - TOCANDO SUA PRIMEIRA MÚSICA NA IGREJA", canal: "André Sarmanho", desc: "Aula nível zero que ensina a tocar a primeira música completa no baixo." },
+    { id: "28bgju73fG8", titulo: "AULA 1 - Como tocar BAIXO do ZERO até sua primeira música", canal: "Gui Barreto", desc: "Do zero até a primeira música, com os conceitos necessários para começar a tocar." },
+    { id: "VNJg_-tvcJA", titulo: "Top 6 RIFFS para INICIANTES NO BAIXO", canal: "Marcos Moreira", desc: "Ensina 6 riffs clássicos de baixo de forma simples, trabalhando a mão esquerda." },
+    { id: "H-JaVyRN-VM", titulo: "Aprenda Groove de Guarânia no Contrabaixo - Aula para Iniciantes!", canal: "Primeiros Acordes", desc: "Ensina o groove da guarânia (ritmo sertanejo) com harmonia e exercício prático." }
+  ],
+  "baixo-intermediario": [
+    { id: "_9if1m1cEDM", titulo: "BAIXISTAS ESPERTOS praticam esses 7 ESTUDOS TODOS OS DIAS! | ToqueMaisBaixo Ep300", canal: "ToqueMaisBaixo by DUVALLE", desc: "Rotina com 7 estudos diários: cromatismo, mão direita, escalas, acordes e grooves." },
+    { id: "xDMh53fR_ig", titulo: "BAIXISTA! Pratique esses 5 EXERCÍCIOS todos os dias e VEJA O RESULTADO! | ToqueMaisBaixo Ep274", canal: "ToqueMaisBaixo by DUVALLE", desc: "Cinco práticas diárias de técnica, escalas, arpejos, grooves e improvisação." },
+    { id: "tNQcI3YUoPY", titulo: "[ AULA #8 ] - Escala Pentatônica Maior e Menor", canal: "Francisco Falcon", desc: "Disseca as escalas pentatônicas maior e menor e mostra como aplicá-las nas linhas de baixo." },
+    { id: "rRFG5Nioc2c", titulo: "COMO TOCAR BAIXO NO PAGODE | Sua Primeira Levada Passo a Passo", canal: "Zaza Baixista", desc: "Ensina a primeira levada de pagode com subdivisão rítmica, ghost notes e variações." },
+    { id: "rsujx17vqno", titulo: "FORRÓ NO BAIXO: 4 Níveis para Você DOMINAR Esse Ritmo!", canal: "André Sarmanho", desc: "Ensina o forró no baixo em 4 níveis progressivos, do básico ao avançado." }
+  ],
+  "teclado-iniciante": [
+    { id: "jh8gYNRLD6Y", titulo: "Aula 1 de teclado - do ZERO até sua primeira música (com PDF e Playback)", canal: "Milo Andreo", desc: "Ensina as 7 notas, como achá-las no teclado, noções de partitura e os acordes de Dó maior e Lá menor até tocar a primeira música." },
+    { id: "jRTU59RMbYI", titulo: "Como tocar Teclado do ZERO (aula 1 para iniciantes passo a passo)", canal: "Descomplicando a Música", desc: "Aula passo a passo para quem nunca tocou: encontra as notas no teclado e forma os primeiros acordes." },
+    { id: "KfA3WBRrgLI", titulo: "AULA 2 - Curso de teclado Grátis | Seus Primeiros Acordes no Teclado | CURSO PARA INICIANTES TECLADO", canal: "Anderson Gadioli Teclado Tutoriais", desc: "Ensina os primeiros acordes no teclado, parte de um curso gratuito para iniciantes." },
+    { id: "v7yhT6w1zsU", titulo: "10 Louvores com Apenas 2 Acordes Fáceis /NÍVEL 0 /AULA 1/-TECLADO PARA INICIANTES/como tocar teclado", canal: "INICIANTES DO TECLADO | Prof. Everton Santos", desc: "Ensina a tocar 10 louvores usando apenas 2 acordes (Mi maior e Lá maior), ideal para o nível zero." },
+    { id: "nR7JTAeZySs", titulo: "Como decorar as escalas no teclado/piano - MÉTODO VISUAL", canal: "Descomplicando a Música", desc: "Método visual com 6 exercícios para memorizar as escalas maiores no teclado sem precisar decorar nota por nota." }
+  ],
+  "teclado-intermediario": [
+    { id: "dwYCLEZjM9s", titulo: "MEMORIZE AS ESCALAS COM APENAS 1 DICA!", canal: "Evandro Nunes", desc: "Ensina a montar todas as escalas maiores com uma única dica, usando o ciclo das quintas." },
+    { id: "zUAt0BkBml8", titulo: "Campo Harmônico sem mistério – 1 aula para 1.000 dúvidas", canal: "Descomplicando a Música", desc: "Aula completa sobre campo harmônico e tonalidade, base para acompanhar qualquer música e mudar de tom." },
+    { id: "0oqLLoGs4r4", titulo: "Como criar uma samba de partido alto no teclado", canal: "Primeiros Acordes", desc: "Ensina a criar um arranjo de samba de partido-alto, com harmonia, melodia sincopada e ritmo na mão esquerda." },
+    { id: "-E_AkyrtkOg", titulo: "Você está estudando teclado do jeito errado (e nem percebe)", canal: "Caio Vinicius - Desvendando os Segredos da Música", desc: "Mostra 5 passos para evoluir do iniciante ao intermediário, com campo harmônico, transições e inversões de acordes." },
+    { id: "oi753QkRbI0", titulo: "Como tocar Interstellar no Teclado (Aula de Teclado)", canal: "Milo Andreo", desc: "Tutorial passo a passo da trilha de Interstellar, com melodia na mão direita e acompanhamento na esquerda." }
+  ]
+};
+
+var NOMES = {
+  "violao": "Violão",
+  "ukulele": "Ukulele",
+  "guitarra": "Guitarra",
+  "baixo": "Baixo",
+  "teclado": "Teclado",
+  "iniciante": "Iniciante",
+  "intermediario": "Intermediário"
+};
+
+function sel(nome) {
+  var els = document.querySelectorAll('input[name="' + nome + '"]');
+  for (var i = 0; i < els.length; i++) { if (els[i].checked) return els[i].value; }
+  return null;
+}
+
+function esc(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function render() {
+  var inst = sel("instrumento");
+  var niv = sel("nivel");
+  var chave = inst + "-" + niv;
+  var lista = AULAS[chave] || [];
+  document.getElementById("titulo-lista").textContent = NOMES[inst] + " — " + NOMES[niv] + " (" + lista.length + " aulas)";
+  var html = "";
+  for (var i = 0; i < lista.length; i++) {
+    var v = lista[i];
+    var tag = v.ingles ? '<span class="tag-ingles">em inglês</span>' : "";
+    html += '<div class="video">'
+      + '<div class="player"><iframe src="https://www.youtube.com/embed/' + v.id + '" title="' + esc(v.titulo) + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>'
+      + '<div class="info"><h3>' + esc(v.titulo) + tag + '</h3>'
+      + '<div class="canal">' + esc(v.canal) + '</div>'
+      + '<p>' + esc(v.desc) + '</p></div>'
+      + '</div>';
+  }
+  document.getElementById("grade").innerHTML = html;
+}
+
+var inputs = document.querySelectorAll('input[name="instrumento"], input[name="nivel"]');
+for (var i = 0; i < inputs.length; i++) {
+  inputs[i].addEventListener("change", render);
+}
+render();
+
+/* ------------------------------------------------------------------ */
+/* DICIONÁRIO DE ACORDES — diagramas próprios em SVG.                 */
+/* f = casa em cada corda, da 6ª à 1ª (0 = solta, -1 = não toca).     */
+/* d = dedo em cada corda (1 indicador, 2 médio, 3 anelar, 4 mínimo). */
+/* b = casa da pestana (0 = sem pestana). base = 1ª casa mostrada.    */
+/* ------------------------------------------------------------------ */
+var ACORDES = [
+  { n: "C",  g: "Maiores", f: [-1,3,2,0,1,0], d: [0,3,2,0,1,0], b: 0, base: 1 },
+  { n: "D",  g: "Maiores", f: [-1,-1,0,2,3,2], d: [0,0,0,1,3,2], b: 0, base: 1 },
+  { n: "E",  g: "Maiores", f: [0,2,2,1,0,0], d: [0,2,3,1,0,0], b: 0, base: 1 },
+  { n: "F",  g: "Maiores", f: [1,3,3,2,1,1], d: [1,3,4,2,1,1], b: 1, base: 1 },
+  { n: "G",  g: "Maiores", f: [3,2,0,0,0,3], d: [2,1,0,0,0,3], b: 0, base: 1 },
+  { n: "A",  g: "Maiores", f: [-1,0,2,2,2,0], d: [0,0,1,2,3,0], b: 0, base: 1 },
+  { n: "B",  g: "Maiores", f: [-1,2,4,4,4,2], d: [0,1,3,4,2,1], b: 2, base: 1 },
+  { n: "Am", g: "Menores", f: [-1,0,2,2,1,0], d: [0,0,2,3,1,0], b: 0, base: 1 },
+  { n: "Bm", g: "Menores", f: [-1,2,4,4,3,2], d: [0,1,3,4,2,1], b: 2, base: 1 },
+  { n: "Cm", g: "Menores", f: [-1,3,5,5,4,3], d: [0,1,3,4,2,1], b: 3, base: 3 },
+  { n: "Dm", g: "Menores", f: [-1,-1,0,2,3,1], d: [0,0,0,1,3,2], b: 0, base: 1 },
+  { n: "Em", g: "Menores", f: [0,2,2,0,0,0], d: [0,2,3,0,0,0], b: 0, base: 1 },
+  { n: "Fm", g: "Menores", f: [1,3,3,1,1,1], d: [1,3,4,1,1,1], b: 1, base: 1 },
+  { n: "Gm", g: "Menores", f: [3,5,5,3,3,3], d: [1,3,4,1,1,1], b: 3, base: 3 },
+  { n: "C7",  g: "Com sétima", f: [-1,3,2,3,1,0], d: [0,3,2,4,1,0], b: 0, base: 1 },
+  { n: "D7",  g: "Com sétima", f: [-1,-1,0,2,1,2], d: [0,0,0,1,2,3], b: 0, base: 1 },
+  { n: "E7",  g: "Com sétima", f: [0,2,0,1,0,0], d: [0,2,0,1,0,0], b: 0, base: 1 },
+  { n: "F7",  g: "Com sétima", f: [1,3,1,2,1,1], d: [1,3,1,2,1,1], b: 1, base: 1 },
+  { n: "G7",  g: "Com sétima", f: [3,2,0,0,0,1], d: [3,2,0,0,0,1], b: 0, base: 1 },
+  { n: "A7",  g: "Com sétima", f: [-1,0,2,0,2,0], d: [0,0,2,0,3,0], b: 0, base: 1 },
+  { n: "B7",  g: "Com sétima", f: [-1,2,1,2,0,2], d: [0,2,1,3,0,4], b: 0, base: 1 },
+  { n: "Am7", g: "Com sétima", f: [-1,0,2,0,1,0], d: [0,0,2,0,1,0], b: 0, base: 1 },
+  { n: "Dm7", g: "Com sétima", f: [-1,-1,0,2,1,1], d: [0,0,0,1,2,3], b: 0, base: 1 },
+  { n: "Em7", g: "Com sétima", f: [0,2,0,0,0,0], d: [0,2,0,0,0,0], b: 0, base: 1 }
+];
+
+function svgAcorde(a) {
+  var xs = [34, 62, 90, 118, 146, 174];
+  var y0 = 46, fh = 34, nF = 5;
+  var s = '<svg viewBox="0 0 208 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama do acorde ' + a.n + '">';
+  if (a.base > 1) {
+    s += '<text x="14" y="' + (y0 + fh / 2 + 4) + '" font-size="13" font-weight="700" text-anchor="middle">' + a.base + 'ª</text>';
+  }
+  var i, j;
+  for (i = 0; i < 6; i++) {
+    s += '<line x1="' + xs[i] + '" y1="' + y0 + '" x2="' + xs[i] + '" y2="' + (y0 + fh * nF) + '" stroke="#999" stroke-width="1.5"/>';
+  }
+  for (j = 0; j <= nF; j++) {
+    var y = y0 + fh * j;
+    var w = (j === 0 && a.base === 1) ? 5 : 1.5;
+    s += '<line x1="' + (xs[0] - 6) + '" y1="' + y + '" x2="' + (xs[5] + 6) + '" y2="' + y + '" stroke="#333" stroke-width="' + w + '"/>';
+  }
+  for (i = 0; i < 6; i++) {
+    if (a.f[i] === 0) {
+      s += '<circle cx="' + xs[i] + '" cy="' + (y0 - 15) + '" r="6" fill="none" stroke="#333" stroke-width="1.5"/>';
+    } else if (a.f[i] === -1) {
+      s += '<text x="' + xs[i] + '" y="' + (y0 - 9) + '" font-size="14" font-weight="700" text-anchor="middle">×</text>';
+    }
+  }
+  if (a.b > 0) {
+    var min = 5, max = 0;
+    for (i = 0; i < 6; i++) { if (a.f[i] === a.b) { if (i < min) min = i; if (i > max) max = i; } }
+    var by = y0 + fh * (a.b - a.base) + fh / 2;
+    s += '<rect x="' + (xs[min] - 11) + '" y="' + (by - 9) + '" width="' + (xs[max] - xs[min] + 22) + '" height="18" rx="9" fill="#000"/>';
+    s += '<text x="' + ((xs[min] + xs[max]) / 2) + '" y="' + (by + 4) + '" font-size="11" font-weight="700" fill="#FED42A" text-anchor="middle">1</text>';
+  }
+  for (i = 0; i < 6; i++) {
+    var fret = a.f[i];
+    if (fret > 0 && !(a.b > 0 && fret === a.b && a.d[i] === 1)) {
+      var cy = y0 + fh * (fret - a.base) + fh / 2;
+      s += '<circle cx="' + xs[i] + '" cy="' + cy + '" r="11" fill="#000"/>';
+      if (a.d[i] > 0) {
+        s += '<text x="' + xs[i] + '" y="' + (cy + 4) + '" font-size="11" font-weight="700" fill="#FED42A" text-anchor="middle">' + a.d[i] + '</text>';
+      }
+    }
+  }
+  s += '</svg>';
+  return s;
+}
+
+function textoPosicao(a) {
+  var nomes = ["6ª", "5ª", "4ª", "3ª", "2ª", "1ª"];
+  var partes = [];
+  for (var i = 0; i < 6; i++) {
+    var f = a.f[i];
+    if (f === -1) partes.push(nomes[i] + ": não toca");
+    else if (f === 0) partes.push(nomes[i] + ": solta");
+    else partes.push(nomes[i] + ": casa " + f + (a.d[i] ? " (dedo " + a.d[i] + ")" : ""));
+  }
+  return partes.join(" • ");
+}
+
+function mostrarAcorde(nome) {
+  var a = null;
+  for (var i = 0; i < ACORDES.length; i++) { if (ACORDES[i].n === nome) { a = ACORDES[i]; break; } }
+  if (!a) return;
+  document.getElementById("nome-acorde").textContent = a.n;
+  document.getElementById("desenho-acorde").innerHTML = svgAcorde(a);
+  document.getElementById("posicao-acorde").textContent = textoPosicao(a);
+  var botoes = document.querySelectorAll('#chips-acordes input[name="acorde"]');
+  for (var j = 0; j < botoes.length; j++) { botoes[j].checked = (botoes[j].value === nome); }
+}
+
+function montarChipsAcordes() {
+  var grupos = ["Maiores", "Menores", "Com sétima"];
+  var html = "";
+  for (var g = 0; g < grupos.length; g++) {
+    html += '<div class="grupo-acordes">' + grupos[g] + '</div><div class="chips">';
+    for (var i = 0; i < ACORDES.length; i++) {
+      if (ACORDES[i].g !== grupos[g]) continue;
+      html += '<label class="chip"><input type="radio" name="acorde" value="' + ACORDES[i].n + '"' + (ACORDES[i].n === "C" ? " checked" : "") + '><span>' + ACORDES[i].n + '</span></label>';
+    }
+    html += '</div>';
+  }
+  document.getElementById("chips-acordes").innerHTML = html;
+  var inputs = document.querySelectorAll('#chips-acordes input[name="acorde"]');
+  for (var k = 0; k < inputs.length; k++) {
+    inputs[k].addEventListener("change", function () { mostrarAcorde(this.value); });
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* BUSCA DE MÚSICA — banco próprio (sem API do YouTube).               */
+/* MUSICAS é preenchido com o banco de músicas (banco-musicas.json).   */
+/* ------------------------------------------------------------------ */
+var MUSICAS = [{"artista": "Ana Vilela", "canal": "Violão DeBoa", "id": "IpyvY6FIEC4", "instrumento": "violao", "musica": "Trem Bala", "nivel": "iniciante", "titulo": "Trem bala - Aula de Violão para Iniciante", "url": "https://www.youtube.com/watch?v=IpyvY6FIEC4"}, {"artista": "Legião Urbana", "canal": "Filipe Baltha", "id": "4O9HiP4RyDo", "instrumento": "violao", "musica": "Tempo Perdido", "nivel": "iniciante", "titulo": "Tempo Perdido (Legião Urbana) - Aula Completa de Violão | Professor Filipe Baltha", "url": "https://www.youtube.com/watch?v=4O9HiP4RyDo"}, {"artista": "Legião Urbana", "canal": "Fábio Performance", "id": "CpuEY9wR5zE", "instrumento": "violao", "musica": "Será", "nivel": "intermediario", "titulo": "Será – Legião Urbana Fingerstyle | Tablatura Completa + PDF Grátis", "url": "https://www.youtube.com/watch?v=CpuEY9wR5zE"}, {"artista": "Capital Inicial", "canal": "Cordas e Música", "id": "Oe-cODQhiN0", "instrumento": "violao", "musica": "Primeiros Erros", "nivel": "iniciante", "titulo": "PRIMEIROS ERROS - Capital Inicial - Aula de VIOLÃO POPULAR", "url": "https://www.youtube.com/watch?v=Oe-cODQhiN0"}, {"artista": "Capital Inicial", "canal": "Capital Inicial", "id": "XqccQkH4iiQ", "instrumento": "violao", "musica": "A Sua Maneira", "nivel": "iniciante", "titulo": "CIFRAS | Aprenda a tocar \"À SUA MANEIRA\" no violão | Por Fabiano Carelli", "url": "https://www.youtube.com/watch?v=XqccQkH4iiQ"}, {"artista": "Charlie Brown Jr", "canal": "Violão DeBoa", "id": "ToTxNAxowH4", "instrumento": "violao", "musica": "Céu Azul", "nivel": "iniciante", "titulo": "CIFRA SIMPLIFICADA - Céu azul - CBJR", "url": "https://www.youtube.com/watch?v=ToTxNAxowH4"}, {"artista": "Almir Sater", "canal": "Paulo Sousa", "id": "29KvySCZA3c", "instrumento": "violao", "musica": "Tocando em Frente", "nivel": "iniciante", "titulo": "TOCANDO EM FRENTE - ALMIR SATER (aula de violão simplificada)", "url": "https://www.youtube.com/watch?v=29KvySCZA3c"}, {"artista": "Luiz Gonzaga", "canal": "Christian Coelho", "id": "pz22h_CkZWE", "instrumento": "violao", "musica": "Asa Branca", "nivel": "iniciante", "titulo": "Como tocar ASA BRANCA Fingerstyle Videoaula com Tablatura Arranjo Simplificado VIOLÃO INICIANTE", "url": "https://www.youtube.com/watch?v=pz22h_CkZWE"}, {"artista": "Toquinho", "canal": "Musicaleira", "id": "bV_0oovMWjo", "instrumento": "violao", "musica": "Aquarela", "nivel": "iniciante", "titulo": "AQUARELA - SIMPLIFICADA - VIOLÃO PARA INICIANTE", "url": "https://www.youtube.com/watch?v=bV_0oovMWjo"}, {"artista": "Tribalistas", "canal": "Leve Violão", "id": "ZM2-7QCmE98", "instrumento": "violao", "musica": "Velha Infância", "nivel": "iniciante", "titulo": "Velha Infância - Tribalistas | Como Tocar (Sem pestana)", "url": "https://www.youtube.com/watch?v=ZM2-7QCmE98"}, {"artista": "Tom Jobim", "canal": "Sound Guitar Lessons With Jared", "id": "4Tq1mm5W8g0", "ingles": true, "instrumento": "guitarra", "musica": "Garota de Ipanema", "nivel": "intermediario", "titulo": "The Girl From Ipanema Guitar Chords", "url": "https://www.youtube.com/watch?v=4Tq1mm5W8g0"}, {"artista": "Marisa Monte", "canal": "Meu Violão", "id": "BDThWqvqIMs", "instrumento": "violao", "musica": "Ainda Bem", "nivel": "intermediario", "titulo": "Aprenda Tocar a Música Ainda Bem - Marisa Monte - Passo a Passo no Violão com 5 Acordes", "url": "https://www.youtube.com/watch?v=BDThWqvqIMs"}, {"artista": "Ben E. King", "canal": "for3v3rfaithful", "id": "gLMBdreGbxY", "instrumento": "guitarra", "musica": "Stand By Me", "nivel": "iniciante", "titulo": "Stand By Me - Ben E. King EASY Beginner Guitar Lesson Tutorial [ Chords | Strumming | Solo Tab ]", "url": "https://www.youtube.com/watch?v=gLMBdreGbxY"}, {"artista": "Bob Dylan", "canal": "Song Notes by David Pots", "id": "cZFvQcTLkhE", "instrumento": "guitarra", "musica": "Knockin' on Heaven's Door", "nivel": "iniciante", "titulo": "🎸 \"Knockin' on Heaven's Door\" easy guitar lesson w/ chords (Bob Dylan)", "url": "https://www.youtube.com/watch?v=cZFvQcTLkhE"}, {"artista": "Pink Floyd", "canal": "Marty Music", "id": "IzxMeQgtyYE", "instrumento": "guitarra", "musica": "Wish You Were Here", "nivel": "intermediario", "titulo": "Wish You Were Here Pink Floyd Guitar Lesson + Tutorial", "url": "https://www.youtube.com/watch?v=IzxMeQgtyYE"}, {"artista": "Eagles", "canal": "Marty Music", "id": "JIDdI-AtK-Q", "instrumento": "guitarra", "musica": "Hotel California", "nivel": "intermediario", "titulo": "Hotel California The Eagles Easy Acoustic Guitar Lesson + Tutorial", "url": "https://www.youtube.com/watch?v=JIDdI-AtK-Q"}, {"artista": "Guns N' Roses", "canal": "Song Notes by David Pots", "id": "6aMYqAN8FRo", "instrumento": "guitarra", "musica": "Sweet Child O' Mine", "nivel": "intermediario", "titulo": "🎸 Sweet Child O' Mine • Acoustic intro riff w/ tab (Guns N Roses guitar lesson)", "url": "https://www.youtube.com/watch?v=6aMYqAN8FRo"}, {"artista": "Oasis", "canal": "Marty Music", "id": "o8wM8inaqmo", "instrumento": "guitarra", "musica": "Wonderwall", "nivel": "iniciante", "titulo": "Oasis Wonderwall Guitar Lesson + Tutorial", "url": "https://www.youtube.com/watch?v=o8wM8inaqmo"}, {"artista": "Beatles", "canal": "Guitar Control", "id": "lM-b-Xfb3d4", "instrumento": "guitarra", "musica": "Let It Be", "nivel": "iniciante", "titulo": "Easy Guitar Lesson on How to Play \"Let It Be\" by The Beatles w/ Jon Maclennan", "url": "https://www.youtube.com/watch?v=lM-b-Xfb3d4"}, {"artista": "John Lennon", "canal": "JustinGuitar Songs", "id": "V5BI-BXGd5k", "instrumento": "guitarra", "musica": "Imagine", "nivel": "iniciante", "titulo": "Imagine by John Lennon | Easy Guitar Lesson", "url": "https://www.youtube.com/watch?v=V5BI-BXGd5k"}, {"artista": "Ed Sheeran", "canal": "Good Guitarist", "id": "Z3KUCrpOyu0", "instrumento": "guitarra", "musica": "Perfect", "nivel": "iniciante", "titulo": "\"Perfect\" SUPER EASY Acoustic Guitar Lesson + Tutorial | Chords & Strumming w/ Visuals", "url": "https://www.youtube.com/watch?v=Z3KUCrpOyu0"}, {"artista": "Leonard Cohen", "canal": "JustinGuitar Songs", "id": "xPK7WkYPzR4", "instrumento": "guitarra", "musica": "Hallelujah", "nivel": "iniciante", "titulo": "Hallelujah | Guitar Lesson [Easy Melody]", "url": "https://www.youtube.com/watch?v=xPK7WkYPzR4"}, {"artista": "Vance Joy", "canal": "My First Ukulele", "id": "tYnKI50hvNg", "instrumento": "ukulele", "musica": "Riptide", "nivel": "iniciante", "titulo": "Riptide - Ukulele Tutorial | Chords and Strumming Pattern for this Vance Joy Masterpiece", "url": "https://www.youtube.com/watch?v=tYnKI50hvNg"}, {"artista": "Israel Kamakawiwo'ole", "canal": "Uke Like The Pros", "id": "JdKd1z_c7J0", "instrumento": "ukulele", "musica": "Somewhere Over the Rainbow", "nivel": "iniciante", "titulo": "Somewhere Over The Rainbow IZ Ukulele Strum Pattern Tutorial", "url": "https://www.youtube.com/watch?v=JdKd1z_c7J0"}, {"artista": "Jason Mraz", "canal": "Ray's Ukulele", "id": "y4FB2oOp97g", "instrumento": "ukulele", "musica": "I'm Yours", "nivel": "iniciante", "titulo": "I’m Yours – Jason Mraz | Easy Ukulele Tutorial for Beginners", "url": "https://www.youtube.com/watch?v=y4FB2oOp97g"}];
+
+function normBusca(s) {
+  return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
+
+function buscarMusica() {
+  var campo = document.getElementById("busca-musica");
+  var q = normBusca(campo.value);
+  var out = document.getElementById("resultado-busca");
+  if (!q) {
+    out.innerHTML = '<p class="nota">Digite o nome da música ou do artista acima.</p>';
+    return;
+  }
+  var achados = [];
+  for (var i = 0; i < MUSICAS.length; i++) {
+    if (normBusca(MUSICAS[i].musica + " " + MUSICAS[i].artista).indexOf(q) !== -1) achados.push(MUSICAS[i]);
+  }
+  if (!achados.length) {
+    var yt = "https://www.youtube.com/results?search_query=" + encodeURIComponent("aula " + campo.value.trim());
+    out.innerHTML = '<p class="intro">Ainda não temos videoaula de <strong>' + esc(campo.value.trim()) + '</strong> por aqui. 😕</p>'
+      + '<p class="nota">A gente vai aumentando o banco de músicas aos poucos. Enquanto isso, dá pra procurar a aula no YouTube:</p>'
+      + '<p style="margin-top:12px"><a class="btn-busca" href="' + yt + '" target="_blank" rel="noopener">Buscar no YouTube ↗</a></p>';
+    return;
+  }
+  var html = '<div style="font-size:18px;font-weight:800;margin:4px 0 14px">Videoaulas encontradas (' + achados.length + ')</div><div class="grade">';
+  for (var j = 0; j < achados.length; j++) {
+    var m = achados[j];
+    var tagM = m.ingles ? '<span class="tag-ingles">em inglês</span>' : '';
+    html += '<div class="video">'
+      + '<div class="player"><iframe src="https://www.youtube.com/embed/' + m.id + '" title="' + esc(m.titulo) + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>'
+      + '<div class="info"><h3>' + esc(m.musica) + ' — ' + esc(m.artista) + tagM + '</h3>'
+      + '<div class="canal">' + esc(m.canal) + ' • ' + NOMES[m.instrumento] + ' • ' + NOMES[m.nivel] + '</div>'
+      + '<p>' + esc(m.titulo) + '</p></div></div>';
+  }
+  out.innerHTML = html + '</div>';
+}
+
+function montarSugestoes() {
+  var el = document.getElementById("sugestoes");
+  if (!MUSICAS.length) { el.innerHTML = ""; return; }
+  var html = 'Mais procuradas: ';
+  var n = Math.min(8, MUSICAS.length);
+  for (var i = 0; i < n; i++) {
+    html += '<button type="button" data-musica="' + esc(MUSICAS[i].musica) + '">' + esc(MUSICAS[i].musica) + '</button>';
+  }
+  el.innerHTML = html;
+  var botoes = el.querySelectorAll("button");
+  for (var j = 0; j < botoes.length; j++) {
+    botoes[j].addEventListener("click", function () {
+      document.getElementById("busca-musica").value = this.getAttribute("data-musica");
+      buscarMusica();
+      document.getElementById("resultado-busca").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+}
+
+montarChipsAcordes();
+mostrarAcorde("C");
+montarSugestoes();
+document.getElementById("btn-buscar").addEventListener("click", buscarMusica);
+document.getElementById("busca-musica").addEventListener("keydown", function (e) { if (e.key === "Enter") buscarMusica(); });
+</script>
+</body>
+</html>
