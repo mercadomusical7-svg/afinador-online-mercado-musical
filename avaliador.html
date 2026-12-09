@@ -197,7 +197,7 @@
 
   <section>
     <h2>Como funciona</h2>
-    <p>Digite marca, modelo, ano e estado do instrumento. A gente busca o preço dele novo — no Mercado Livre ou no preço da loja — e mostra na hora quanto ele vale usado, em média. <strong>Você não precisa saber o preço do novo.</strong></p>
+    <p>Digite marca, modelo, ano e estado do instrumento. A gente busca o preço dele novo ao vivo no Mercado Livre e mostra na hora quanto ele vale usado, em média. <strong>Você não precisa saber o preço do novo.</strong></p>
   </section>
 
   <section>
@@ -241,13 +241,13 @@
 
       <p class="erro" id="erro"></p>
       <button type="submit" id="btn-ver">Ver quanto vale</button>
-      <p class="status" id="status">Buscando o preço do produto novo...</p>
+      <p class="status" id="status">Buscando o preço do novo no Mercado Livre...</p>
     </form>
   </section>
 
   <section id="preco-manual" style="display:none;">
     <h2>Não encontramos o preço desse modelo</h2>
-    <p style="font-size:15px;margin-bottom:14px;">Não conseguimos buscar o preço do novo automaticamente. Digite o preço dele novo aqui para calcular:</p>
+    <p style="font-size:15px;margin-bottom:14px;">Não conseguimos buscar o preço do novo no Mercado Livre agora. Digite o preço dele novo aqui para calcular:</p>
     <label class="campo">
       <span>Preço do produto novo (R$)</span>
       <input type="text" id="preco-manual-valor" inputmode="decimal" placeholder="Ex.: 1.000">
@@ -285,7 +285,7 @@
       <tr><td>Mais de 10 anos</td><td>35% a 45% do novo</td></tr>
     </table>
     <p style="font-size:15px;margin-top:12px;">E o estado ajusta a faixa: <strong>ótimo</strong> mantém o valor, <strong>bom</strong> tira 10% e <strong>regular</strong> tira 25%.</p>
-    <p style="font-size:15px;margin-top:8px;">O preço do novo é o preço de mercado de hoje (o menor que encontramos, na loja ou no Mercado Livre) — pode ser menor do que você pagou, porque o preço varia de loja para loja e algumas cobram mais caro. O valor do usado segue o preço de mercado, não o que foi pago na compra.</p>
+    <p style="font-size:15px;margin-top:8px;">O preço do novo é buscado ao vivo no Mercado Livre — é o menor preço do produto novo lá, o preço de mercado de hoje. Pode ser menor do que você pagou, porque o preço varia de loja para loja e algumas cobram mais caro. O valor do usado segue o preço de mercado, não o que foi pago na compra.</p>
     <p style="font-size:15px;margin-top:8px;">Instrumentos com mais de 20 anos podem ser raros ou de coleção e valer mais — aí só uma avaliação presencial confirma.</p>
   </section>
 
@@ -327,101 +327,6 @@
   };
   var ANO_ATUAL = 2026;
 
-  // Tabela de preços de novo dos modelos mais comuns da loja.
-  // Preços retirados do catálogo e da disponibilidade do site (verificados em 2026-12-08).
-  // Só entram produtos novos vendidos pela loja; seminovos e outlet ficam de fora.
-  var TABELA_PRECOS = [
-    // Violão
-    { b: 'Tonante', m: 'TN39N', p: 399 },
-    { b: 'Tonante', m: 'TN39P', p: 399 },
-    { b: 'Tonante', m: 'TN36P', p: 399 },
-    { b: 'Tonante', m: 'TN36N', p: 399 },
-    { b: 'Tonante', m: 'Etna 40', p: 999 },
-    { b: 'Tonante', m: 'Opala 40', p: 899 },
-    { b: 'Tonante', m: 'Lorenzzo 39', p: 499 },
-    { b: 'Tonante', m: 'Citrino 36', p: 899 },
-    { b: 'Tonante', m: 'Viola Caipira', p: 799 },
-    { b: 'Giannini', m: 'S14BK', p: 499 },
-    { b: 'Giannini', m: 'N14N', p: 550 },
-    { b: 'Giannini', m: 'GSF3', p: 1099 },
-    { b: 'Giannini', m: 'GNF1D', p: 899 },
-    { b: 'Giannini', m: 'GF1D', p: 999 },
-    { b: 'Giannini', m: 'GTG-36S', p: 950 },
-    { b: 'Giannini', m: 'GNF 3', p: 1199 },
-    { b: 'Giannini', m: 'GDR Plus', p: 1050 },
-    { b: 'Giannini', m: 'GAD Plus', p: 1150 },
-    { b: 'Giannini', m: 'Start NRBK', p: 399 },
-    { b: 'Tagima', m: 'TW15', p: 899 },
-    { b: 'Tagima', m: 'Kansas', p: 1150 },
-    { b: 'Tagima', m: 'Juninho Afram', p: 1199 },
-    { b: 'Crafter', m: 'GAE 6', p: 1699 },
-    { b: 'Cort', m: 'Folk Earth', p: 1699 },
-    { b: 'Cort', m: 'Jumbo CJ1', p: 1699 },
-    { b: 'Ibanez', m: 'A300W', p: 1699 },
-    { b: 'Seizi', m: 'Supreme Ryu', p: 2099 },
-    { b: 'Seizi', m: 'Supreme Kaiju', p: 2099 },
-    { b: 'Rozini', m: 'RX315', p: 2299 },
-    { b: 'Rozini', m: 'VRX201', p: 1199 },
-    { b: 'Rozini', m: 'Viola Caipira', p: 1899 },
-    { b: 'Zelmer', m: 'Heritage Spruce', p: 999 },
-    { b: 'Zelmer', m: 'Heritage Greyburst', p: 999 },
-    { b: 'Zelmer', m: 'Myth 36', p: 299 },
-    { b: 'Zelmer', m: 'Nylon 39', p: 399 },
-    { b: 'Strinberg', m: 'FS4D', p: 999 },
-    { b: 'Strinberg', m: 'SD200C', p: 1199 },
-    { b: 'Strinberg', m: 'FS1A', p: 999 },
-    { b: 'Takamine', m: 'GD12CE', p: 2999 },
-    { b: 'Michael', m: 'VME 700', p: 1199 },
-    { b: 'Marques', m: 'Jumbo', p: 3299 },
-    // Guitarra
-    { b: 'Tagima', m: 'Almach', p: 1799 },
-    { b: 'Tagima', m: 'TW530', p: 899 },
-    { b: 'Tagima', m: 'TG-520', p: 1150 },
-    { b: 'Tagima', m: 'TG-500', p: 1199 },
-    { b: 'Tagima', m: 'MG30', p: 999 },
-    { b: 'Michael', m: 'GMS250LH', p: 1150 },
-    { b: 'Michael', m: 'GMT420', p: 1599 },
-    { b: 'Michael', m: 'GMS400', p: 950 },
-    { b: 'Giannini', m: 'G-300', p: 1099 },
-    { b: 'Giannini', m: 'G101', p: 1050 },
-    { b: 'Cort', m: 'G50 HSS', p: 999 },
-    { b: 'Cort', m: 'G50 SSS', p: 999 },
-    { b: 'Seizi', m: 'Katana Venom', p: 2199 },
-    { b: 'Seizi', m: 'Budokan', p: 1499 },
-    { b: 'Seizi', m: 'Katana Musashi', p: 1299 },
-    { b: 'Vintage', m: 'V100', p: 2950 },
-    { b: 'Ibanez', m: 'GRG270', p: 2899 },
-    { b: 'Stagg', m: 'L350', p: 1299 },
-    { b: 'Tonante', m: 'Valentines', p: 750 },
-    { b: 'Tonante', m: 'Cecille', p: 899 },
-    { b: 'Aria', m: 'J-1', p: 1399 },
-    { b: 'Aria', m: 'TEG-002', p: 1099 },
-    { b: 'Waldman', m: 'WIGR-220', p: 1750 },
-    { b: 'Waldman', m: 'WIGR131X', p: 1499 },
-    { b: 'Waldman', m: 'WIGR-120', p: 1350 },
-    { b: 'Strinberg', m: 'STS100', p: 950 },
-    // Baixo
-    { b: 'Tagima', m: 'Jang 5', p: 2599 },
-    { b: 'Tagima', m: 'TW-73', p: 1699 },
-    { b: 'Tagima', m: 'TW-66', p: 1399 },
-    { b: 'Tagima', m: 'TJB-4S', p: 1599 },
-    { b: 'Aria', m: '5C', p: 1950 },
-    { b: 'Michael', m: 'BMJ500', p: 1399 },
-    { b: 'Waldman', m: 'GJJ-200XL', p: 1299 },
-    { b: 'Waldman', m: 'GJJF350A', p: 1999 },
-    { b: 'Tonante', m: 'Theodor', p: 1099 },
-    { b: 'Tonante', m: 'Jazzmine', p: 1099 },
-    { b: 'Giannini', m: 'GB100', p: 1199 },
-    // Teclado
-    { b: 'Yamaha', m: 'P45', p: 1950 },
-    { b: 'Yamaha', m: 'PSR E360', p: 1899 },
-    { b: 'Yamaha', m: 'YPT-280', p: 1250 },
-    { b: 'Casio', m: 'CTS200', p: 1099 },
-    { b: 'Roland', m: 'Revas KB 330', p: 1599 },
-    { b: 'Kurzweil', m: 'SP76', p: 2999 },
-    { b: 'Harmonics', m: 'HE-300', p: 599 }
-  ];
-
   function formatarReais(valor) {
     return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
   }
@@ -430,9 +335,6 @@
   }
   function pct(fracao) {
     return Math.round(fracao * 100) + '%';
-  }
-  function norm(s) {
-    return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
   }
   // Aceita preço no formato brasileiro: "1.000", "1.500,00", "R$ 1.500" ou "1500".
   function parsePreco(texto) {
@@ -458,30 +360,7 @@
     }
     return FAIXAS_IDADE[FAIXAS_IDADE.length - 1];
   }
-  // Busca o preço do novo na tabela da loja: exato, por modelo, ou por trecho.
-  function buscarPrecoTabela(marca, modelo) {
-    var chaveDigitada = norm(marca + ' ' + modelo);
-    var modeloDigitado = norm(modelo);
-    if (!modeloDigitado) return null;
-    var i, e, chave, modeloNorm;
-    for (i = 0; i < TABELA_PRECOS.length; i++) {
-      e = TABELA_PRECOS[i];
-      if (norm(e.b + ' ' + e.m) === chaveDigitada) return e.p;
-    }
-    for (i = 0; i < TABELA_PRECOS.length; i++) {
-      e = TABELA_PRECOS[i];
-      if (norm(e.m) === modeloDigitado) return e.p;
-    }
-    for (i = 0; i < TABELA_PRECOS.length; i++) {
-      e = TABELA_PRECOS[i];
-      chave = norm(e.b + ' ' + e.m);
-      modeloNorm = norm(e.m);
-      if (chave.indexOf(chaveDigitada) !== -1 || chaveDigitada.indexOf(chave) !== -1 ||
-          modeloNorm.indexOf(modeloDigitado) !== -1 || modeloDigitado.indexOf(modeloNorm) !== -1) return e.p;
-    }
-    return null;
-  }
-  // Busca o menor preço do novo no Mercado Livre. Devolve null se a API recusar ou falhar.
+  // Busca o menor preço do novo no Mercado Livre, ao vivo. Devolve null se a API recusar ou falhar.
   function buscarPrecoML(consulta) {
     if (typeof fetch !== 'function' || typeof AbortController === 'undefined') return Promise.resolve(null);
     var url = 'https://api.mercadolibre.com/sites/MLB/search?q=' + encodeURIComponent(consulta) +
@@ -579,32 +458,20 @@
     var status = document.getElementById('status');
     status.style.display = 'block';
 
-    function finalizar() {
+    // O preço do novo vem SÓ do Mercado Livre, ao vivo.
+    var consulta = [marca, modelo].filter(function (p) { return p; }).join(' ');
+    buscarPrecoML(consulta).then(function (precoML) {
       btn.disabled = false;
       btn.textContent = 'Ver quanto vale';
       status.style.display = 'none';
-    }
-    function mostrarManual() {
-      contextoAtual = { nome: nome, faixa: faixa, fatorEstado: fatorEstado, idade: idade, anoInformado: anoInformado };
-      document.getElementById('erro-manual').style.display = 'none';
-      document.getElementById('preco-manual').style.display = 'block';
-      document.getElementById('preco-manual').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    // Primeiro a tabela da loja (instantânea); só busca no Mercado Livre se o modelo não estiver nela.
-    var precoLoja = buscarPrecoTabela(marca, modelo);
-    if (precoLoja) {
-      finalizar();
-      mostrarResultado(nome, precoLoja, 'Preço do novo na loja', faixa, fatorEstado, idade, anoInformado);
-      return;
-    }
-    var consulta = [marca, modelo].filter(function (p) { return p; }).join(' ');
-    buscarPrecoML(consulta).then(function (precoML) {
-      finalizar();
       if (precoML) {
         mostrarResultado(nome, precoML, 'Menor preço do novo no Mercado Livre', faixa, fatorEstado, idade, anoInformado);
         return;
       }
-      mostrarManual();
+      contextoAtual = { nome: nome, faixa: faixa, fatorEstado: fatorEstado, idade: idade, anoInformado: anoInformado };
+      document.getElementById('erro-manual').style.display = 'none';
+      document.getElementById('preco-manual').style.display = 'block';
+      document.getElementById('preco-manual').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
 
