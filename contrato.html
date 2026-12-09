@@ -37,11 +37,14 @@
   .muted { color: var(--muted); font-size: 13px; }
   .btn-amarelo { display: inline-block; background: var(--amarelo); border: none; border-radius: 8px; padding: 12px 22px; font-size: 15px; font-weight: bold; cursor: pointer; color: #000; text-decoration: none; margin-top: 16px; }
   footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 16px 30px; }
-  /* Impressão: tudo numa folha só (A4), cabeçalho centralizado com a logo. */
+  /* Impressão: tudo numa folha só (A4), cabeçalho centralizado com a logo.
+     @page sem margem remove o cabeçalho/rodapé que o navegador imprime
+     ("Contrato — Mercado Musical", URL, data e nº da página); a margem
+     vem do padding do body, para o conteúdo não colar na borda. */
   @media print {
-    @page { size: A4; margin: 10mm 12mm; }
+    @page { size: A4; margin: 0; }
     .voltar, .btn-amarelo, footer, #acao { display: none !important; }
-    body { background: #fff; }
+    body { background: #fff; padding: 10mm 12mm; }
     header { padding: 10px 20px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     header .logo { width: 52px; height: 52px; left: 12px; }
     header h1 { font-size: 20px; }
