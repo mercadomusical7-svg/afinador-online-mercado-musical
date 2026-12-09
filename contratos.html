@@ -107,6 +107,7 @@
         <div class="campo">
           <label for="vendCep">CEP *</label>
           <input id="vendCep" type="text" placeholder="00000-000" inputmode="numeric">
+          <span id="cepStatus" class="muted"></span>
         </div>
         <div class="campo">
           <label for="vendEmail">E-mail</label>
@@ -172,6 +173,7 @@
       <p id="erroForm" class="erro-msg"></p>
       <button id="btnGerar" class="btn-amarelo btn-gerar" type="button">Gerar Contrato</button>
       <p id="okForm" class="ok-msg"></p>
+      <p id="zapContrato"></p>
     </div>
   </div>
 
@@ -229,6 +231,31 @@ function parseValorBR(texto) {
   var t = String(texto || '').trim().replace(/[R$\s]/g, '').replace(/\./g, '').replace(',', '.');
   var v = parseFloat(t);
   return isNaN(v) ? 0 : v;
+}
+/** Ao sair do campo, mostra o valor como moeda (1000 -> R$ 1.000,00). */
+function formatarMoedaBR() {
+  var v = parseValorBR($('contratoValor').value);
+  if (v > 0) $('contratoValor').value = v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
+/** Ao entrar no campo, volta a mostrar só o número para editar fácil. */
+function desformatarMoedaBR() {
+  $('contratoValor').value = $('contratoValor').value.replace(/[R$\s]/g, '').replace(/\./g, '');
+}
+/** Monta o botão "Enviar no WhatsApp" com o resumo do contrato gerado.
+    Abre o WhatsApp Web com a mensagem pronta — é só revisar e enviar.
+    O envio 100% automático (sem clicar) só existe com a API oficial do
+    WhatsApp, que ainda está em análise na Meta. */
+function mostrarZapContrato(numero) {
+  var zap = $('zapContrato');
+  var fone = soDigitos($('vendFone').value);
+  if (!fone) { zap.innerHTML = ''; return; }
+  if (fone.length <= 11) fone = '55' + fone;
+  var nome = ($('vendNome').value.trim().split(' ')[0]) || 'tudo bem';
+  var valor = parseValorBR($('contratoValor').value);
+  var valorTxt = valor > 0 ? valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : '';
+  var msg = 'Olá, ' + nome + '! Aqui é da Mercado Musical. Seu contrato nº ' + numero + ' foi gerado: ' + $('prodNome').value.trim() + (valorTxt ? ' — ' + valorTxt : '') + ' (' + $('contratoTipo').value + '). Qualquer dúvida, chama a gente aqui. Obrigado!';
+  var url = 'https://wa.me/' + fone + '?text=' + encodeURIComponent(msg);
+  zap.innerHTML = '<a class="btn-amarelo" href="' + url + '" target="_blank" rel="noopener">Enviar contrato no WhatsApp</a>';
 }
 /** Monta o payload do contrato a partir dos valores do formulário. */
 function montarPayloadContrato(f) {
@@ -464,6 +491,7 @@ function gerarContrato() {
   }).then(function (resp) {
     if (!resp.ok) throw new Error(resp.erro || 'Não foi possível gerar o contrato.');
     mostrarOk('Contrato nº ' + resp.numero + ' gerado com sucesso!');
+    mostrarZapContrato(resp.numero);
     // Limpa o produto para o próximo contrato; mantém o vendedor.
     $('prodNome').value = ''; $('prodMarca').value = ''; $('prodCor').value = ''; $('prodAcessorios').value = '';
     $('contratoValor').value = '';
@@ -476,14 +504,20 @@ function gerarContrato() {
   });
 }
 
+var ultimoCepBuscado = '';
 function buscarCep() {
   var cep = soDigitos($('vendCep').value);
-  if (cep.length !== 8) return;
+  if (cep.length !== 8 || cep === ultimoCepBuscado) return;
+  ultimoCepBuscado = cep;
+  $('cepStatus').textContent = 'Buscando endereço...';
   chamarBackend('cep', { cep: cep }).then(function (resp) {
-    if (resp.ok) {
+    if (resp.ok && resp.rua) {
       $('vendEndereco').value = [resp.rua, resp.bairro, resp.cidade, resp.estado].filter(Boolean).join(', ');
+      $('cepStatus').textContent = '';
+    } else {
+      $('cepStatus').textContent = 'CEP não encontrado — confira os números.';
     }
-  }).catch(function () { /* endereço fica em branco; não bloqueia */ });
+  }).catch(function () { $('cepStatus').textContent = 'Não consegui buscar o endereço agora — tente de novo.'; });
 }
 
 function init() {
@@ -505,9 +539,27 @@ function init() {
   });
   $('btnLimparVendedor').addEventListener('click', limparVendedor);
   $('vendCep').addEventListener('blur', buscarCep);
+  // Busca o endereço sozinho ao completar os 8 dígitos, e também com Enter —
+  // não precisa sair do campo para o endereço aparecer.
+  $('vendCep').addEventListener('input', function () { if (soDigitos($('vendCep').value).length === 8) buscarCep(); });
+  $('vendCep').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); buscarCep(); } });
+  $('contratoValor').addEventListener('blur', formatarMoedaBR);
+  $('contratoValor').addEventListener('focus', desformatarMoedaBR);
   $('btnBuscar').addEventListener('click', executarBusca);
   $('campoBusca').addEventListener('keydown', function (e) { if (e.key === 'Enter') executarBusca(); });
   $('btnGerar').addEventListener('click', gerarContrato);
+  // Fecha a lista de vendedores ao clicar fora. Usa mousedown (antes do click)
+  // porque a lista fica POR CIMA dos campos (CPF, Telefone, CEP): sem isso, o
+  // clique no CEP batia na lista e o campo nunca recebia o foco.
+  document.addEventListener('mousedown', function (e) {
+    var lista = $('listaVendedores');
+    if (lista.style.display === 'none') return;
+    var ehSugestao = e.target.tagName === 'BUTTON' && lista.contains(e.target);
+    if (ehSugestao || e.target === $('vendNome')) return;
+    lista.style.display = 'none';
+    var el = document.elementFromPoint(e.clientX, e.clientY);
+    if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT')) el.focus();
+  });
   document.addEventListener('click', function (e) {
     if (!$('listaVendedores').contains(e.target) && e.target !== $('vendNome')) $('listaVendedores').style.display = 'none';
   });
