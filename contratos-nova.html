@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Contratos — Mercado Musical</title>
+<style>
+  :root { --amarelo: #FED42A; --preto: #1a1a1a; --cinza-fundo: #f2f2f2; --cinza-borda: #d9d9d9; --texto: #222; --muted: #666; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: var(--cinza-fundo); color: var(--texto); }
+  header { background: var(--preto); color: #fff; padding: 18px 20px; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  header h1 { margin: 0; font-size: 26px; }
+  header span { color: var(--amarelo); font-weight: bold; font-size: 16px; }
+  main { max-width: 760px; margin: 0 auto; padding: 20px 16px 40px; }
+  .aviso-backend { display: none; background: #fff3cd; border: 1px solid #e6c200; color: #664d03; border-radius: 8px; padding: 12px 14px; margin-bottom: 16px; font-size: 14px; }
+  .busca { display: flex; gap: 10px; margin-bottom: 20px; }
+  .busca input { flex: 1; padding: 12px 14px; font-size: 15px; border: 1px solid var(--cinza-borda); border-radius: 8px; }
+  .btn-amarelo { background: var(--amarelo); border: none; border-radius: 8px; padding: 12px 22px; font-size: 15px; font-weight: bold; cursor: pointer; color: #000; }
+  .btn-amarelo:disabled { opacity: .5; cursor: not-allowed; }
+  .btn-secundario { background: #fff; border: 1px solid var(--cinza-borda); border-radius: 8px; padding: 8px 14px; font-size: 13px; cursor: pointer; }
+  .card { background: #fff; border-radius: 12px; padding: 22px; box-shadow: 0 2px 10px rgba(0,0,0,.08); margin-bottom: 20px; }
+  .card h2 { margin: 0 0 4px; font-size: 22px; }
+  .secao { border-top: 1px solid #eee; margin-top: 18px; padding-top: 14px; }
+  .secao h3 { margin: 0 0 4px; font-size: 17px; }
+  .secao .nota { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+  .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .campo { display: flex; flex-direction: column; gap: 4px; }
+  .campo.inteiro { grid-column: 1 / -1; }
+  .campo label { font-size: 13px; font-weight: bold; }
+  .campo input, .campo select { padding: 10px 12px; font-size: 15px; border: 1px solid var(--cinza-borda); border-radius: 8px; background: #fafafa; width: 100%; }
+  .campo input[readonly] { background: #f0f0f0; color: #555; }
+  .campo input.erro, .campo select.erro { border-color: #d32f2f; background: #fff5f5; }
+  .erro-msg { color: #d32f2f; font-size: 13px; min-height: 16px; margin: 4px 0 0; }
+  .ok-msg { color: #2e7d32; font-size: 14px; min-height: 18px; margin: 10px 0 0; font-weight: bold; }
+  .btn-gerar { width: 100%; margin-top: 18px; padding: 15px; font-size: 17px; }
+  .sugestoes { position: relative; }
+  .lista-sugestoes { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1px solid var(--cinza-borda); border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.12); z-index: 10; max-height: 220px; overflow-y: auto; display: none; }
+  .lista-sugestoes button { display: block; width: 100%; text-align: left; background: none; border: none; padding: 10px 12px; font-size: 14px; cursor: pointer; }
+  .lista-sugestoes button:hover { background: #fff8d6; }
+  .lista-sugestoes .sem-resultado { padding: 10px 12px; font-size: 14px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #eee; vertical-align: top; }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+  .ultimos { list-style: none; margin: 0; padding: 0; }
+  .ultimos li { display: flex; justify-content: space-between; gap: 10px; padding: 10px 2px; border-bottom: 1px solid #eee; font-size: 14px; }
+  .ultimos li:last-child { border-bottom: none; }
+  .muted { color: var(--muted); font-size: 13px; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 16px 30px; }
+  @media (max-width: 600px) {
+    header h1 { font-size: 21px; }
+    .grade { grid-template-columns: 1fr; }
+    .busca { flex-direction: column; }
+    .busca .btn-amarelo { width: 100%; }
+    table { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sistema de Contratos</h1>
+  <span>Mercado Musical</span>
+</header>
+
+<main>
+  <div id="avisoBackend" class="aviso-backend"></div>
+
+  <!-- BUSCA -->
+  <div class="busca">
+    <input id="campoBusca" type="text" placeholder="Buscar contrato por nome, instrumento, telefone ou número..." autocomplete="off">
+    <button id="btnBuscar" class="btn-amarelo" type="button">Buscar</button>
+  </div>
+
+  <!-- RESULTADOS DA BUSCA -->
+  <div id="cardBusca" class="card" style="display:none">
+    <h2>Resultados da busca</h2>
+    <p id="buscaInfo" class="muted"></p>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Nº</th><th>Data</th><th>Vendedor</th><th>Instrumento/Produto</th><th>Telefone</th><th>Valor</th><th>Tipo</th><th></th></tr></thead>
+        <tbody id="tabelaBusca"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- NOVO CONTRATO -->
+  <div class="card">
+    <h2>Novo Contrato</h2>
+
+    <!-- VENDEDOR -->
+    <div class="secao">
+      <h3>Vendedor</h3>
+      <p class="nota">Ao selecionar o vendedor, só os dados dele são preenchidos — o produto fica em branco.</p>
+      <div class="grade">
+        <div class="campo inteiro sugestoes">
+          <label for="vendNome">Nome completo *</label>
+          <input id="vendNome" type="text" placeholder="Digite o nome e selecione" autocomplete="off">
+          <div id="listaVendedores" class="lista-sugestoes"></div>
+        </div>
+        <div class="campo">
+          <label for="vendCpf">CPF *</label>
+          <input id="vendCpf" type="text" placeholder="000.000.000-00" inputmode="numeric">
+        </div>
+        <div class="campo">
+          <label for="vendFone">Telefone *</label>
+          <input id="vendFone" type="text" placeholder="(41) 99999-9999" inputmode="tel">
+        </div>
+        <div class="campo">
+          <label for="vendCep">CEP *</label>
+          <input id="vendCep" type="text" placeholder="00000-000" inputmode="numeric">
+          <span id="cepStatus" class="muted"></span>
+        </div>
+        <div class="campo">
+          <label for="vendEmail">E-mail</label>
+          <input id="vendEmail" type="email" placeholder="email@exemplo.com">
+        </div>
+        <div class="campo inteiro">
+          <label for="vendEndereco">Endereço (preenchido pelo CEP)</label>
+          <input id="vendEndereco" type="text" readonly placeholder="Rua, número, bairro, cidade/UF">
+        </div>
+        <div class="campo">
+          <label for="vendNumero">Número</label>
+          <input id="vendNumero" type="text" placeholder="Nº">
+        </div>
+        <div class="campo">
+          <label for="vendComplemento">Complemento</label>
+          <input id="vendComplemento" type="text" placeholder="Apto, sala...">
+        </div>
+      </div>
+      <p><button id="btnLimparVendedor" class="btn-secundario" type="button">Limpar vendedor</button>
+      <span id="vendStatus" class="muted"></span></p>
+    </div>
+
+    <!-- PRODUTO -->
+    <div class="secao">
+      <h3>Produto</h3>
+      <div class="grade">
+        <div class="campo inteiro">
+          <label for="prodNome">Produto *</label>
+          <input id="prodNome" type="text" placeholder="Ex: Guitarra Elétrica Stratocaster">
+        </div>
+        <div class="campo">
+          <label for="prodMarca">Marca</label>
+          <input id="prodMarca" type="text" placeholder="Ex: Fender, Yamaha, Gibson">
+        </div>
+        <div class="campo">
+          <label for="prodCor">Cor</label>
+          <input id="prodCor" type="text" placeholder="Ex: Sunburst, Preto, Natural">
+        </div>
+        <div class="campo inteiro">
+          <label for="prodAcessorios">Acessórios que acompanham</label>
+          <input id="prodAcessorios" type="text" placeholder="Ex: com capa, sem capa, bag, correia...">
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTRATO -->
+    <div class="secao">
+      <h3>Contrato</h3>
+      <div class="grade">
+        <div class="campo">
+          <label for="contratoTipo">Tipo *</label>
+          <select id="contratoTipo">
+            <option value="">Selecione...</option>
+            <option value="COMPRA">Compra</option>
+            <option value="CONSIGNAÇÃO">Consignação</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="contratoValor">Valor total (R$) *</label>
+          <input id="contratoValor" type="text" placeholder="0,00" inputmode="decimal">
+        </div>
+      </div>
+      <p id="erroForm" class="erro-msg"></p>
+      <button id="btnGerar" class="btn-amarelo btn-gerar" type="button">Gerar Contrato</button>
+      <button id="btnCancelarEdicao" class="btn-gerar" type="button" style="display:none;margin-top:8px">Cancelar edição</button>
+      <p id="okForm" class="ok-msg"></p>
+      <p id="zapContrato"></p>
+    </div>
+  </div>
+
+  <!-- ÚLTIMOS CONTRATOS -->
+  <div class="card">
+    <h2>Últimos contratos</h2>
+    <ul id="listaUltimos" class="ultimos"></ul>
+    <p id="ultimosVazio" class="muted" style="display:none">Nenhum contrato encontrado.</p>
+  </div>
+</main>
+
+<footer>
+  Loja Mercado Musical — Shopping Boulevard, Loja 2006, BR-116 Linha Verde 16303, Xaxim, Curitiba — WhatsApp (41) 3246-5900
+</footer>
+
+<script>
+/* ==========================================================================
+   CONFIG — cole aqui a URL do Web App (Apps Script) depois do deploy.
+   Ex.: const API_URL = 'https://script.google.com/macros/s/AKfyc.../exec';
+   Com API_URL vazia a página mostra um aviso e não envia nada.
+   Para testar com dados de exemplo, abra a página com ?mock=1 na URL.
+   ========================================================================== */
+const CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbyecN8HGQH_9rt3YRLBmY_b0LGOWfMqwWM33JuaniPkQR8TN28Uj5Z4j9D5HTfQVw_q/exec' }; // Web App "Sistema de Contratos - Mercado Musical" (deploy 2026-12-09)
+
+/* ------------------------- Mock (só com ?mock=1) ------------------------- */
+const MOCK = {
+  vendedores: [
+    { id: '12', nome: 'Marcos Silva', rg: '1234567', cpf: '12345678901', telefone: '41987654321', email: 'marcos@email.com', cep: '81690300', rua: 'Rua João Bettega', numero: '100', complemento: '', bairro: 'Portão', cidade: 'Curitiba', estado: 'PR' },
+    { id: '7', nome: 'Kayana Mara Santana da Rocha', rg: '', cpf: '98765432100', telefone: '41997063230', email: '', cep: '81690300', rua: 'Rodovia BR-116', numero: '', complemento: '', bairro: 'Xaxim', cidade: 'Curitiba', estado: 'PR' },
+    { id: '250', nome: 'Halan Rafael Beira da Silva', rg: '', cpf: '11122233344', telefone: '41999998888', email: '', cep: '81690300', rua: 'Rodovia BR-116', numero: '', complemento: '', bairro: 'Xaxim', cidade: 'Curitiba', estado: 'PR' }
+  ],
+  contratos: [
+    { numero: '123', tipo: 'COMPRA', vendedor: 'Marcos Silva', telefone: '41987654321', valor: 2800, data: '01/12/2026', produto: '140 - Guitarra Fender Player Stratocaster - Disponível' },
+    { numero: '112', tipo: 'COMPRA', vendedor: 'João Fender', telefone: '41911112222', valor: 2500, data: '20/11/2026', produto: '120 - Guitarra Fender Player Stratocaster - Disponível' },
+    { numero: '95', tipo: 'CONSIGNAÇÃO', vendedor: 'Ana Fender', telefone: '41933334444', valor: 1800, data: '10/11/2026', produto: '98 - Violão Fender CD-60 - Disponível' },
+    { numero: '49', tipo: 'COMPRA', vendedor: 'Carlos Fender', telefone: '41955556666', valor: 3200, data: '02/10/2026', produto: '77 - Guitarra Fender Telecaster - Disponível' },
+    { numero: '47', tipo: 'COMPRA', vendedor: 'Paulo Fender', telefone: '41977778888', valor: 900, data: '28/09/2026', produto: '70 - Violão Fender CD-60S - Disponível' },
+    { numero: '2', tipo: 'COMPRA', vendedor: 'Maria Fender', telefone: '41999990000', valor: 1500, data: '06/11/2024', produto: '5 - Guitarra Fender Squier - Disponível' },
+    { numero: '1', tipo: 'COMPRA', vendedor: 'Kayana Mara Santana da Rocha', telefone: '41997063230', valor: 200, data: '05/11/2024', produto: '1 - Banco de Bateria TAMA - Disponível' }
+  ]
+};
+
+const state = { vendedorId: null, mock: false, endereco: null, editandoNumero: null, editandoToken: null };
+try { state.mock = new URLSearchParams(location.search).get('mock') === '1'; } catch (e) { state.mock = false; }
+
+/* ------------------------- Utilitários puros ------------------------- */
+function norm(s) {
+  return String(s == null ? '' : s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+}
+function soDigitos(s) { return String(s == null ? '' : s).replace(/\D/g, ''); }
+function formatarMoeda(v) {
+  return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
+function parseValorBR(texto) {
+  var t = String(texto || '').trim().replace(/[R$\s]/g, '').replace(/\./g, '').replace(',', '.');
+  var v = parseFloat(t);
+  return isNaN(v) ? 0 : v;
+}
+/** Ao sair do campo, mostra o valor como moeda (1000 -> R$ 1.000,00). */
+function formatarMoedaBR() {
+  var v = parseValorBR($('contratoValor').value);
+  if (v > 0) $('contratoValor').value = v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
+/** Ao entrar no campo, volta a mostrar só o número para editar fácil. */
+function desformatarMoedaBR() {
+  $('contratoValor').value = $('contratoValor').value.replace(/[R$\s]/g, '').replace(/\./g, '');
+}
+/** Monta o botão "Enviar no WhatsApp" com o resumo do contrato gerado.
+    Abre o WhatsApp Web com a mensagem pronta — é só revisar e enviar.
+    O envio 100% automático (sem clicar) só existe com a API oficial do
+    WhatsApp, que ainda está em análise na Meta. */
+function mostrarZapContrato(numero, token) {
+  var zap = $('zapContrato');
+  var fone = soDigitos($('vendFone').value);
+  if (!fone) { zap.innerHTML = ''; return; }
+  if (fone.length <= 11) fone = '55' + fone;
+  var nome = ($('vendNome').value.trim().split(' ')[0]) || 'tudo bem';
+  var valor = parseValorBR($('contratoValor').value);
+  var valorTxt = valor > 0 ? valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : '';
+  var link = 'https://mercadomusical7-svg.github.io/afinador-online-mercado-musical/contrato.html?n=' + encodeURIComponent(numero) + (token ? '&t=' + encodeURIComponent(token) : '');
+  var msg = 'Olá, ' + nome + '! Aqui é da Mercado Musical. Seu contrato nº ' + numero + ' foi gerado: ' + $('prodNome').value.trim() + (valorTxt ? ' — ' + valorTxt : '') + ' (' + $('contratoTipo').value + '). Veja o contrato aqui: ' + link + ' Qualquer dúvida, chama a gente aqui. Obrigado!';
+  var url = 'https://web.whatsapp.com/send?phone=' + fone + '&text=' + encodeURIComponent(msg);
+  zap.innerHTML = '<a class="btn-amarelo" href="' + url + '" target="_blank" rel="noopener">Enviar contrato no WhatsApp</a>';
+}
+/** Monta o payload do contrato a partir dos valores do formulário. */
+function montarPayloadContrato(f) {
+  return {
+    action: 'criarContrato',
+    vendedorId: f.vendedorId || '',
+    produto: {
+      nome: (f.produto || '').trim(),
+      marca: (f.marca || '').trim(),
+      cor: (f.cor || '').trim(),
+      acessorios: (f.acessorios || '').trim()
+    },
+    tipo: f.tipo || '',
+    valor: parseValorBR(f.valorTexto)
+  };
+}
+/** Validação do formulário. Devolve { ok, erros: [] }. */
+function validarContrato(f) {
+  var erros = [];
+  if (!f.vendedorId && !(f.vendedorNome || '').trim()) erros.push('Selecione ou informe o vendedor.');
+  if (!(f.produto || '').trim()) erros.push('Informe o produto.');
+  if (!f.tipo) erros.push('Selecione o tipo (Compra ou Consignação).');
+  if (parseValorBR(f.valorTexto) <= 0) erros.push('Informe um valor maior que zero.');
+  return { ok: erros.length === 0, erros: erros };
+}
+/** Filtra contratos pelo termo (mesma lógica da aba BUSCA). */
+function filtrarContratos(contratos, termo) {
+  var t = norm(termo);
+  if (!t) return [];
+  return contratos.filter(function (c) {
+    var juntado = norm([c.numero, c.tipo, c.vendedor, c.telefone, c.valor, c.data, c.produto].join(' '));
+    return juntado.indexOf(t) !== -1;
+  });
+}
+/** Aplica um vendedor selecionado ao estado do formulário e devolve os
+ *  valores dos campos. CORREÇÃO DO BUG: preenche SÓ os dados pessoais;
+ *  TODOS os campos de produto voltam em branco. */
+function aplicarVendedor(vendedor) {
+  return {
+    vendedorId: vendedor.id,
+    nome: vendedor.nome,
+    cpf: vendedor.cpf || '',
+    telefone: vendedor.telefone || '',
+    cep: vendedor.cep || '',
+    email: vendedor.email || '',
+    endereco: [vendedor.rua, vendedor.numero, vendedor.bairro, vendedor.cidade, vendedor.estado].filter(Boolean).join(', '),
+    numero: vendedor.numero || '',
+    complemento: vendedor.complemento || '',
+    // Produto SEMPRE em branco ao trocar de vendedor:
+    produto: '', marca: '', cor: '', acessorios: ''
+  };
+}
+
+/* ------------------------- Chamada ao backend ------------------------- */
+function chamarBackend(action, params) {
+  params = params || {};
+  params.action = action;
+  if (state.mock) return Promise.resolve(mockBackend_(action, params));
+  if (!CONFIG.API_URL) return Promise.reject(new Error('Backend não configurado. Cole a URL do Web App em CONFIG.API_URL.'));
+  // Tempo máximo de 90 s por chamada: sem isso, se o servidor travar, o
+  // botão fica em "Gerando..." para sempre sem nenhuma mensagem.
+  var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  var timer = null;
+  if (ctrl) timer = setTimeout(function () { ctrl.abort(); }, 90000);
+  var opcoes = {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(params)
+  };
+  if (ctrl) opcoes.signal = ctrl.signal;
+  return fetch(CONFIG.API_URL, opcoes).then(function (r) { return r.json(); }).catch(function (err) {
+    if (err && err.name === 'AbortError') throw new Error('O servidor demorou demais para responder. Tente de novo.');
+    throw err;
+  }).finally(function () { if (timer) clearTimeout(timer); });
+}
+
+function mockBackend_(action, p) {
+  if (action === 'buscar') return { ok: true, resultados: filtrarContratos(MOCK.contratos, p.termo || '') };
+  if (action === 'vendedor') {
+    var t = norm(p.termo || '');
+    var res = MOCK.vendedores.filter(function (v) {
+      return /^\d+$/.test(t) ? v.id === t : norm(v.nome).indexOf(t) !== -1;
+    }).slice(0, 10);
+    return { ok: true, resultados: res };
+  }
+  if (action === 'cep') return { ok: true, rua: 'Rodovia BR-116', bairro: 'Xaxim', cidade: 'Curitiba', estado: 'PR' };
+  if (action === 'cadastrarVendedor') return { ok: true, id: '251' };
+  if (action === 'cadastrarProduto') return { ok: true, id: '294' };
+  if (action === 'criarContrato') return { ok: true, numero: '125', produtoId: '294', vendedor: 'Marcos Silva' };
+  if (action === 'listarContratos') return { ok: true, resultados: MOCK.contratos.slice(0, p.limite || 5) };
+  return { ok: false, erro: 'Ação desconhecida no mock: ' + action };
+}
+
+/* ------------------------- DOM ------------------------- */
+var $ = function (id) { return document.getElementById(id); };
+
+function mostrarErro(msg) { $('erroForm').textContent = msg || ''; }
+function mostrarOk(msg) { $('okForm').textContent = msg || ''; }
+
+function lerFormulario() {
+  return {
+    vendedorId: state.vendedorId,
+    vendedorNome: $('vendNome').value,
+    produto: $('prodNome').value,
+    marca: $('prodMarca').value,
+    cor: $('prodCor').value,
+    acessorios: $('prodAcessorios').value,
+    tipo: $('contratoTipo').value,
+    valorTexto: $('contratoValor').value
+  };
+}
+
+function preencherVendedorNaTela(v) {
+  var a = aplicarVendedor(v);
+  state.vendedorId = a.vendedorId;
+  state.endereco = { rua: v.rua || '', bairro: v.bairro || '', cidade: v.cidade || '', estado: v.estado || '' };
+  $('vendNome').value = a.nome;
+  $('vendCpf').value = a.cpf;
+  $('vendFone').value = a.telefone;
+  $('vendCep').value = a.cep;
+  $('vendEmail').value = a.email;
+  $('vendEndereco').value = a.endereco;
+  $('vendNumero').value = a.numero;
+  $('vendComplemento').value = a.complemento;
+  // Produto em branco (correção do bug):
+  $('prodNome').value = a.produto;
+  $('prodMarca').value = a.marca;
+  $('prodCor').value = a.cor;
+  $('prodAcessorios').value = a.acessorios;
+  $('vendStatus').textContent = 'Vendedor selecionado (id ' + a.vendedorId + '). Produto em branco — digite o produto novo.';
+  $('listaVendedores').style.display = 'none';
+}
+
+function limparVendedor() {
+  state.vendedorId = null;
+  ['vendNome', 'vendCpf', 'vendFone', 'vendCep', 'vendEmail', 'vendEndereco', 'vendNumero', 'vendComplemento'].forEach(function (id) { $(id).value = ''; });
+  $('vendStatus').textContent = '';
+}
+
+var timerBuscaVendedor = null;
+function buscarVendedores(termo) {
+  var lista = $('listaVendedores');
+  if (termo.trim().length < 2) { lista.style.display = 'none'; return; }
+  chamarBackend('vendedor', { termo: termo }).then(function (resp) {
+    if (!resp.ok) { lista.innerHTML = '<div class="sem-resultado">Erro ao buscar vendedor.</div>'; lista.style.display = 'block'; return; }
+    if (!resp.resultados.length) {
+      lista.innerHTML = '<div class="sem-resultado">Nenhum vendedor encontrado. Preencha os dados abaixo para cadastrar um novo.</div>';
+    } else {
+      lista.innerHTML = '';
+      resp.resultados.forEach(function (v) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = v.nome + (v.telefone ? ' — ' + v.telefone : '');
+        b.addEventListener('click', function () { preencherVendedorNaTela(v); });
+        lista.appendChild(b);
+      });
+    }
+    lista.style.display = 'block';
+  }).catch(function () {
+    lista.innerHTML = '<div class="sem-resultado">Não foi possível buscar o vendedor.</div>';
+    lista.style.display = 'block';
+  });
+}
+
+/* ------------------------- Reenviar contrato ------------------------- */
+/** Link da página pública do contrato (nº + código do link). */
+function linkContrato_(numero, token) {
+  return 'https://mercadomusical7-svg.github.io/afinador-online-mercado-musical/contrato.html?n=' + encodeURIComponent(numero) + (token ? '&t=' + encodeURIComponent(token) : '');
+}
+/** URL do WhatsApp Web com a mensagem do contrato pronta para reenviar. */
+function urlZapReenvio_(c) {
+  var fone = soDigitos(c.telefone || '');
+  if (fone.length <= 11) fone = '55' + fone;
+  var nome = String(c.vendedor || '').trim().split(' ')[0] || 'tudo bem';
+  var valorTxt = c.valor > 0 ? Number(c.valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : '';
+  var produto = String(c.produto || '').replace(/^\d+ - /, '').replace(/ - Disponível$/, '');
+  var msg = 'Olá, ' + nome + '! Aqui é da Mercado Musical. Seu contrato nº ' + c.numero + ' foi gerado: ' + produto + (valorTxt ? ' — ' + valorTxt : '') + ' (' + (c.tipo || '') + '). Veja o contrato aqui: ' + linkContrato_(c.numero, c.token) + ' Qualquer dúvida, chama a gente aqui. Obrigado!';
+  return 'https://web.whatsapp.com/send?phone=' + fone + '&text=' + encodeURIComponent(msg);
+}
+/** Célula com "Ver", "Reenviar" e "Editar" (abre o WhatsApp Web / o formulário). */
+function celulaReenvio_(c) {
+  var td = document.createElement('td');
+  td.style.whiteSpace = 'nowrap';
+  var aVer = document.createElement('a');
+  aVer.href = linkContrato_(c.numero, c.token);
+  aVer.target = '_blank';
+  aVer.rel = 'noopener';
+  aVer.textContent = 'Ver';
+  aVer.style.marginRight = '10px';
+  var aZap = document.createElement('a');
+  aZap.href = urlZapReenvio_(c);
+  aZap.target = '_blank';
+  aZap.rel = 'noopener';
+  aZap.textContent = 'Reenviar';
+  aZap.style.fontWeight = 'bold';
+  aZap.style.marginRight = '10px';
+  var aEd = document.createElement('a');
+  aEd.href = '#';
+  aEd.textContent = 'Editar';
+  aEd.addEventListener('click', function (e) { e.preventDefault(); carregarParaEditar(c); });
+  td.appendChild(aVer);
+  td.appendChild(aZap);
+  td.appendChild(aEd);
+  return td;
+}
+
+/* ------------------------- Editar contrato ------------------------- */
+/** Abre o contrato no formulário para corrigir vendedor e/ou contrato. */
+function carregarParaEditar(c) {
+  mostrarErro(''); mostrarOk('');
+  $('okForm').textContent = 'Carregando contrato nº ' + c.numero + ' para editar...';
+  chamarBackend('paraEditar', { numero: c.numero, token: c.token }).then(function (resp) {
+    if (!resp.ok) { mostrarErro(resp.erro || 'Não foi possível abrir o contrato para editar.'); $('okForm').textContent = ''; return; }
+    var ct = resp.contrato, pr = resp.produto || {};
+    state.vendedorId = ct.vendedorId || null;
+    state.editandoNumero = ct.numero;
+    state.editandoToken = c.token;
+    state.endereco = { rua: ct.rua || '', bairro: ct.bairro || '', cidade: ct.cidade || '', estado: ct.estado || '' };
+    $('vendNome').value = ct.vendedor || '';
+    $('vendCpf').value = ct.cpf || '';
+    $('vendFone').value = ct.telefone || '';
+    $('vendCep').value = ct.cep || '';
+    $('vendEmail').value = ct.email || '';
+    $('vendEndereco').value = [ct.rua, ct.enderecoNumero, ct.bairro, ct.cidade, ct.estado].filter(Boolean).join(', ');
+    $('vendNumero').value = ct.enderecoNumero || '';
+    $('vendComplemento').value = ct.complemento || '';
+    $('vendStatus').textContent = 'Editando o contrato nº ' + ct.numero + ' — corrija o que precisar e clique em "Salvar alterações".';
+    $('prodNome').value = pr.nome || '';
+    $('prodMarca').value = pr.marca || '';
+    $('prodCor').value = pr.cor || '';
+    $('prodAcessorios').value = pr.acessorios || '';
+    $('contratoTipo').value = ct.tipo || '';
+    $('contratoValor').value = ct.valor ? Number(ct.valor).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '';
+    $('btnGerar').textContent = 'Salvar alterações';
+    $('btnCancelarEdicao').style.display = 'inline-block';
+    $('zapContrato').innerHTML = '';
+    $('okForm').textContent = '';
+    document.querySelector('.card h2').scrollIntoView({ behavior: 'smooth' });
+  }).catch(function (err) {
+    mostrarErro(err.message || 'Não foi possível abrir o contrato para editar.');
+    $('okForm').textContent = '';
+  });
+}
+/** Sai do modo edição e limpa o formulário. */
+function cancelarEdicao() {
+  state.vendedorId = null;
+  state.editandoNumero = null;
+  state.editandoToken = null;
+  state.endereco = null;
+  $('vendNome').value = ''; $('vendCpf').value = ''; $('vendFone').value = '';
+  $('vendCep').value = ''; $('vendEmail').value = ''; $('vendEndereco').value = '';
+  $('vendNumero').value = ''; $('vendComplemento').value = ''; $('vendStatus').textContent = '';
+  $('prodNome').value = ''; $('prodMarca').value = ''; $('prodCor').value = ''; $('prodAcessorios').value = '';
+  $('contratoTipo').value = ''; $('contratoValor').value = '';
+  $('btnGerar').textContent = 'Gerar Contrato';
+  $('btnCancelarEdicao').style.display = 'none';
+  $('zapContrato').innerHTML = '';
+  mostrarErro(''); mostrarOk('');
+}
+
+function executarBusca() {
+  var termo = $('campoBusca').value;
+  if (!termo.trim()) { $('cardBusca').style.display = 'none'; return; }
+  $('cardBusca').style.display = 'block';
+  $('buscaInfo').textContent = 'Buscando... aguarde, pode levar até 1 minuto.';
+  $('tabelaBusca').innerHTML = '';
+  chamarBackend('buscar', { termo: termo }).then(function (resp) {
+    var corpo = $('tabelaBusca');
+    corpo.innerHTML = '';
+    if (!resp.ok) { $('buscaInfo').textContent = 'Erro na busca: ' + (resp.erro || ''); return; }
+    if (!resp.resultados.length) { $('buscaInfo').textContent = 'Nenhum resultado para essa busca.'; return; }
+    $('buscaInfo').textContent = resp.resultados.length + ' resultado(s) para "' + termo + '".';
+    resp.resultados.forEach(function (c) {
+      var tr = document.createElement('tr');
+      [c.numero, c.data, c.vendedor, c.produto, c.telefone, formatarMoeda(c.valor), c.tipo].forEach(function (v) {
+        var td = document.createElement('td');
+        td.textContent = v;
+        tr.appendChild(td);
+      });
+      tr.appendChild(celulaReenvio_(c));
+      corpo.appendChild(tr);
+    });
+  }).catch(function (err) {
+    $('cardBusca').style.display = 'block';
+    $('buscaInfo').textContent = 'Erro na busca: ' + err.message;
+  });
+}
+
+function carregarUltimos() {
+  $('ultimosVazio').style.display = 'block';
+  $('ultimosVazio').textContent = 'Carregando últimos contratos...';
+  chamarBackend('listarContratos', { limite: 5 }).then(function (resp) {
+    var ul = $('listaUltimos');
+    ul.innerHTML = '';
+    if (!resp.ok || !resp.resultados.length) { $('ultimosVazio').style.display = 'block'; $('ultimosVazio').textContent = 'Nenhum contrato encontrado.'; return; }
+    $('ultimosVazio').style.display = 'none';
+    resp.resultados.forEach(function (c) {
+      var li = document.createElement('li');
+      var esq = document.createElement('span');
+      esq.textContent = '#' + String(c.numero).padStart(6, '0') + ' — ' + c.vendedor + ' • ' + c.produto.replace(/^\d+ - /, '').replace(/ - Disponível$/, '');
+      var dir = document.createElement('strong');
+      dir.textContent = formatarMoeda(c.valor);
+      li.appendChild(esq);
+      li.appendChild(dir);
+      var aZap = document.createElement('a');
+      aZap.href = urlZapReenvio_(c);
+      aZap.target = '_blank';
+      aZap.rel = 'noopener';
+      aZap.textContent = 'Reenviar';
+      aZap.style.fontWeight = 'bold';
+      aZap.style.marginLeft = '10px';
+      li.appendChild(aZap);
+      var aEd = document.createElement('a');
+      aEd.href = '#';
+      aEd.textContent = 'Editar';
+      aEd.style.marginLeft = '10px';
+      aEd.addEventListener('click', function (e) { e.preventDefault(); carregarParaEditar(c); });
+      li.appendChild(aEd);
+      ul.appendChild(li);
+    });
+  }).catch(function () { $('ultimosVazio').style.display = 'block'; });
+}
+
+function gerarContrato() {
+  mostrarErro(''); mostrarOk('');
+  var f = lerFormulario();
+  var val = validarContrato(f);
+  if (!val.ok) { mostrarErro(val.erros.join(' ')); return; }
+  var btn = $('btnGerar');
+  btn.disabled = true;
+  btn.textContent = 'Salvando...';
+
+  // MODO EDIÇÃO: salva as correções no contrato existente (vendedor +
+  // contrato) em vez de criar um contrato novo.
+  if (state.editandoNumero) {
+    var endEd = state.endereco || {};
+    chamarBackend('editarContrato', {
+      numero: state.editandoNumero,
+      token: state.editandoToken,
+      vendedor: {
+        nome: $('vendNome').value.trim(),
+        rg: '',
+        cpf: $('vendCpf').value,
+        telefone: $('vendFone').value,
+        email: $('vendEmail').value.trim(),
+        cep: $('vendCep').value,
+        numero: $('vendNumero').value.trim(),
+        complemento: $('vendComplemento').value.trim(),
+        rua: endEd.rua || '',
+        bairro: endEd.bairro || '',
+        cidade: endEd.cidade || '',
+        estado: endEd.estado || ''
+      },
+      produto: {
+        nome: $('prodNome').value.trim(),
+        marca: $('prodMarca').value.trim(),
+        cor: $('prodCor').value.trim(),
+        acessorios: $('prodAcessorios').value.trim()
+      },
+      tipo: $('contratoTipo').value,
+      valor: parseValorBR($('contratoValor').value)
+    }).then(function (resp) {
+      if (!resp.ok) throw new Error(resp.erro || 'Não foi possível salvar as alterações.');
+      // Monta o botão de WhatsApp com os dados corrigidos antes de limpar o form.
+      mostrarZapContrato(resp.numero, resp.token);
+      var zapHtml = $('zapContrato').innerHTML;
+      cancelarEdicao();
+      mostrarOk('Contrato nº ' + resp.numero + ' atualizado com sucesso!');
+      $('zapContrato').innerHTML = zapHtml;
+      carregarUltimos();
+    }).catch(function (err) {
+      mostrarErro(err.message);
+    }).finally(function () {
+      btn.disabled = false;
+      btn.textContent = 'Gerar Contrato';
+    });
+    return;
+  }
+
+  var fluxo = Promise.resolve();
+  // Vendedor novo (nome digitado, sem seleção): cadastra antes do contrato.
+  if (!state.vendedorId) {
+    fluxo = fluxo.then(function () {
+      var end = state.endereco || {};
+      return chamarBackend('cadastrarVendedor', {
+        nome: $('vendNome').value.trim(),
+        rg: '',
+        cpf: $('vendCpf').value,
+        telefone: $('vendFone').value,
+        email: $('vendEmail').value.trim(),
+        cep: $('vendCep').value,
+        numero: $('vendNumero').value.trim(),
+        complemento: $('vendComplemento').value.trim(),
+        rua: end.rua || '',
+        bairro: end.bairro || '',
+        cidade: end.cidade || '',
+        estado: end.estado || ''
+      });
+    }).then(function (resp) {
+      // CPF já cadastrado (ex.: tentativa anterior criou o vendedor mas a
+      // resposta não chegou): usa o id existente e continua, sem erro.
+      if (!resp.ok && resp.erro === 'CPF já cadastrado.' && resp.id) {
+        state.vendedorId = resp.id;
+        $('vendStatus').textContent = 'Vendedor já cadastrado (id ' + resp.id + ').';
+        return;
+      }
+      if (!resp.ok) throw new Error(resp.erro || 'Não foi possível cadastrar o vendedor.');
+      state.vendedorId = resp.id;
+      $('vendStatus').textContent = 'Novo vendedor cadastrado (id ' + resp.id + ').';
+    });
+  }
+  fluxo.then(function () {
+    return chamarBackend('criarContrato', montarPayloadContrato(lerFormulario()));
+  }).then(function (resp) {
+    if (!resp.ok) throw new Error(resp.erro || 'Não foi possível gerar o contrato.');
+    mostrarOk('Contrato nº ' + resp.numero + ' gerado com sucesso!');
+    mostrarZapContrato(resp.numero, resp.token);
+    // Limpa o produto para o próximo contrato; mantém o vendedor.
+    $('prodNome').value = ''; $('prodMarca').value = ''; $('prodCor').value = ''; $('prodAcessorios').value = '';
+    $('contratoValor').value = '';
+    carregarUltimos();
+  }).catch(function (err) {
+    mostrarErro(err.message);
+  }).finally(function () {
+    btn.disabled = false;
+    btn.textContent = 'Gerar Contrato';
+  });
+}
+
+var ultimoCepBuscado = '';
+function buscarCep() {
+  var cep = soDigitos($('vendCep').value);
+  if (cep.length !== 8 || cep === ultimoCepBuscado) return;
+  ultimoCepBuscado = cep;
+  $('cepStatus').textContent = 'Buscando endereço...';
+  // Consulta o ViaCEP direto do navegador (ele permite acesso de qualquer site)
+  // porque a consulta pelo servidor do Google estava falhando.
+  fetch('https://viacep.com.br/ws/' + cep + '/json/')
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      if (j && !j.erro && j.logradouro) {
+        state.endereco = { rua: j.logradouro, bairro: j.bairro || '', cidade: j.localidade || '', estado: j.uf || '' };
+        $('vendEndereco').value = [j.logradouro, j.bairro, j.localidade, j.uf].filter(Boolean).join(', ');
+        $('cepStatus').textContent = '';
+      } else {
+        $('cepStatus').textContent = 'CEP não encontrado — confira os números.';
+      }
+    })
+    .catch(function () {
+      // Se a consulta direta falhar, tenta pelo servidor como antes.
+      chamarBackend('cep', { cep: cep }).then(function (resp) {
+        if (resp.ok && resp.rua) {
+          state.endereco = { rua: resp.rua, bairro: resp.bairro || '', cidade: resp.cidade || '', estado: resp.estado || '' };
+          $('vendEndereco').value = [resp.rua, resp.bairro, resp.cidade, resp.estado].filter(Boolean).join(', ');
+          $('cepStatus').textContent = '';
+        } else {
+          $('cepStatus').textContent = 'CEP não encontrado — confira os números.';
+        }
+      }).catch(function () { $('cepStatus').textContent = 'Não consegui buscar o endereço agora — tente de novo.'; });
+    });
+}
+
+function init() {
+  if (!CONFIG.API_URL && !state.mock) {
+    var aviso = $('avisoBackend');
+    aviso.style.display = 'block';
+    aviso.textContent = 'Backend ainda não configurado: cole a URL do Web App (Apps Script) em CONFIG.API_URL no arquivo contratos.html. Para ver uma demonstração com dados de exemplo, abra a página com ?mock=1 no endereço.';
+  }
+  if (state.mock) {
+    var avisoM = $('avisoBackend');
+    avisoM.style.display = 'block';
+    avisoM.textContent = 'Modo demonstração (?mock=1): dados de exemplo, nada é gravado na planilha.';
+  }
+  $('vendNome').addEventListener('input', function () {
+    state.vendedorId = null;
+    $('vendStatus').textContent = '';
+    clearTimeout(timerBuscaVendedor);
+    timerBuscaVendedor = setTimeout(function () { buscarVendedores($('vendNome').value); }, 300);
+  });
+  $('btnLimparVendedor').addEventListener('click', limparVendedor);
+  $('vendCep').addEventListener('blur', buscarCep);
+  // Busca o endereço sozinho ao completar os 8 dígitos, e também com Enter —
+  // não precisa sair do campo para o endereço aparecer.
+  $('vendCep').addEventListener('input', function () { if (soDigitos($('vendCep').value).length === 8) buscarCep(); });
+  $('vendCep').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); buscarCep(); } });
+  $('contratoValor').addEventListener('blur', formatarMoedaBR);
+  $('contratoValor').addEventListener('focus', desformatarMoedaBR);
+  $('btnBuscar').addEventListener('click', executarBusca);
+  $('campoBusca').addEventListener('keydown', function (e) { if (e.key === 'Enter') executarBusca(); });
+  $('btnGerar').addEventListener('click', gerarContrato);
+  $('btnCancelarEdicao').addEventListener('click', cancelarEdicao);
+  // Fecha a lista de vendedores ao clicar fora. Usa mousedown (antes do click)
+  // porque a lista fica POR CIMA dos campos (CPF, Telefone, CEP): sem isso, o
+  // clique no CEP batia na lista e o campo nunca recebia o foco.
+  document.addEventListener('mousedown', function (e) {
+    var lista = $('listaVendedores');
+    if (lista.style.display === 'none') return;
+    var ehSugestao = e.target.tagName === 'BUTTON' && lista.contains(e.target);
+    if (ehSugestao || e.target === $('vendNome')) return;
+    lista.style.display = 'none';
+    var el = document.elementFromPoint(e.clientX, e.clientY);
+    if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT')) el.focus();
+  });
+  document.addEventListener('click', function (e) {
+    if (!$('listaVendedores').contains(e.target) && e.target !== $('vendNome')) $('listaVendedores').style.display = 'none';
+  });
+  carregarUltimos();
+}
+
+if (typeof document !== 'undefined' && document.getElementById) init();
+
+/* Gancho para testes automatizados (Node): */
+if (typeof window !== 'undefined') {
+  window.__test = { norm: norm, soDigitos: soDigitos, parseValorBR: parseValorBR, montarPayloadContrato: montarPayloadContrato, validarContrato: validarContrato, filtrarContratos: filtrarContratos, aplicarVendedor: aplicarVendedor, MOCK: MOCK };
+}
+</script>
+</body>
+</html>
