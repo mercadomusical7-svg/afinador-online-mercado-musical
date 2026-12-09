@@ -646,9 +646,11 @@ function buscarMusica() {
     out.innerHTML = '<p class="nota">Digite o nome da música ou do artista acima.</p>';
     return;
   }
-  out.innerHTML = '<p class="nota">Buscando aulas de "' + esc(termo) + '"... aguarde um instante.</p>';
-  var yt = "https://www.youtube.com/results?search_query=" + encodeURIComponent("aula " + termo);
-  fetch(BUSCA_API_URL + '?action=buscar&q=' + encodeURIComponent(termo))
+  var inst = sel("instrumento") || "violao";
+  var nomeInst = NOMES[inst] || "Violão";
+  out.innerHTML = '<p class="nota">Buscando aulas de ' + esc(nomeInst) + ' de "' + esc(termo) + '"... aguarde um instante.</p>';
+  var yt = "https://www.youtube.com/results?search_query=" + encodeURIComponent("aula de " + nomeInst.toLowerCase() + " " + termo);
+  fetch(BUSCA_API_URL + '?action=buscar&q=' + encodeURIComponent(termo) + '&instrumento=' + encodeURIComponent(inst))
     .then(function (r) { return r.json(); })
     .then(function (j) {
       if (!j.ok || !j.videos || !j.videos.length) {
@@ -656,7 +658,7 @@ function buscarMusica() {
           + '<p style="margin-top:12px"><a class="btn-busca" href="' + yt + '" target="_blank" rel="noopener">Buscar no YouTube ↗</a></p>';
         return;
       }
-      var html = '<div style="font-size:18px;font-weight:800;margin:4px 0 6px">Aulas de "' + esc(termo) + '" no YouTube</div>'
+      var html = '<div style="font-size:18px;font-weight:800;margin:4px 0 6px">Aulas de ' + esc(nomeInst) + ' — "' + esc(termo) + '" no YouTube</div>'
         + '<p class="intro" style="margin-bottom:12px">Os resultados aparecem aqui mesmo, dentro da página — é só apertar o play. Se preferir, dá pra abrir a busca direto no YouTube:</p>';
       for (var i = 0; i < j.videos.length; i++) {
         var v = j.videos[i];
