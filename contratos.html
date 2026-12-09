@@ -385,8 +385,10 @@ function buscarVendedores(termo) {
 function executarBusca() {
   var termo = $('campoBusca').value;
   if (!termo.trim()) { $('cardBusca').style.display = 'none'; return; }
+  $('cardBusca').style.display = 'block';
+  $('buscaInfo').textContent = 'Buscando... aguarde, pode levar até 1 minuto.';
+  $('tabelaBusca').innerHTML = '';
   chamarBackend('buscar', { termo: termo }).then(function (resp) {
-    $('cardBusca').style.display = 'block';
     var corpo = $('tabelaBusca');
     corpo.innerHTML = '';
     if (!resp.ok) { $('buscaInfo').textContent = 'Erro na busca: ' + (resp.erro || ''); return; }
@@ -408,10 +410,12 @@ function executarBusca() {
 }
 
 function carregarUltimos() {
+  $('ultimosVazio').style.display = 'block';
+  $('ultimosVazio').textContent = 'Carregando últimos contratos...';
   chamarBackend('listarContratos', { limite: 5 }).then(function (resp) {
     var ul = $('listaUltimos');
     ul.innerHTML = '';
-    if (!resp.ok || !resp.resultados.length) { $('ultimosVazio').style.display = 'block'; return; }
+    if (!resp.ok || !resp.resultados.length) { $('ultimosVazio').style.display = 'block'; $('ultimosVazio').textContent = 'Nenhum contrato encontrado.'; return; }
     $('ultimosVazio').style.display = 'none';
     resp.resultados.forEach(function (c) {
       var li = document.createElement('li');
