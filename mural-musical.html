@@ -817,7 +817,7 @@
         <div class="sheet-head">
           <div>
             <h2 id="sheetTitle">Anunciar no mural</h2>
-            <p>Preenche aí embaixo e envia. Seu anúncio vai pra aprovação da loja e só aparece no mural depois de aprovado.</p>
+            <p>Preenche aí embaixo e envia. Seu anúncio vai pra aprovação da loja e só aparece no mural depois de aprovado. Seu WhatsApp aparece no anúncio para quem quiser falar com você.</p>
           </div>
           <button class="btn-close" id="closeForm" type="button" aria-label="Fechar formulário">✕</button>
         </div>
@@ -1068,10 +1068,16 @@
           if (p.exemplo) badge = '<span class="badge-exemplo">Exemplo</span>';
           else if (p.novo) badge = '<span class="badge-novo">Novo</span>';
 
-          // Anúncios de exemplo não têm botões de contato: ninguém deve tentar
-          // falar com um anúncio que é só demonstração.
+          // Todo anúncio tem botão de WhatsApp. Nos exemplos, o botão vai para
+          // a loja (os números dos exemplos são fictícios); no anúncio real,
+          // vai para o WhatsApp de quem anunciou. Instagram só no anúncio real.
           var actions = "";
-          if (!p.exemplo) {
+          if (p.exemplo) {
+            actions =
+              '<div class="post-actions">' +
+                '<a class="btn-contact btn-wa" href="https://wa.me/554132465900" target="_blank" rel="noopener">' + waSvg + ' WhatsApp</a>' +
+              '</div>';
+          } else {
             var instaBtn = "";
             if (p.insta) {
               instaBtn = '<a class="btn-contact btn-ig" href="https://instagram.com/' + esc(encodeURIComponent(p.insta)) + '" target="_blank" rel="noopener">' + igSvg + ' Instagram</a>';
