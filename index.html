@@ -960,9 +960,11 @@
         // Medidor: aproxima do alvo a cada frame, devagar o bastante para
         // deslizar suave (não pular com o ruído), mas acompanhando a mão
         // na tarraxa. Os LEDs são movidos por este displayCents suavizado.
+        // (Diego, 2026-12-10: LED um pouquinho mais lento — 0.13 em vez
+        // de 0.20 — para deslizar mais devagar, como um afinador normal.)
         var diff = targetCents - displayCents;
         if (Math.abs(diff) > 0.02) {
-          displayCents += diff * 0.20;
+          displayCents += diff * 0.13;
           if (Math.abs(targetCents - displayCents) <= 0.02) displayCents = targetCents;
         }
         setMeter(displayCents);
@@ -1109,7 +1111,10 @@
       function metroClick(time, accent) {
         var osc = metroCtx.createOscillator();
         var gain = metroCtx.createGain();
-        osc.frequency.value = accent ? 880 : 440;
+        // (Diego, 2026-12-10: o clique estava grave demais, "toque, toque".
+        // Subido para um "tic, tic, tic" mais agudo, que corta melhor em
+        // aparelho ruim: acento 2000 Hz, batida normal 1200 Hz.)
+        osc.frequency.value = accent ? 2000 : 1200;
         gain.gain.setValueAtTime(0.5, time);
         gain.gain.exponentialRampToValueAtTime(0.001, time + 0.06);
         osc.connect(gain);
