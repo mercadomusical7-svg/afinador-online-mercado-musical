@@ -122,19 +122,6 @@
       .dica strong { font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .05em; font-size: .9rem; display: block; margin-bottom: .25rem; }
       .dica p { margin: 0; }
 
-      /* Calculadora */
-      .calc { background: var(--preto); color: #fff; border-radius: 20px; padding: 1.1rem 1.15rem; margin-top: 1rem; }
-      .calc h3 { color: var(--amarelo); font-size: 1.3rem; margin-bottom: .4rem; }
-      .calc p { color: #d8d8d2; max-width: 36rem; }
-      .calc .linha { display: flex; flex-wrap: wrap; gap: .7rem; align-items: stretch; margin-top: .8rem; }
-      .calc .campo { flex: 1 1 220px; display: flex; align-items: center; background: #fff; border-radius: 12px; overflow: hidden; }
-      .calc .campo span { padding: 0 .2rem 0 1rem; font-weight: 700; color: #141414; font-size: 1.1rem; }
-      .calc input { flex: 1; border: none; outline: none; font: inherit; font-size: 1.25rem; font-weight: 700; color: #141414; padding: .8rem .6rem; min-width: 0; background: transparent; }
-      .calc .resultado { flex: 1 1 260px; background: #232320; border: 1.5px solid #3a3a36; border-radius: 12px; padding: .8rem 1rem; display: flex; align-items: center; }
-      .calc .resultado strong { color: var(--amarelo); font-family: "Oswald", sans-serif; font-size: 1.15rem; text-transform: uppercase; letter-spacing: .03em; }
-      .calc .resultado p { margin: 0; color: #e8e8e2; }
-      .calc small { display: block; margin-top: .7rem; color: #a9a9a2; }
-
       /* Botões */
       .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3rem; padding: .6rem 1.3rem; border-radius: 999px; background: var(--amarelo); color: #141414; font-weight: 700; font-size: 1rem; text-decoration: none; border: none; cursor: pointer; font-family: inherit; }
       .btn.preto { background: var(--preto); color: #fff; }
@@ -203,7 +190,6 @@
     <nav class="nav" aria-label="Índice da página">
       <div class="trilha">
         <a href="#sorteio-natal">Sorteio de Natal</a>
-        <a href="#calculadora">Calcular cupons</a>
         <a href="#rifas">Rifas</a>
         <a href="#como-funciona">Como funciona</a>
         <a class="claro" href="#duvidas">Dúvidas</a>
@@ -254,26 +240,6 @@
         <div class="dica">
           <strong>Vale para qualquer compra na loja</strong>
           <p>Instrumento, acessório, encordoamento, pedal — o que conta é o valor total da compra na loja física. Juntou R$ 150, ganhou cupom. Se a compra passar de um múltiplo de R$ 150, os cupons vêm na mesma proporção.</p>
-        </div>
-        <hr class="sep" />
-      </section>
-
-      <!-- ============ CALCULADORA ============ -->
-      <section class="bloco" id="calculadora" style="padding-top:1.1rem;">
-        <div class="cab"><span class="tag preto">Simulador</span><h2>Quantos cupons você ganha?</h2></div>
-        <p class="intro">Digite o valor da sua compra na loja física e veja na hora quantos cupons do sorteio de Natal você leva.</p>
-
-        <div class="calc">
-          <h3>Calculadora de cupons</h3>
-          <p>Regra do sorteio: <strong style="color:#fff;">1 cupom a cada R$ 150,00</strong> em compras na loja física.</p>
-          <div class="linha">
-            <label class="campo" aria-label="Valor da compra em reais">
-              <span>R$</span>
-              <input type="number" id="valorCompra" inputmode="decimal" min="0" step="10" placeholder="450" value="450" />
-            </label>
-            <div class="resultado" id="resultadoCalc" role="status" aria-live="polite"></div>
-          </div>
-          <small>Simulação com base na regra da campanha. A quantidade oficial é a dos cupons entregues e depositados na loja no ato da compra.</small>
         </div>
         <hr class="sep" />
       </section>
@@ -348,7 +314,7 @@
         </details>
         <details class="faq">
           <summary>Se eu comprar R$ 300, ganho quantos cupons?</summary>
-          <div class="resp"><p>Dois cupons. A regra é 1 cupom a cada R$ 150,00 em compras: R$ 150 = 1 cupom, R$ 300 = 2, R$ 450 = 3, e assim por diante. Use a calculadora aqui da página para simular qualquer valor.</p></div>
+          <div class="resp"><p>Dois cupons. A regra é 1 cupom a cada R$ 150,00 em compras: R$ 150 = 1 cupom, R$ 300 = 2, R$ 450 = 3, e assim por diante.</p></div>
         </details>
         <details class="faq">
           <summary>Quando é o sorteio da Fender Squier Sonic?</summary>
@@ -416,33 +382,6 @@
         }
         atualizar();
         setInterval(atualizar, 1000);
-      })();
-
-      // ---------- Calculadora de cupons ----------
-      (function () {
-        var input = document.getElementById('valorCompra');
-        var saida = document.getElementById('resultadoCalc');
-        function fmt(v) {
-          return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-        }
-        function calcular() {
-          var valor = parseFloat(String(input.value).replace(',', '.')) || 0;
-          if (valor < 0) valor = 0;
-          var cupons = Math.floor(valor / 150);
-          var falta = cupons >= 0 ? (150 - (valor % 150)) % 150 : 150;
-          var html;
-          if (cupons === 0) {
-            html = '<p><strong>Falta pouco!</strong><br />Com ' + fmt(valor) + ' você ainda não chega ao primeiro cupom. Faltam <b>' + fmt(150 - valor) + '</b> para ganhar 1 cupom.</p>';
-          } else if (falta === 0) {
-            html = '<p><strong>' + cupons + (cupons === 1 ? ' cupom' : ' cupons') + '!</strong><br />Compra de ' + fmt(valor) + ' = <b>' + cupons + (cupons === 1 ? ' cupom' : ' cupons') + '</b> na urna do sorteio de Natal.</p>';
-          } else {
-            html = '<p><strong>' + cupons + (cupons === 1 ? ' cupom' : ' cupons') + '!</strong><br />Compra de ' + fmt(valor) + ' = <b>' + cupons + (cupons === 1 ? ' cupom' : ' cupons') + '</b>. Faltam só ' + fmt(falta) + ' para o próximo.</p>';
-          }
-          saida.innerHTML = html;
-        }
-        input.addEventListener('input', calcular);
-        input.addEventListener('change', calcular);
-        calcular();
       })();
     </script>
   </body>
