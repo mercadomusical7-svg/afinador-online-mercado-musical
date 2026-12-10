@@ -696,18 +696,25 @@
       });
     </script>
   <script>
-/* Mercado Musical — altura automática do iframe/embed (mm-resize).
+/* Mercado Musical — altura automática do iframe/embed (mm-resize) v2.
    A ferramenta avisa a altura real dela à página-mãe (Nuvemshop via GTM),
-   que ajusta a altura do iframe/embed para o conteúdo nunca ficar cortado. */
+   que ajusta a altura do iframe/embed para o conteúdo nunca ficar cortado.
+   v2: mede SÓ o body (documentElement.scrollHeight cresce junto com a altura
+   do iframe e criava um loop que somava 20px a cada resize, deixando o
+   iframe gigante) e só avisa quando a altura realmente muda. */
 (function(){
+  var lastSent=0;
+  function measure(){
+    var b=document.body;
+    if(!b){return 0;}
+    return Math.max(b.scrollHeight||0,b.offsetHeight||0)+20;
+  }
   function sendHeight(){
     try{
-      var h=Math.max(
-        document.body?document.body.scrollHeight:0,
-        document.documentElement?document.documentElement.scrollHeight:0,
-        document.body?document.body.offsetHeight:0,
-        document.documentElement?document.documentElement.offsetHeight:0
-      )+20;
+      var h=measure();
+      if(!h){return;}
+      if(Math.abs(h-lastSent)<=2){return;}
+      lastSent=h;
       if(window.parent&&window.parent!==window){
         window.parent.postMessage({type:'mm-resize',height:h},'*');
       }
