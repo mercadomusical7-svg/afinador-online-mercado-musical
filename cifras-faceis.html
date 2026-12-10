@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Cifras Fáceis — Mercado Musical</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --yellow: #FED42A;
+        --yellow-dark: #e6bf1d;
+        --ink: #111111;
+        --bg: #ffffff;
+        --bg-soft: #f5f5f3;
+        --panel: #ffffff;
+        --line: #e3e1da;
+        --muted: #5d5d57;
+        --chord: #8a6d00;
+        --chip-bg: #111111;
+        --chip-fg: #ffffff;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121212;
+          --bg-soft: #1b1b1b;
+          --panel: #1e1e1e;
+          --line: #333330;
+          --ink: #f4f4f0;
+          --muted: #b3b3aa;
+          --chord: #FED42A;
+          color-scheme: dark;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+      }
+      .brand {
+        font-family: "Oswald", sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.22em;
+        font-weight: 600;
+      }
+      h1, h2, h3 { font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: 0.04em; margin: 0; }
+      a { color: inherit; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+      /* ---------- Hero ---------- */
+      .hero { background: var(--yellow); color: #111; padding: 26px 0 30px; }
+      .hero .brand { font-size: 0.82rem; }
+      .hero .brand small { display: block; letter-spacing: 0.3em; font-weight: 500; font-size: 0.68rem; margin-top: 2px; }
+      .hero h1 { font-size: clamp(2.6rem, 11vw, 4.6rem); line-height: 0.98; font-weight: 700; margin-top: 14px; }
+      .hero p.lead { font-size: 1.06rem; max-width: 34rem; margin: 12px 0 0; font-weight: 500; }
+      .hero .tag {
+        display: inline-block; margin-top: 14px; background: #111; color: var(--yellow);
+        font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: 0.12em;
+        font-size: 0.78rem; padding: 7px 12px; border-radius: 999px;
+      }
+
+      /* ---------- Busca e filtros ---------- */
+      .tools { padding: 20px 0 4px; }
+      .searchbox { position: relative; }
+      .searchbox input {
+        width: 100%; padding: 12px 16px; font-size: 1rem; border-radius: 12px;
+        border: 2px solid var(--line); background: var(--panel); color: var(--ink);
+        font-family: inherit;
+      }
+      .searchbox input:focus { outline: 3px solid var(--yellow); border-color: transparent; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .chip {
+        border: 2px solid var(--ink); background: transparent; color: var(--ink);
+        border-radius: 999px; padding: 8px 16px; font-family: "Oswald", sans-serif;
+        text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.82rem; cursor: pointer;
+        min-height: 2.75rem;
+      }
+      .chip[aria-pressed="true"] { background: var(--chip-bg); color: var(--chip-fg); }
+      @media (prefers-color-scheme: dark) { .chip[aria-pressed="true"] { background: var(--yellow); color: #111; border-color: var(--yellow); } }
+
+      /* ---------- Cards das músicas ---------- */
+      .grid { display: grid; grid-template-columns: 1fr; gap: 14px; padding: 18px 0 8px; }
+      @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 1024px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
+      .card {
+        border: 2px solid var(--line); border-radius: 16px; background: var(--panel);
+        padding: 18px; display: flex; flex-direction: column; gap: 8px; text-align: left;
+        cursor: pointer; font-family: inherit; color: inherit; width: 100%;
+      }
+      .card:hover, .card:focus-visible { border-color: var(--ink); outline: none; }
+      .card .rank {
+        align-self: flex-start; background: var(--yellow); color: #111;
+        font-family: "Oswald", sans-serif; font-size: 0.75rem; letter-spacing: 0.1em;
+        text-transform: uppercase; padding: 4px 10px; border-radius: 999px; font-weight: 600;
+      }
+      .card h3 { font-size: 1.45rem; line-height: 1.1; }
+      .card .artist { color: var(--muted); font-weight: 600; margin-top: -4px; }
+      .card .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.9rem; color: var(--muted); margin-top: 2px; }
+      .card .chordsline { font-size: 0.92rem; }
+      .card .chordsline b { color: var(--chord); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88rem; }
+      .card .go {
+        margin-top: auto; padding-top: 8px; font-family: "Oswald", sans-serif; text-transform: uppercase;
+        letter-spacing: 0.1em; font-size: 0.85rem; display: flex; align-items: center; gap: 8px;
+      }
+      .card .go::after { content: "→"; font-size: 1.1rem; }
+      .dots { letter-spacing: 2px; color: var(--yellow-dark); font-size: 0.8rem; }
+      @media (prefers-color-scheme: dark) { .dots { color: var(--yellow); } }
+      .dots .off { color: var(--line); }
+      .empty { padding: 32px 0; text-align: center; color: var(--muted); }
+
+      /* ---------- Seções ---------- */
+      section.block { padding: 30px 0; }
+      section.block.alt { background: var(--bg-soft); }
+      section.block h2 { font-size: 1.7rem; margin-bottom: 6px; }
+      section.block .sub { color: var(--muted); max-width: 40rem; margin: 0 0 18px; }
+      .steps { display: grid; gap: 12px; grid-template-columns: 1fr; margin: 0; padding: 0; list-style: none; }
+      @media (min-width: 720px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+      .steps li { background: var(--panel); border: 2px solid var(--line); border-radius: 14px; padding: 16px; }
+      .steps .n {
+        display: inline-flex; width: 34px; height: 34px; border-radius: 50%; background: var(--yellow);
+        color: #111; align-items: center; justify-content: center; font-family: "Oswald", sans-serif; font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .steps h3 { font-size: 1.02rem; margin-bottom: 4px; }
+      .steps p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+      /* ---------- Capotraste ---------- */
+      .capo-tool { background: var(--panel); border: 2px solid var(--line); border-radius: 16px; padding: 18px; }
+      .capo-fields { display: grid; gap: 12px; grid-template-columns: 1fr; }
+      @media (min-width: 640px) { .capo-fields { grid-template-columns: 1fr auto 1fr; align-items: end; } }
+      .capo-fields label { display: block; font-weight: 600; font-size: 0.92rem; margin-bottom: 6px; }
+      .capo-fields select {
+        width: 100%; padding: 10px 12px; font-size: 1rem; border-radius: 10px;
+        border: 2px solid var(--line); background: var(--panel); color: var(--ink); font-family: inherit;
+      }
+      .capo-eq { font-family: "Oswald", sans-serif; font-size: 1.4rem; text-align: center; padding-bottom: 8px; }
+      .capo-result {
+        margin-top: 16px; background: var(--yellow); color: #111; border-radius: 12px; padding: 14px 16px;
+        font-size: 1.02rem;
+      }
+      .capo-result strong { font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: 0.05em; }
+
+      /* ---------- CTA loja ---------- */
+      .cta { background: #111; color: #fff; border-radius: 18px; padding: 24px 20px; }
+      .cta h2 { color: var(--yellow); font-size: 1.6rem; }
+      .cta p { color: #d8d8d2; max-width: 38rem; }
+      .cta .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 3rem; padding: 10px 20px; border-radius: 999px; text-decoration: none;
+        font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.92rem;
+        border: 2px solid transparent; cursor: pointer;
+      }
+      .btn-yellow { background: var(--yellow); color: #111; }
+      .btn-outline { border-color: #fff; color: #fff; background: transparent; }
+      .btn-dark { background: #111; color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn-dark { background: var(--yellow); color: #111; } }
+
+      /* ---------- Página da música ---------- */
+      .backbtn {
+        display: inline-flex; align-items: center; gap: 8px; background: none; border: none; cursor: pointer;
+        font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.9rem;
+        color: var(--ink); padding: 10px 4px; min-height: 2.75rem;
+      }
+      .song-head { border-bottom: 3px solid var(--yellow); padding-bottom: 14px; margin-bottom: 16px; }
+      .song-head h2 { font-size: clamp(2rem, 8vw, 3.2rem); line-height: 1; }
+      .song-head .artist { font-size: 1.1rem; color: var(--muted); font-weight: 600; margin-top: 6px; }
+      .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .fact { background: var(--bg-soft); border: 1.5px solid var(--line); border-radius: 10px; padding: 7px 12px; font-size: 0.9rem; }
+      .fact b { font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.78rem; display: block; color: var(--muted); }
+      .simplified-note {
+        background: var(--yellow); color: #111; border-radius: 12px; padding: 12px 16px; font-weight: 600;
+        margin: 16px 0; font-size: 0.97rem;
+      }
+      .toolbar {
+        position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0;
+        border-bottom: 1.5px solid var(--line); margin-bottom: 16px;
+      }
+      .toolbar .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .toolbar .lbl { font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem; }
+      .tbtn {
+        width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--ink); background: var(--panel);
+        color: var(--ink); font-size: 1.35rem; font-weight: 700; cursor: pointer; line-height: 1;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .tbtn:active { background: var(--yellow); color: #111; }
+      .keyshow { font-family: "Oswald", sans-serif; font-size: 1.15rem; min-width: 7.5rem; text-align: center; }
+      .keyshow small { display: block; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-family: "Archivo", sans-serif; font-weight: 600; }
+      .resetbtn {
+        border: 2px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px;
+        padding: 8px 16px; font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: 0.06em;
+        font-size: 0.8rem; cursor: pointer; min-height: 2.75rem;
+      }
+      .capo-hint { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
+      .capo-hint b { color: var(--ink); }
+
+      h3.sect { font-size: 1.15rem; margin: 22px 0 10px; }
+      .diagrams { display: flex; flex-wrap: wrap; gap: 12px; }
+      .diagram {
+        background: var(--panel); border: 1.5px solid var(--line); border-radius: 12px;
+        padding: 10px 8px 6px; text-align: center; width: 92px;
+      }
+      .diagram .nm { font-family: "Oswald", sans-serif; font-weight: 600; font-size: 1rem; margin-bottom: 2px; }
+      .diagram svg { display: block; margin: 0 auto; }
+      .diagram .alt { font-size: 0.68rem; color: var(--muted); display: block; margin-top: 2px; }
+
+      .cifra {
+        background: var(--bg-soft); border: 1.5px solid var(--line); border-radius: 14px;
+        padding: 16px 14px; overflow-x: auto;
+      }
+      .cifra pre {
+        margin: 0; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 0.82rem; line-height: 1.45; white-space: pre; color: var(--ink);
+      }
+      @media (max-width: 480px) { .cifra pre { font-size: 0.72rem; } }
+      .cifra .sec { color: var(--muted); font-weight: 700; }
+      .cifra .ch { color: var(--chord); font-weight: 700; }
+      .song-cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 6px; }
+      .fonte { font-size: 0.85rem; color: var(--muted); margin-top: 14px; }
+      .fonte a { text-decoration: underline; }
+
+      footer { background: #111; color: #eee; margin-top: 40px; padding: 30px 0 36px; }
+      footer .brand { color: var(--yellow); font-size: 1rem; }
+      footer p { color: #c9c9c2; font-size: 0.93rem; max-width: 40rem; }
+      footer a { color: var(--yellow); }
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <!-- ============ HERO ============ -->
+    <div class="hero">
+      <div class="wrap">
+        <div class="brand">Mercado Musical <small>Curitiba · Instrumentos Musicais</small></div>
+        <h1>Cifras Fáceis</h1>
+        <p class="lead">As músicas mais buscadas e tocadas do Brasil em <strong>versão simplificada para iniciante</strong>: poucos acordes, sem pestana sempre que dá, com diagrama, transpositor e dica de capotraste.</p>
+        <span class="tag">Grátis · Feito para quem está começando no violão</span>
+      </div>
+    </div>
+
+    <!-- ============ HUB ============ -->
+    <main id="hubView">
+      <div class="wrap">
+        <div class="tools">
+          <div class="searchbox">
+            <input type="search" id="busca" placeholder="Buscar música ou artista… (ex.: Evidências, Legião, gospel)" aria-label="Buscar música ou artista" />
+          </div>
+          <div class="chips" role="group" aria-label="Filtrar por estilo">
+            <button class="chip" data-genre="todas" aria-pressed="true">Todas</button>
+            <button class="chip" data-genre="gospel" aria-pressed="false">Gospel</button>
+            <button class="chip" data-genre="sertanejo" aria-pressed="false">Sertanejo</button>
+            <button class="chip" data-genre="rock" aria-pressed="false">Rock nacional</button>
+          </div>
+        </div>
+
+        <div class="grid" id="songGrid"></div>
+        <p class="empty hidden" id="noResults">Nenhuma música encontrada. Tente outro nome ou limpe o filtro.</p>
+      </div>
+
+      <section class="block">
+        <div class="wrap">
+          <h2>Como aproveitar</h2>
+          <p class="sub">Três passos e você já está tocando a primeira música inteira.</p>
+          <ol class="steps">
+            <li>
+              <span class="n">1</span>
+              <h3>Escolha a música</h3>
+              <p>Comece pelas de nível “Muito fácil”: são 3 ou 4 acordes abertos, sem pestana.</p>
+            </li>
+            <li>
+              <span class="n">2</span>
+              <h3>Aprenda os acordes</h3>
+              <p>Cada cifra traz o diagrama de todos os acordes. Treine a troca devagar, sem parar a batida.</p>
+            </li>
+            <li>
+              <span class="n">3</span>
+              <h3>Ajuste o tom à sua voz</h3>
+              <p>Use o transpositor (+/−) dentro da cifra ou o capotraste para cantar confortável.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="block alt">
+        <div class="wrap">
+          <h2>Calculadora de capotraste</h2>
+          <p class="sub">O capotraste (“braçadeira”) sobe o tom sem você precisar aprender acordes novos. Diga o tom em que você sabe tocar (a forma dos acordes) e o tom em que quer cantar: a gente calcula a casa.</p>
+          <div class="capo-tool">
+            <div class="capo-fields">
+              <div>
+                <label for="capoForma">Eu sei tocar na forma de</label>
+                <select id="capoForma"></select>
+              </div>
+              <div class="capo-eq" aria-hidden="true">→</div>
+              <div>
+                <label for="capoAlvo">Quero cantar no tom de</label>
+                <select id="capoAlvo"></select>
+              </div>
+            </div>
+            <div class="capo-result" id="capoResult" role="status"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="wrap">
+          <div class="cta">
+            <div class="brand" style="color:var(--yellow); font-size:.8rem;">Mercado Musical</div>
+            <h2>Ainda não tem violão?</h2>
+            <p>Passe na loja no Shopping Boulevard, em Curitiba, e teste os violões para iniciante com a gente — ou veja as opções no site e tire a dúvida no WhatsApp antes de vir.</p>
+            <div class="row">
+              <a class="btn btn-yellow" href="https://www.lojamercadomusical.com.br/" target="_blank" rel="noopener">Ver violões na loja</a>
+              <a class="btn btn-outline" href="https://wa.me/554132465900" target="_blank" rel="noopener">WhatsApp (41) 3246-5900</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ PÁGINA DA MÚSICA ============ -->
+    <main id="songView" class="hidden">
+      <div class="wrap">
+        <button class="backbtn" id="backBtn">← Todas as cifras</button>
+        <div id="songContent"></div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="brand">Mercado Musical</div>
+        <p>Shopping Boulevard, Loja 2006 — BR-116, Linha Verde, 16303, Xaxim, Curitiba/PR.<br />
+        Site: <a href="https://www.lojamercadomusical.com.br/" target="_blank" rel="noopener">lojamercadomusical.com.br</a> · WhatsApp: <a href="https://wa.me/554132465900" target="_blank" rel="noopener">(41) 3246-5900</a></p>
+        <p>Cifras em versão simplificada para iniciante, adaptadas para estudo a partir de fontes públicas de cifras (como o Cifra Club). Ranking das músicas mais tocadas: Cifra Club. Letras e melodias pertencem aos seus autores e editoras.</p>
+      </div>
+    </footer>
+
+    <script>
+    /* ================= DADOS =================
+       Versões simplificadas conferidas em fontes públicas (Cifra Club e outras).
+       lines: {s} = seção · {c} = linha só de acordes · {c, l} = acorde sobre a letra */
+    var SONGS = [
+      {
+        id: "tempo-perdido", rank: 1, title: "Tempo Perdido", artist: "Legião Urbana",
+        genre: "rock", genreLabel: "Rock nacional",
+        level: 2, levelLabel: "Fácil",
+        keyIdx: 4, keyMinor: true, keyLabel: "Em", origKeyLabel: "Em",
+        batida: "↓ ↓↑ ↑↓↑ (balada, a música inteira)",
+        chords: ["C", "Am", "B7", "Em"],
+        note: "Na versão original entra o Bm, que é pestana. Aqui ele foi trocado pelo B7, que tem o mesmo papel na música e se faz sem pestana.",
+        lines: [
+          { s: "Intro" },
+          { c: "C   Am   B7   Em   (2x)" },
+          { s: "Primeira parte" },
+          { c: "C                  Am", l: "Todos os dias quando acordo" },
+          { c: "B7                 Em", l: "Não tenho mais o tempo que passou" },
+          { c: "C           Am", l: "Mas tenho muito tempo" },
+          { c: "B7              Em", l: "Temos todo o tempo do mundo" },
+          { c: "C                  Am", l: "Todos os dias antes de dormir" },
+          { c: "B7                 Em", l: "Lembro e esqueço como foi o dia" },
+          { c: "C               Am", l: "Sempre em frente" },
+          { c: "B7               Em", l: "Não temos tempo a perder" },
+          { c: "C          Am", l: "Nosso suor sagrado" },
+          { c: "B7                Em", l: "É bem mais belo que esse sangue amargo" },
+          { c: "C      Am", l: "E tão sério" },
+          { c: "B7    Em", l: "E selvagem, e selvagem" },
+          { s: "Segunda parte" },
+          { c: "C         Am          B7", l: "Veja o sol dessa manhã tão cinza" },
+          { c: "Em                C", l: "A tempestade que chega é da cor" },
+          { c: "Am          B7         Em", l: "Dos teus olhos castanhos" },
+          { c: "C          Am", l: "Então me abraça forte" },
+          { c: "B7", l: "E me diz mais uma vez" },
+          { c: "Em           C        Am", l: "Que já estamos distantes de tudo" },
+          { c: "B7              Em", l: "Temos nosso próprio tempo (3x)" },
+          { s: "Final" },
+          { c: "C          Am", l: "Não tenho medo do escuro" },
+          { c: "B7                 Em", l: "Mas deixe as luzes acesas agora" },
+          { c: "C          Am", l: "Nem foi tempo perdido" },
+          { c: "B7         Em", l: "Somos tão jovens, tão jovens" }
+        ]
+      },
+      {
+        id: "boate-azul", rank: 2, title: "Boate Azul", artist: "Bruno & Marrone",
+        genre: "sertanejo", genreLabel: "Sertanejo",
+        level: 3, levelLabel: "Médio",
+        keyIdx: 9, keyMinor: true, keyLabel: "Am", origKeyLabel: "Am",
+        batida: "↓ ↓↑ ↑↓↑ (modão, sem pressa)",
+        chords: ["Am", "G", "F", "E", "Dm", "C", "A7", "A", "D"],
+        note: "É a mais comprida da lista: a primeira parte é em Am e o refrão sobe para A maior. O único acorde com pestana da versão é o F — vale treinar ele antes, devagar.",
+        lines: [
+          { s: "Intro" },
+          { c: "Dm   G   C   F" },
+          { c: "Dm   E   Am   A7" },
+          { s: "Primeira parte" },
+          { c: "              Am", l: "Doente de amor procurei remédio" },
+          { c: "             G", l: "Na vida noturna" },
+          { c: "                 F", l: "Com a flor da noite" },
+          { c: "                             E", l: "Em uma boate aqui na zona sul" },
+          { c: "             Dm", l: "A dor do amor é com outro amor" },
+          { c: "               Am", l: "Que a gente cura" },
+          { c: "               E", l: "Vim curar a dor desse mal de amor" },
+          { c: "             Am  A7", l: "Na boate azul" },
+          { c: "               Dm", l: "E quando a noite vai se agonizando" },
+          { c: "               Am", l: "No clarão da aurora" },
+          { c: "               E", l: "Os integrantes da vida noturna" },
+          { c: "               Am  A7", l: "Se foram dormir" },
+          { s: "Refrão (sobe para A maior)" },
+          { c: "A              E", l: "Sair de que jeito" },
+          { c: "D              A", l: "Se não encontro o caminho" },
+          { c: "D        E      A   A7", l: "A flor da noite na boate azul" },
+          { s: "Solo / volta" },
+          { c: "Dm   G   C   F" },
+          { c: "Dm   E   Am   A7" },
+          { c: "(repete a primeira parte e o refrão)" }
+        ],
+        fonte: { url: "https://www.cifraclub.com.br/bruno-e-marrone/boate-azul/simplificada.html", label: "Versão completa no Cifra Club" }
+      },
+      {
+        id: "bondade-de-deus", rank: 3, title: "Bondade de Deus", artist: "Isaías Saad",
+        genre: "gospel", genreLabel: "Gospel",
+        level: 1, levelLabel: "Muito fácil",
+        keyIdx: 7, keyMinor: false, keyLabel: "G", origKeyLabel: "D",
+        batida: "↓ ↓↑ ↑↓↑ (balada 4/4, andamento lento)",
+        chords: ["G", "C", "Em", "D"],
+        note: "Só 4 acordes abertos, na sequência que mais aparece no louvor: G – C – Em – D. O tom original da gravação é D; esta versão em G é a mais confortável para começar.",
+        lines: [
+          { s: "Intro" },
+          { c: "G   (2x)" },
+          { s: "Primeira parte" },
+          { c: "           G", l: "Te amo, Deus" },
+          { c: "        C          G", l: "Tua graça nunca falha" },
+          { c: "            Em", l: "Todos os dias" },
+          { c: "                    D", l: "Eu estou em Tuas mãos" },
+          { c: "                     Em  C", l: "Desde quando me levanto" },
+          { c: "          G        Em", l: "Até eu me deitar" },
+          { c: "           C         D       G", l: "Eu cantarei da bondade de Deus" },
+          { s: "Refrão" },
+          { c: "C                  G", l: "És fiel em todo tempo" },
+          { c: "C                      G        D", l: "Em todo tempo Tu és tão, tão bom" },
+          { c: "C                      Em", l: "Com todo fôlego que tenho" },
+          { c: "           C         D       G", l: "Eu cantarei da bondade de Deus" },
+          { s: "Segunda parte" },
+          { c: "            G", l: "Tua doce voz" },
+          { c: "           C              G", l: "Que me guia em meio ao fogo" },
+          { c: "            Em", l: "Na escuridão" },
+          { c: "          C           D", l: "Tua presença me conforta" },
+          { c: "                  G  C", l: "Sei que és meu Pai" },
+          { c: "        G      Em", l: "Que amigo és" },
+          { c: "        C     D       G", l: "Vivo na bondade de Deus" },
+          { s: "Ponte" },
+          { c: "G                 C", l: "Tua bondade me seguirá" },
+          { c: "      D          G", l: "Me seguirá, Senhor" },
+          { c: "G                 C", l: "Eu me rendo a Ti, te dou o meu ser" },
+          { c: "      D          Em", l: "Entrego tudo a Ti" },
+          { c: "(volta ao refrão)" }
+        ]
+      },
+      {
+        id: "evidencias", rank: 4, title: "Evidências", artist: "Chitãozinho & Xororó",
+        genre: "sertanejo", genreLabel: "Sertanejo",
+        level: 3, levelLabel: "Médio",
+        keyIdx: 0, keyMinor: false, keyLabel: "C", origKeyLabel: "E",
+        batida: "↓ ↓↑ ↑↓↑ (modão romântico)",
+        chords: ["C", "G", "Am", "F", "E7"],
+        note: "O tom original é E, cheio de pestanas. Esta versão em C — a mesma tonalidade da cifra simplificada mais conhecida — troca tudo por acordes abertos; só o F pede um pouco mais de treino.",
+        lines: [
+          { s: "Intro" },
+          { c: "C   G   Am   F   (2x)" },
+          { s: "Primeira parte" },
+          { c: "C                                G", l: "Quando eu digo que deixei de te amar" },
+          { c: "                 Am", l: "É porque eu te amo" },
+          { c: "C                                G", l: "Quando eu digo que não quero mais você" },
+          { c: "                 Am", l: "É porque eu te quero" },
+          { c: "F", l: "Eu tenho medo de te dar meu coração" },
+          { c: "              G", l: "E confessar que eu estou em tuas mãos" },
+          { c: "F", l: "Mas não posso imaginar o que vai ser de mim" },
+          { c: "              G", l: "Se eu te perder um dia" },
+          { c: "C                                G", l: "Eu me afasto e me defendo de você" },
+          { c: "                 Am", l: "Mas depois me entrego" },
+          { c: "F", l: "Faço tipo, falo coisas que eu não sou" },
+          { c: "              G", l: "Mas depois eu nego" },
+          { s: "Refrão" },
+          { c: "C", l: "E nessa loucura de dizer que não te quero" },
+          { c: "              E7", l: "Vou negando as aparências" },
+          { c: "              Am", l: "Disfarçando as evidências" },
+          { c: "F", l: "Mas pra que viver fingindo" },
+          { c: "              G", l: "Se eu não posso enganar meu coração" },
+          { c: "C", l: "Eu sei que te amo" },
+          { c: "F", l: "Chega de mentiras, de negar o meu desejo" },
+          { c: "              G", l: "Eu te quero mais que tudo" },
+          { c: "C", l: "Eu preciso do seu beijo" },
+          { c: "(repete o refrão para fechar)" }
+        ]
+      },
+      {
+        id: "porque-ele-vive", rank: 5, title: "Porque Ele Vive – 545", artist: "Harpa Cristã",
+        genre: "gospel", genreLabel: "Gospel · Harpa Cristã",
+        level: 1, levelLabel: "Muito fácil",
+        keyIdx: 7, keyMinor: false, keyLabel: "G", origKeyLabel: "A",
+        batida: "↓ ↓↑ ↑↓↑ (balada 4/4)",
+        chords: ["G", "C", "D"],
+        note: "O hino 545 da Harpa Cristã com só 3 acordes — a cifra mais fácil desta página. Para tocar no tom original (A) sem aprender acorde novo, ponha o capotraste na 2ª casa e toque estas mesmas formas.",
+        lines: [
+          { s: "Primeira estrofe" },
+          { c: "G          C", l: "Deus enviou seu Filho amado" },
+          { c: "G              D", l: "Pra perdoar, pra me salvar" },
+          { c: "G          C", l: "Na cruz morreu por meu pecado" },
+          { c: "G               D        G", l: "Mas ressurgiu e vivo com o Pai está" },
+          { s: "Refrão" },
+          { c: "G          C", l: "Porque Ele vive, posso crer no amanhã" },
+          { c: "G              D", l: "Porque Ele vive, temor não há" },
+          { c: "G          C", l: "Mas eu bem sei, eu sei, que a minha vida" },
+          { c: "G               D        G", l: "Está nas mãos de meu Jesus, que vivo está" },
+          { s: "Segunda estrofe" },
+          { c: "G          C", l: "E quando, enfim, chegar a hora" },
+          { c: "G              D", l: "Em que a morte enfrentarei" },
+          { c: "G          C", l: "Sem medo, então, terei vitória" },
+          { c: "G               D        G", l: "Verei na Glória o meu Jesus, que vivo está" },
+          { c: "(volta ao refrão)" }
+        ],
+        fonte: { url: "https://www.cifraclub.com.br/harpa-crista/porque-ele-vive/simplificada.html", label: "Versão completa no Cifra Club" }
+      },
+      {
+        id: "borboletas", rank: 6, title: "Borboletas", artist: "Victor & Leo",
+        genre: "sertanejo", genreLabel: "Sertanejo",
+        level: 2, levelLabel: "Fácil",
+        keyIdx: 9, keyMinor: true, keyLabel: "Am", origKeyLabel: "D (gravação)",
+        batida: "↓ ↓↑ ↑↓↑ (sertanejo universitário)",
+        chords: ["Am", "C", "G", "Dm", "F"],
+        note: "A gravação original é em D e usa o Bm (pestana). Esta versão em Am — muito usada em aulas de violão — resolve a música inteira com acordes abertos.",
+        lines: [
+          { s: "Intro" },
+          { c: "Am   G   Dm   Am" },
+          { c: "F    G   Am" },
+          { s: "Primeira parte" },
+          { c: "Am                     C", l: "Percebo que o tempo já não passa" },
+          { c: "G                      Am", l: "Você diz que não tem graça amar assim" },
+          { c: "Am                     C", l: "Foi tudo tão bonito, mas voou pro infinito" },
+          { c: "G                      Am", l: "Parecido com borboletas de um jardim" },
+          { s: "Pré-refrão" },
+          { c: "Dm              F", l: "Agora você volta" },
+          { c: "       C                         G", l: "E balança o que eu sentia por outro alguém" },
+          { c: "Dm                     F", l: "Dividido entre dois mundos" },
+          { c: "              G                        Am", l: "Sei que estou amando, mas ainda não sei quem" },
+          { s: "Refrão" },
+          { c: "F          C", l: "Não sei dizer o que mudou" },
+          { c: "G           Am", l: "Mas nada está igual" },
+          { c: "F          C           G           Am", l: "Numa noite estranha a gente se estranha e fica mal" },
+          { c: "F          C", l: "Você tenta provar que tudo em nós morreu" },
+          { c: "F          C", l: "Borboletas sempre voltam" },
+          { c: "G           Am", l: "E o seu jardim sou eu" },
+          { c: "(repete a primeira parte e o refrão)" }
+        ]
+      },
+      {
+        id: "so-os-loucos-sabem", rank: 7, title: "Só Os Loucos Sabem", artist: "Charlie Brown Jr.",
+        genre: "rock", genreLabel: "Rock nacional",
+        level: 2, levelLabel: "Fácil",
+        keyIdx: 7, keyMinor: false, keyLabel: "G (forma)", origKeyLabel: "C#m (gravação)",
+        batida: "↓ ↓↑ ↑↓↑ (a música inteira, sem parar)",
+        chords: ["Em", "C", "G", "D", "Am"],
+        note: "A versão simplificada oficial troca a tonalidade original (C#m, cheia de pestana) por 5 acordes abertos que se repetem do começo ao fim.",
+        lines: [
+          { s: "Intro" },
+          { c: "G   Em   C   (2x)" },
+          { s: "Primeira parte" },
+          { c: "    Em         C", l: "Agora eu sei" },
+          { c: "    G", l: "Exatamente o que fazer" },
+          { c: "   Em        G             D", l: "Bom recomeçar, poder contar com você" },
+          { c: "                        Em      C", l: "Pois eu me lembro de tudo, irmão" },
+          { c: "             G", l: "Eu estava lá também" },
+          { c: "     Am", l: "O homem quando está em paz" },
+          { c: "             C", l: "Não quer guerra com ninguém" },
+          { c: "     Em                 C", l: "Eu segurei minhas lágrimas" },
+          { c: "     G", l: "Pois não queria demonstrar a emoção" },
+          { c: "     Am", l: "Mas pra quem tem pensamento forte" },
+          { c: "     C", l: "O impossível é só questão de opinião" },
+          { s: "Refrão" },
+          { c: "             Em     C    G", l: "E disso os loucos sabem" },
+          { c: "         Em     G    D", l: "Só os loucos sabem" },
+          { c: "            Em     C    G", l: "Disso os loucos sabem" },
+          { c: "         Am          C", l: "Só os loucos sabem" },
+          { s: "Segunda parte" },
+          { c: "          Em      C         G", l: "Toda a positividade eu desejo a você" },
+          { c: "             Em    G         D", l: "Pois precisamos disso nos dias de luta" },
+          { c: "   Em           C", l: "O medo cega os nossos sonhos" },
+          { c: "   Am                       C", l: "Menina linda, eu quero morar na sua rua" },
+          { c: "(volta ao refrão)" }
+        ],
+        fonte: { url: "https://www.cifraclub.com.br/charlie-brown-jr/so-os-loucos-sabem/simplificada.html", label: "Versão completa no Cifra Club" }
+      },
+      {
+        id: "pais-e-filhos", rank: 8, title: "Pais e Filhos", artist: "Legião Urbana",
+        genre: "rock", genreLabel: "Rock nacional",
+        level: 2, levelLabel: "Fácil",
+        keyIdx: 7, keyMinor: false, keyLabel: "G", origKeyLabel: "G",
+        batida: "dedilhado ou ↓ ↓↑ ↑↓↑ bem leve",
+        chords: ["C", "D", "G", "Em"],
+        note: "Quase a música inteira é a roda C – D – G. Na gravação entra um F rápido no trecho do “dorme agora”; nesta versão ele foi substituído pelo C, sem pestana.",
+        lines: [
+          { s: "Primeira parte" },
+          { c: "C           D            G", l: "Estátuas e cofres e paredes pintadas" },
+          { c: "C                D          G", l: "Ninguém sabe o que aconteceu" },
+          { c: "C           D            G", l: "Ela se jogou da janela do quinto andar" },
+          { c: "C           D          G", l: "Nada é fácil de entender" },
+          { s: "Segunda parte" },
+          { c: "C           D", l: "Quero colo, vou fugir de casa" },
+          { c: "              G", l: "Posso dormir aqui com vocês?" },
+          { c: "C           D", l: "Estou com medo, tive um pesadelo" },
+          { c: "              G", l: "Só vou voltar depois das três" },
+          { c: "C           D", l: "Meu filho vai ter nome de santo" },
+          { c: "              G", l: "Quero o nome mais bonito" },
+          { s: "Refrão" },
+          { c: "G          C", l: "É preciso amar as pessoas" },
+          { c: "Em            C", l: "Como se não houvesse amanhã" },
+          { c: "G          C", l: "Porque se você parar pra pensar" },
+          { c: "Em            C", l: "Na verdade não há" },
+          { s: "Terceira parte" },
+          { c: "C           D          G", l: "Me diz por que é que o céu é azul" },
+          { c: "C           D          G", l: "Me explica a grande fúria do mundo" },
+          { c: "G          C", l: "Sou uma gota d'água" },
+          { c: "Em            C", l: "Sou um grão de areia" },
+          { c: "(volta ao refrão)" }
+        ]
+      },
+      {
+        id: "ousado-amor", rank: 13, title: "Ousado Amor", artist: "Isaías Saad",
+        genre: "gospel", genreLabel: "Gospel",
+        level: 1, levelLabel: "Muito fácil",
+        keyIdx: 4, keyMinor: true, keyLabel: "Em", origKeyLabel: "F#",
+        batida: "↓ ↓↑ ↑↓↑ (balada de louvor)",
+        chords: ["Em", "D", "C", "G"],
+        note: "A música inteira é a mesma roda de 4 acordes: Em – D – C – G. A gravação original é em F#; com o capotraste na 2ª casa e a forma de E menor você chega perto do tom dela.",
+        lines: [
+          { s: "Intro" },
+          { c: "Em   D   C   G   (2x)" },
+          { s: "Primeira parte" },
+          { c: "Em         D", l: "Antes de eu falar" },
+          { c: "               C", l: "Tu cantavas sobre mim" },
+          { c: "Em             D          C", l: "Tu tens sido tão, tão bom pra mim" },
+          { c: "Em               D", l: "Antes de eu respirar" },
+          { c: "                C", l: "Sopraste Tua vida em mim" },
+          { c: "Em             D         C", l: "Tu tens sido tão, tão bom pra mim" },
+          { s: "Refrão" },
+          { c: "           Em         D", l: "Oh, impressionante, infinito" },
+          { c: "      C              G", l: "E ousado amor de Deus" },
+          { c: "            Em        D", l: "Oh, que deixa as noventa e nove" },
+          { c: "   C               G", l: "Só pra me encontrar" },
+          { c: "            Em        D", l: "Não posso comprá-lo, nem merecê-lo" },
+          { c: "   C               G", l: "Mesmo assim se entregou" },
+          { c: "           Em         D", l: "Oh, impressionante, infinito" },
+          { c: "      C              G", l: "E ousado amor de Deus" },
+          { s: "Segunda parte" },
+          { c: "Em         D", l: "Inimigo eu fui" },
+          { c: "               C", l: "Mas Teu amor lutou por mim" },
+          { c: "Em             D         C", l: "Tu tens sido tão, tão bom pra mim" },
+          { c: "(volta ao refrão e fecha na roda da intro)" }
+        ],
+        fonte: { url: "https://www.cifraclub.com.br/isaias-saad/ousado-amor/simplificada.html", label: "Versão completa no Cifra Club" }
+      },
+      {
+        id: "ceu-azul", rank: 14, title: "Céu Azul", artist: "Charlie Brown Jr.",
+        genre: "rock", genreLabel: "Rock nacional",
+        level: 3, levelLabel: "Médio",
+        keyIdx: 4, keyMinor: true, keyLabel: "Em", origKeyLabel: "F#m",
+        batida: "dedilhado ↓ ↑ ↓↑ (um ritmo só, a música inteira)",
+        chords: ["Em", "D", "Bm7", "A", "G"],
+        note: "O segredo é o dedilhado que não muda nunca. O Bm7 aqui é a forma simplificada, sem pestana (veja o diagrama). Quem já toca a roda Em – D – Bm7 – A toca a música toda.",
+        lines: [
+          { s: "Intro" },
+          { c: "Em   D   Bm7   A   (2x)" },
+          { s: "Primeira parte" },
+          { c: "Em                   D", l: "Tão natural quanto a luz do dia" },
+          { c: "               Bm7            A", l: "Mas que preguiça boa me deixa aqui à toa" },
+          { c: "             Em                    D", l: "Hoje ninguém vai estragar meu dia" },
+          { c: "              Bm7            A", l: "Só vou gastar energia pra beijar sua boca" },
+          { c: "Em", l: "Fica comigo então" },
+          { c: "D                    Bm7", l: "Não me abandona, não" },
+          { c: "A                  Em", l: "Alguém te perguntou" },
+          { c: "D", l: "Como é que foi seu dia" },
+          { c: "Bm7                  A", l: "Uma palavra amiga, uma notícia boa" },
+          { s: "Pré-refrão" },
+          { c: "Em                      Bm7", l: "Eu só queria te lembrar" },
+          { c: "               A", l: "Que aquele tempo eu não podia fazer mais por nós" },
+          { c: "               G", l: "Eu estava errado e você não tem que me perdoar" },
+          { c: "Em                      Bm7", l: "Mas também quero te mostrar" },
+          { c: "               A", l: "Que existe um lado bom nessa história" },
+          { c: "               G          A", l: "Tudo que ainda temos a compartilhar" },
+          { s: "Refrão" },
+          { c: "       Em        D", l: "E viver, e cantar" },
+          { c: "         Bm7           A", l: "Não importa qual seja o dia" },
+          { c: "       Em        D", l: "Vamos viver, vadiar" },
+          { c: "         Bm7           A", l: "O que importa é nossa alegria" },
+          { c: "(repete o refrão e fecha na primeira parte)" }
+        ],
+        fonte: { url: "https://www.cifraclub.com.br/charlie-brown-jr/ceu-azul/simplificada.html", label: "Versão completa no Cifra Club" }
+      }
+    ];
+
+    /* ============ DICIONÁRIO DE ACORDES ============
+       frets: cordas do bordão (E grave) à mizinha (e), -1 = não toca, 0 = solta */
+    var CHORDS = {
+      "C":   { f: [-1, 3, 2, 0, 1, 0] },
+      "D":   { f: [-1, -1, 0, 2, 3, 2] },
+      "E":   { f: [0, 2, 2, 1, 0, 0] },
+      "F":   { f: [1, 3, 3, 2, 1, 1], barre: { fret: 1, from: 0, to: 5 } },
+      "G":   { f: [3, 2, 0, 0, 0, 3] },
+      "A":   { f: [-1, 0, 2, 2, 2, 0] },
+      "Am":  { f: [-1, 0, 2, 2, 1, 0] },
+      "Bm":  { f: [-1, 2, 4, 4, 3, 2], barre: { fret: 2, from: 1, to: 5 } },
+      "Bm7": { f: [-1, 2, 0, 2, 0, 2], alt: "sem pestana" },
+      "B7":  { f: [-1, 2, 1, 2, 0, 2] },
+      "Dm":  { f: [-1, -1, 0, 2, 3, 1] },
+      "Em":  { f: [0, 2, 2, 0, 0, 0] },
+      "E7":  { f: [0, 2, 0, 1, 0, 0] },
+      "A7":  { f: [-1, 0, 2, 0, 2, 0] },
+      "D7":  { f: [-1, -1, 0, 2, 1, 2] },
+      "G7":  { f: [3, 2, 0, 0, 0, 1] },
+      "Em7": { f: [0, 2, 0, 0, 0, 0] },
+      "Am7": { f: [-1, 0, 2, 0, 1, 0] }
+    };
+    var NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+    var NOTE_IDX = { "C": 0, "B#": 0, "C#": 1, "Db": 1, "D": 2, "D#": 3, "Eb": 3, "E": 4, "Fb": 4, "E#": 5, "F": 5, "F#": 6, "Gb": 6, "G": 7, "G#": 8, "Ab": 8, "A": 9, "A#": 10, "Bb": 10, "B": 11, "Cb": 11 };
+    var PT_NOTES = { "C": "Dó", "D": "Ré", "E": "Mi", "F": "Fá", "G": "Sol", "A": "Lá", "B": "Si" };
+
+    function parseChord(name) {
+      var m = /^([A-G][#b]?)(.*)$/.exec(name);
+      if (!m) return null;
+      return { root: m[1], suffix: m[2] };
+    }
+    function transposeChord(name, semi) {
+      var parts = name.split("/");
+      var out = parts.map(function (p) {
+        var pc = parseChord(p);
+        if (!pc || !(pc.root in NOTE_IDX)) return p;
+        var idx = ((NOTE_IDX[pc.root] + semi) % 12 + 12) % 12;
+        return NOTES[idx] + pc.suffix;
+      });
+      return out.join("/");
+    }
+    /* Diagrama: usa o dicionário; se não houver, monta pestana genérica (forma de E) */
+    function chordData(name) {
+      if (CHORDS[name]) return CHORDS[name];
+      var pc = parseChord(name.split("/")[0]);
+      if (!pc || !(pc.root in NOTE_IDX)) return null;
+      var bf = ((NOTE_IDX[pc.root] - 4) % 12 + 12) % 12; /* forma de E: raiz na 6ª corda */
+      var suf = pc.suffix, shape, fam;
+      if (/^m(?!aj)/.test(suf)) { shape = [0, 2, 2, 0, 0, 0]; fam = "m"; }
+      else if (/^7/.test(suf)) { shape = [0, 2, 0, 1, 0, 0]; fam = "7"; }
+      else if (/^(maj7|7M)/.test(suf)) { shape = [0, 2, 1, 1, 0, 0]; fam = "maj7"; }
+      else { shape = [0, 2, 2, 1, 0, 0]; fam = ""; }
+      if (bf === 0) return { f: shape.slice(), alt: "pestana" };
+      var frets = shape.map(function (f) { return f === 0 ? bf : f + bf; });
+      return { f: frets, barre: { fret: bf, from: 0, to: 5 }, alt: "pestana · " + bf + "ª casa" };
+    }
+    function chordSVG(name) {
+      var d = chordData(name);
+      if (!d) return '<svg width="76" height="92" role="img" aria-label="Diagrama do acorde ' + name + '"></svg>';
+      var frets = d.f, base = 1, maxF = 0, i;
+      for (i = 0; i < 6; i++) if (frets[i] > maxF) maxF = frets[i];
+      if (maxF > 4) base = Math.min.apply(null, frets.filter(function (f) { return f > 0; }));
+      var rows = Math.max(4, maxF - base + 1);
+      var W = 76, top = 24, rowH = 13.5, colW = 11.4, left = 11;
+      var H = top + rows * rowH + 8;
+      var s = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Diagrama do acorde ' + name + '">';
+      var line = "var(--ink)", dot = "#111", dotFill = "var(--yellow)";
+      /* cordas */
+      for (i = 0; i < 6; i++) {
+        var x = left + i * colW;
+        s += '<line x1="' + x + '" y1="' + top + '" x2="' + x + '" y2="' + (top + rows * rowH) + '" stroke="' + line + '" stroke-width="1" opacity="0.55"/>';
+      }
+      /* trastes */
+      for (var r = 0; r <= rows; r++) {
+        var y = top + r * rowH;
+        s += '<line x1="' + left + '" y1="' + y + '" x2="' + (left + 5 * colW) + '" y2="' + y + '" stroke="' + line + '" stroke-width="' + (r === 0 && base === 1 ? 3.4 : 1) + '" opacity="' + (r === 0 && base === 1 ? 1 : 0.55) + '"/>';
+      }
+      if (base > 1) s += '<text x="1" y="' + (top + rowH - 3) + '" font-size="8.5" fill="var(--muted)" font-family="Archivo,sans-serif">' + base + "ª</text>";
+      /* pestana */
+      if (d.barre) {
+        var bf2 = d.barre.fret, by = top + (bf2 - base) * rowH + rowH / 2;
+        var x1 = left + d.barre.from * colW, x2 = left + d.barre.to * colW;
+        s += '<rect x="' + (x1 - 5) + '" y="' + (by - 5) + '" width="' + (x2 - x1 + 10) + '" height="10" rx="5" fill="' + dotFill + '" stroke="' + dot + '" stroke-width="1"/>';
+      }
+      /* marcadores e dedos */
+      for (i = 0; i < 6; i++) {
+        var fx = left + i * colW, fv = frets[i];
+        if (fv === -1) s += '<text x="' + (fx - 3) + '" y="' + (top - 8) + '" font-size="9" fill="var(--muted)" font-family="Archivo,sans-serif">×</text>';
+        else if (fv === 0) s += '<circle cx="' + fx + '" cy="' + (top - 11) + '" r="3" fill="none" stroke="' + line + '" stroke-width="1.2"/>';
+        else if (!d.barre || fv !== d.barre.fret) {
+          var cy = top + (fv - base) * rowH + rowH / 2;
+          s += '<circle cx="' + fx + '" cy="' + cy + '" r="5" fill="' + dotFill + '" stroke="' + dot + '" stroke-width="1"/>';
+        }
+      }
+      s += "</svg>";
+      return s;
+    }
+    /* Transpõe uma linha de acordes mantendo o alinhamento aproximado */
+    function transposeLine(line, semi) {
+      if (!semi) return line;
+      var re = /[A-G][#b]?[^\s()]*/g, m, out = "", last = 0, res = "";
+      var tokens = [];
+      while ((m = re.exec(line)) !== null) tokens.push({ t: m[0], i: m.index });
+      if (!tokens.length) return line;
+      /* preserva trechos que não são acordes (ex.: "(2x)", "Bm→B7") tratando token a token */
+      tokens.forEach(function (tk) {
+        var nt = tk.t;
+        if (nt.indexOf("→") !== -1) {
+          nt = nt.split("→").map(function (p) { return transposeChord(p, semi); }).join("→");
+        } else {
+          nt = transposeChord(nt, semi);
+        }
+        if (res.length > tk.i) res += " ";
+        while (res.length < tk.i) res += " ";
+        res += nt;
+      });
+      /* mantém sufixo não-acorde (ex.: "(2x)") na posição original */
+      var lastTk = tokens[tokens.length - 1];
+      var tail = line.slice(lastTk.i + lastTk.t.length);
+      if (tail.trim()) {
+        var tailStart = lastTk.i + lastTk.t.length + (tail.length - tail.replace(/^\s+/, "").length);
+        if (res.length > tailStart) res += " ";
+        while (res.length < tailStart) res += " ";
+        res += tail.trim();
+      }
+      return res;
+    }
+    </script>
+
+    <script>
+    /* ================= INTERFACE ================= */
+    var grid = document.getElementById("songGrid");
+    var hubView = document.getElementById("hubView");
+    var songView = document.getElementById("songView");
+    var songContent = document.getElementById("songContent");
+    var currentSong = null, currentOffset = 0;
+
+    function dotsHTML(level) {
+      var s = '<span class="dots" aria-hidden="true">';
+      for (var i = 1; i <= 3; i++) s += i <= level ? "●" : '<span class="off">●</span>';
+      return s + "</span>";
+    }
+    function esc(t) {
+      return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+    function renderGrid() {
+      var q = document.getElementById("busca").value.trim().toLowerCase();
+      var g = document.querySelector('.chip[aria-pressed="true"]').getAttribute("data-genre");
+      var html = "", count = 0;
+      SONGS.forEach(function (song) {
+        if (g !== "todas" && song.genre !== g) return;
+        if (q && (song.title + " " + song.artist + " " + song.genreLabel).toLowerCase().indexOf(q) === -1) return;
+        count++;
+        html += '<button class="card" data-open="' + song.id + '">'
+          + '<span class="rank">#' + song.rank + ' mais tocada no Brasil</span>'
+          + "<h3>" + esc(song.title) + "</h3>"
+          + '<div class="artist">' + esc(song.artist) + "</div>"
+          + '<div class="meta"><span>' + esc(song.genreLabel) + "</span><span>" + dotsHTML(song.level) + " " + esc(song.levelLabel) + "</span><span>Tom da versão: " + esc(song.keyLabel) + "</span></div>"
+          + '<div class="chordsline">Acordes: <b>' + song.chords.join(" · ") + "</b></div>"
+          + '<span class="go">Abrir a cifra</span>'
+          + "</button>";
+      });
+      grid.innerHTML = html;
+      document.getElementById("noResults").classList.toggle("hidden", count > 0);
+      Array.prototype.forEach.call(grid.querySelectorAll("[data-open]"), function (btn) {
+        btn.addEventListener("click", function () { openSong(btn.getAttribute("data-open")); });
+      });
+    }
+    document.getElementById("busca").addEventListener("input", renderGrid);
+    Array.prototype.forEach.call(document.querySelectorAll(".chip"), function (chip) {
+      chip.addEventListener("click", function () {
+        Array.prototype.forEach.call(document.querySelectorAll(".chip"), function (c) { c.setAttribute("aria-pressed", "false"); });
+        chip.setAttribute("aria-pressed", "true");
+        renderGrid();
+      });
+    });
+
+    function keyName(idx, minor) { return NOTES[((idx % 12) + 12) % 12] + (minor ? "m" : ""); }
+    function capoHint(song, offset) {
+      /* tom original conhecido e mesma qualidade (maior/menor): calcula a casa */
+      var orig = song.origKeyLabel;
+      var m = /^([A-G][#b]?)(m)?/.exec(orig);
+      if (!m || !(m[1] in NOTE_IDX)) return "";
+      var origMinor = !!m[2];
+      if (origMinor !== song.keyMinor) return "";
+      var shapeIdx = ((song.keyIdx + offset) % 12 + 12) % 12;
+      var fret = ((NOTE_IDX[m[1]] - shapeIdx) % 12 + 12) % 12;
+      if (fret === 0) return "Você já está no tom original da gravação (" + esc(orig) + ") — sem capotraste.";
+      if (fret > 6) return "";
+      return "Quer tocar junto com a gravação (tom " + esc(orig) + ")? Ponha o <b>capotraste na " + fret + "ª casa</b> e toque com estas mesmas formas.";
+    }
+    function renderSong() {
+      var song = currentSong, off = currentOffset;
+      var curKey = keyName(song.keyIdx + off, song.keyMinor);
+      var chordsNow = song.chords.map(function (c) { return transposeChord(c, off); });
+      var html = "";
+      html += '<div class="song-head">'
+        + '<span class="rank" style="background:var(--yellow);color:#111;font-family:Oswald,sans-serif;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;font-weight:600;">#' + song.rank + " mais tocada no Brasil</span>"
+        + "<h2>" + esc(song.title) + "</h2>"
+        + '<div class="artist">' + esc(song.artist) + " · " + esc(song.genreLabel) + "</div>"
+        + '<div class="facts">'
+        + '<span class="fact"><b>Nível</b>' + dotsHTML(song.level) + " " + esc(song.levelLabel) + "</span>"
+        + '<span class="fact"><b>Tom da versão</b>' + esc(curKey) + "</span>"
+        + '<span class="fact"><b>Tom original</b>' + esc(song.origKeyLabel) + "</span>"
+        + '<span class="fact"><b>Acordes</b>' + chordsNow.length + " (" + chordsNow.join(", ") + ")</span>"
+        + '<span class="fact"><b>Batida sugerida</b>' + esc(song.batida) + "</span>"
+        + "</div></div>";
+      html += '<p class="simplified-note">Versão simplificada para iniciante — acordes reduzidos e trocas facilitadas para você tocar a música inteira sem travar.</p>';
+      /* Transpositor */
+      html += '<div class="toolbar"><div class="row">'
+        + '<span class="lbl">Transpositor</span>'
+        + '<button class="tbtn" id="tDown" aria-label="Descer meio tom">−</button>'
+        + '<span class="keyshow"><small>Tom atual</small>' + esc(curKey) + (off ? " (" + (off > 0 ? "+" : "") + off + ")" : "") + "</span>"
+        + '<button class="tbtn" id="tUp" aria-label="Subir meio tom">+</button>'
+        + '<button class="resetbtn" id="tReset">Voltar ao tom da versão</button>'
+        + "</div>"
+        + '<p class="capo-hint" id="capoHint">' + capoHint(song, off) + "</p>"
+        + "</div>";
+      /* Diagramas */
+      html += '<h3 class="sect">Acordes da música</h3><div class="diagrams">';
+      chordsNow.forEach(function (c) {
+        var d = chordData(c);
+        html += '<div class="diagram"><div class="nm">' + esc(c) + "</div>" + chordSVG(c)
+          + (d && d.alt ? '<span class="alt">' + esc(d.alt) + "</span>" : "") + "</div>";
+      });
+      html += "</div>";
+      if (song.note) html += '<p class="capo-hint" style="margin-top:12px;">' + esc(song.note) + "</p>";
+      /* Cifra */
+      html += '<h3 class="sect">Cifra</h3><div class="cifra"><pre>';
+      song.lines.forEach(function (ln) {
+        if (ln.s) html += '\n<span class="sec">[' + esc(ln.s) + "]</span>\n";
+        else if (ln.c && ln.l) html += '<span class="ch">' + esc(transposeLine(ln.c, off)) + "</span>\n" + esc(ln.l) + "\n";
+        else if (ln.c) html += '<span class="ch">' + esc(transposeLine(ln.c, off)) + "</span>\n";
+      });
+      html += "</pre></div>";
+      /* CTA */
+      html += '<div class="song-cta">'
+        + '<a class="btn btn-dark" href="https://www.lojamercadomusical.com.br/" target="_blank" rel="noopener">Ver violões na loja</a>'
+        + '<a class="btn" style="border-color:var(--ink);color:var(--ink);" href="https://wa.me/554132465900" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a>'
+        + "</div>";
+      if (song.fonte) html += '<p class="fonte">Quer a versão completa, com todos os detalhes? <a href="' + song.fonte.url + '" target="_blank" rel="noopener">' + esc(song.fonte.label) + "</a>.</p>";
+      songContent.innerHTML = html;
+      document.getElementById("tUp").addEventListener("click", function () { currentOffset++; renderSong(); });
+      document.getElementById("tDown").addEventListener("click", function () { currentOffset--; renderSong(); });
+      document.getElementById("tReset").addEventListener("click", function () { currentOffset = 0; renderSong(); });
+    }
+    function openSong(id) {
+      currentSong = SONGS.filter(function (s) { return s.id === id; })[0];
+      currentOffset = 0;
+      renderSong();
+      hubView.classList.add("hidden");
+      songView.classList.remove("hidden");
+      window.scrollTo({ top: 0 });
+    }
+    document.getElementById("backBtn").addEventListener("click", function () {
+      songView.classList.add("hidden");
+      hubView.classList.remove("hidden");
+      window.scrollTo({ top: 0 });
+    });
+
+    /* ============ CALCULADORA DE CAPOTRASTE ============ */
+    var capoForma = document.getElementById("capoForma");
+    var capoAlvo = document.getElementById("capoAlvo");
+    function fillKeySelect(sel, minorDefault) {
+      var html = "";
+      NOTES.forEach(function (n, i) {
+        html += '<option value="' + i + '">' + n + " maior</option>";
+        html += '<option value="' + i + 'm">' + n + " menor</option>";
+      });
+      sel.innerHTML = html;
+    }
+    fillKeySelect(capoForma); fillKeySelect(capoAlvo);
+    capoForma.value = "7";   /* Sol maior */
+    capoAlvo.value = "9";    /* Lá maior */
+    function parseKeyVal(v) { return { idx: parseInt(v, 10), minor: /m$/.test(v) }; }
+    function calcCapo() {
+      var f = parseKeyVal(capoForma.value), a = parseKeyVal(capoAlvo.value);
+      var formaNome = NOTES[f.idx] + (f.minor ? " menor" : " maior");
+      var alvoNome = NOTES[a.idx] + (a.minor ? " menor" : " maior");
+      var res = document.getElementById("capoResult");
+      if (f.minor !== a.minor) {
+        res.innerHTML = "<strong>Atenção:</strong> capotraste muda a altura, mas não transforma acorde maior em menor. Escolha forma e tom alvo da mesma família (os dois maiores ou os dois menores).";
+        return;
+      }
+      var fret = ((a.idx - f.idx) % 12 + 12) % 12;
+      if (fret === 0) {
+        res.innerHTML = "<strong>Sem capotraste:</strong> a forma de " + formaNome + " já soa em " + alvoNome + ". Toque sem braçadeira.";
+      } else {
+        res.innerHTML = "<strong>Capotraste na " + fret + "ª casa:</strong> toque com as formas de " + formaNome + " e a música vai soar em " + alvoNome + ".";
+      }
+    }
+    capoForma.addEventListener("change", calcCapo);
+    capoAlvo.addEventListener("change", calcCapo);
+    calcCapo();
+
+    renderGrid();
+    </script>
+  </body>
+</html>
