@@ -88,6 +88,7 @@
         font-variant-numeric: tabular-nums;
       }
       .note-big sub { font-size: 1.6rem; font-weight: 700; }
+      .note-big.tuned { color: var(--good); }
       .note-name { font-size: 1.05rem; color: var(--muted); font-weight: 600; }
       .freq {
         font-size: 1rem; color: var(--muted);
@@ -476,6 +477,12 @@
       var audioCtx = null, analyser = null, micStream = null, rafId = null;
       var timeBuf = null, freqBuf = null, decBuf = null, listening = false;
       var displayCents = 0, targetCents = 0;
+      // Suavização: em igreja/quarto (ambiente sem controle, com ruído)
+      // a leitura crua pula de frame em frame e a agulha fica louca.
+      // A média móvel dos cents amortece o ruído e a agulha desliza
+      // devagar; a nota só troca depois de 3 leituras iguais seguidas,
+      // para a letra não piscar entre duas notas vizinhas.
+      var smoothCents = 0, smoothNoteMidi = -1, noteStableCount = 0;
       var trackFreq = 0, lastPitchAt = 0;
       var shownNote = "", shownFreq = "", shownStatus = "";
 
@@ -487,9 +494,11 @@
       function resetReading() {
         trackFreq = 0;
         lastPitchAt = 0;
+        smoothNoteMidi = -1; noteStableCount = 0; smoothCents = 0;
         markString(-1, false);
         shownNote = ""; shownFreq = ""; shownStatus = "";
         noteBig.textContent = "";
+        noteBig.classList.remove("tuned");
         noteName.textContent = "Toque uma nota";
         freqLine.innerHTML = "Frequência: <strong>— Hz</strong>";
         centsLine.innerHTML = "&nbsp;";
@@ -780,12 +789,16 @@
           // O som acabou: a agulha VOLTA ao centro sozinha — antes ela
           // ficava congelada na última nota, muitas vezes no verde.
           if (idle > 200) targetCents = 0;
-          if (idle > 450 && shownNote !== "") {
+          // Afinado: a letra fica verde e se mantém — o som acabou mas a
+          // nota afinada não some; só limpa quando a última nota não
+          // estava afinada.
+          if (idle > 450 && shownNote !== "" && shownStatus !== "status good") {
             trackFreq = 0;
             lastPitchAt = 0;
             markString(-1, false);
             shownNote = ""; shownFreq = ""; shownStatus = "";
             noteBig.textContent = "";
+            noteBig.classList.remove("tuned");
             noteName.textContent = "Toque uma nota";
             freqLine.innerHTML = "Frequência: <strong>— Hz</strong>";
             centsLine.innerHTML = "&nbsp;";
@@ -794,11 +807,12 @@
           }
         }
 
-        // Agulha: aproxima do alvo a cada frame, rápido o bastante para
-        // acompanhar a mão na tarraxa, sem tremer em cima da medida.
+        // Agulha: aproxima do alvo a cada frame, devagar o bastante para
+        // deslizar suave (não pular com o ruído), mas acompanhando a mão
+        // na tarraxa.
         var diff = targetCents - displayCents;
         if (Math.abs(diff) > 0.02) {
-          displayCents += diff * 0.45;
+          displayCents += diff * 0.20;
           if (Math.abs(targetCents - displayCents) <= 0.02) displayCents = targetCents;
           setNeedle(displayCents);
         }
@@ -809,7 +823,22 @@
         var noteMidi = Math.round(midiFloat);
         var cents = 1200 * Math.log2(freq / freqOf(noteMidi));
 
-        targetCents = cents;
+        // A nota só troca depois de 3 leituras iguais seguidas: no ruído
+        // (igreja, quarto) a detecção pisca entre notas vizinhas e a
+        // letra ficava sumindo/trocando sem parar.
+        if (noteMidi === smoothNoteMidi) {
+          noteStableCount++;
+        } else {
+          noteStableCount = 1;
+          smoothNoteMidi = noteMidi;
+          smoothCents = cents;
+        }
+        if (noteStableCount < 3) return;
+        // Média móvel dos cents: amortece o ruído; a agulha desliza
+        // devagar em vez de pular a cada frame.
+        smoothCents += (cents - smoothCents) * 0.35;
+        var sc = smoothCents;
+        targetCents = sc;
 
         // Se a nota tocada é o alvo de alguma corda da afinação escolhida,
         // acende essa corda na lista (verde quando afinada).
@@ -817,7 +846,7 @@
         for (var si = 0; si < targets.length; si++) {
           if (targets[si][0] === noteMidi) { sIdx = si; break; }
         }
-        markString(sIdx, Math.abs(cents) <= 6);
+        markString(sIdx, Math.abs(sc) <= 6);
 
         // Só reescreve o painel quando o texto muda de verdade: reescrever
         // innerHTML a cada leitura forçava o navegador a recalcular a
@@ -834,18 +863,22 @@
           freqLine.innerHTML = "Frequência: <strong>" + fTxt + "</strong>";
         }
 
-        var centsTxt = (cents >= 0 ? "+" : "−") + Math.abs(cents).toFixed(0) + " cents";
+        var inTune = Math.abs(sc) <= 6;
+        var centsTxt = (sc >= 0 ? "+" : "−") + Math.abs(sc).toFixed(0) + " cents";
         var cls, label, line;
-        if (Math.abs(cents) <= 6) {
+        if (inTune) {
           cls = "status good"; label = "✓ Afinado";
           line = centsTxt + " da nota " + noteLabel(noteMidi) + " — no ponto.";
-        } else if (cents < 0) {
+        } else if (sc < 0) {
           cls = "status low"; label = "Abaixo do tom";
           line = centsTxt + " da nota " + noteLabel(noteMidi) + " — aperte a tarraxa devagar.";
         } else {
           cls = "status high"; label = "Acima do tom";
           line = centsTxt + " da nota " + noteLabel(noteMidi) + " — afrouxe a tarraxa devagar.";
         }
+        // Afinado: a letra grande fica verde e se mantém (não some quando
+        // o som acaba — o idle do tick não limpa nota afinada).
+        if (inTune) noteBig.classList.add("tuned"); else noteBig.classList.remove("tuned");
         if (cls !== shownStatus) {
           shownStatus = cls;
           statusPill.textContent = label;
