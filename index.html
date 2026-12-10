@@ -69,7 +69,7 @@
 
       /* ================= O PEDAL (cara do TU-3) ================= */
       .pedal {
-        max-width: 400px;
+        max-width: 440px;
         margin: 0 auto;
         background: linear-gradient(180deg, #FEFEFC 0%, #F4F4EF 55%, #E9E9E2 100%);
         border: 1px solid #C6C6BC;
@@ -110,14 +110,11 @@
       .led-glow { transition: opacity 0.16s linear; }
 
       .note-big {
-        position: absolute;
-        left: 0; right: 0;
-        top: 57%;
-        transform: translateY(-50%);
         text-align: center;
         font-family: "Share Tech Mono", "Courier New", monospace;
-        font-size: 4.4rem;
+        font-size: 5rem;
         line-height: 1;
+        margin-top: 6px;
         color: #FF2A18;
         text-shadow: 0 0 6px rgba(255, 42, 24, 0.85), 0 0 22px rgba(255, 42, 24, 0.45);
         pointer-events: none;
@@ -129,13 +126,11 @@
         text-shadow: 0 0 6px rgba(47, 224, 92, 0.85), 0 0 22px rgba(47, 224, 92, 0.45);
       }
       .note-name {
-        position: absolute;
-        left: 0; right: 0;
-        bottom: 7px;
         text-align: center;
         font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em;
         color: #9A9A92;
         pointer-events: none;
+        margin: 3px 0 2px;
       }
 
       /* ---------- Faixa dos conectores e nome ---------- */
@@ -375,13 +370,13 @@
             <span class="check"><span class="check-led" id="checkLed" aria-hidden="true"></span>CHECK</span>
             <span>PITCH</span>
           </div>
+          <div class="note-big" id="noteBig"></div>
+          <div class="note-name" id="noteName">Toque uma nota</div>
           <svg viewBox="0 0 400 178" role="img" aria-hidden="true">
             <g id="ledArc"></g>
             <text x="34" y="166" text-anchor="middle" font-size="15" fill="#8E8E86" font-weight="700">−50</text>
             <text x="366" y="166" text-anchor="middle" font-size="15" fill="#8E8E86" font-weight="700">+50</text>
           </svg>
-          <div class="note-big" id="noteBig"></div>
-          <div class="note-name" id="noteName">Toque uma nota</div>
         </div>
 
         <div class="pedal-mid" aria-hidden="true">
@@ -960,11 +955,9 @@
         // Medidor: aproxima do alvo a cada frame, devagar o bastante para
         // deslizar suave (não pular com o ruído), mas acompanhando a mão
         // na tarraxa. Os LEDs são movidos por este displayCents suavizado.
-        // (Diego, 2026-12-10: LED um pouquinho mais lento — 0.13 em vez
-        // de 0.20 — para deslizar mais devagar, como um afinador normal.)
         var diff = targetCents - displayCents;
         if (Math.abs(diff) > 0.02) {
-          displayCents += diff * 0.13;
+          displayCents += diff * 0.20;
           if (Math.abs(targetCents - displayCents) <= 0.02) displayCents = targetCents;
         }
         setMeter(displayCents);
@@ -1111,10 +1104,7 @@
       function metroClick(time, accent) {
         var osc = metroCtx.createOscillator();
         var gain = metroCtx.createGain();
-        // (Diego, 2026-12-10: o clique estava grave demais, "toque, toque".
-        // Subido para um "tic, tic, tic" mais agudo, que corta melhor em
-        // aparelho ruim: acento 2000 Hz, batida normal 1200 Hz.)
-        osc.frequency.value = accent ? 2000 : 1200;
+        osc.frequency.value = accent ? 880 : 440;
         gain.gain.setValueAtTime(0.5, time);
         gain.gain.exponentialRampToValueAtTime(0.001, time + 0.06);
         osc.connect(gain);
