@@ -182,6 +182,9 @@
       }
       .btn-config:active{transform:scale(.98)}
       .btn-config svg{flex:none}
+      /* Configuração escondida do público: só aparece com ?config na URL */
+      #openConfig{display:none}
+      #openConfig.show{display:inline-flex}
 
       /* ---------- Configuração ---------- */
       .config-h{
@@ -1342,6 +1345,10 @@
         document.body.style.overflow = "";
         configMsg.classList.remove("show");
         document.getElementById("openConfig").focus();
+      }
+      /* Configuração só para a loja: o botão só aparece com ?config na URL */
+      if (/[?&]config\b/.test(location.search) || location.hash.indexOf("config") !== -1) {
+        document.getElementById("openConfig").classList.add("show");
       }
       document.getElementById("openConfig").addEventListener("click", abrirConfig);
       document.getElementById("closeConfig").addEventListener("click", fecharConfig);
