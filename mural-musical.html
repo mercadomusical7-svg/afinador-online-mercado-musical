@@ -684,17 +684,6 @@
         font-size:1rem;
         line-height:1.2;
       }
-      .badge-exemplo{
-        font-size:.68rem;
-        font-weight:800;
-        letter-spacing:.04em;
-        text-transform:uppercase;
-        background:rgba(255,255,255,.55);
-        border:1px solid rgba(36,26,14,.35);
-        color:#5C4A2E;
-        border-radius:999px;
-        padding:3px 8px;
-      }
       .badge-novo{
         font-size:.68rem;
         font-weight:800;
@@ -999,7 +988,7 @@
       </div>
     </main>
 
-    <p class="foot-note">Mural da Loja Mercado Musical — Curitiba. Os anúncios marcados como “Exemplo” são só pra mostrar como o mural fica.</p>
+    <p class="foot-note">Mural da Loja Mercado Musical — Curitiba.</p>
 
     <!-- Formulário -->
     <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
@@ -1042,7 +1031,7 @@
 
           <div class="field">
             <label for="fNome">Seu nome</label>
-            <input id="fNome" type="text" placeholder="Ex.: Rafael Torres" autocomplete="name" maxlength="60" required />
+            <input id="fNome" type="text" placeholder="Seu nome" autocomplete="name" maxlength="60" required />
           </div>
 
           <div class="field">
@@ -1120,88 +1109,7 @@
           .replace(/^-+|-+$/g, "");
       }
 
-      var posts = [
-        {
-          nome: "Rafael Torres",
-          procura: "banda",
-          instrumento: "Guitarra",
-          descricao: "Toco guitarra base e solo, influências de rock nacional e blues. Quero entrar numa banda pra ensaiar em Curitiba e fazer shows pequenos.",
-          data: "Hoje, 09/12/2026",
-          whats: "5541999001001",
-          insta: "rafael.torres.gtr",
-          exemplo: true
-        },
-        {
-          nome: "Camila Duarte",
-          procura: "musico",
-          instrumento: "Teclado",
-          descricao: "Tenho uma banda de pop e MPB e estamos sem tecladista. Ensaios no Xaxim, às quintas à noite, repertório já montado.",
-          data: "Ontem, 08/12/2026",
-          whats: "5541999001002",
-          insta: "camiladuarte.musica",
-          exemplo: true
-        },
-        {
-          nome: "Bruno Almeida",
-          procura: "musico",
-          instrumento: "Baixo",
-          descricao: "Sou baixista de banda autoral de rock. Procuramos vocalista com presença de palco pra fechar a formação e começar a gravar.",
-          data: "08/12/2026",
-          whats: "5541999001003",
-          insta: "brunoalmeida.bass",
-          exemplo: true
-        },
-        {
-          nome: "Aline Santos",
-          procura: "banda",
-          instrumento: "Vocal",
-          descricao: "Canto MPB, samba e pop. Procuro banda ou violonista pra montar um duo e tocar em eventos e barzinhos em Curitiba e região.",
-          data: "07/12/2026",
-          whats: "5541999001004",
-          insta: "aline.santos.canta",
-          exemplo: true
-        },
-        {
-          nome: "Diego Martins",
-          procura: "musico",
-          instrumento: "Bateria",
-          descricao: "Procuro baterista pra projeto de worship. Ensaios no sábado à tarde no Boqueirão e cultos aos domingos de manhã.",
-          data: "06/12/2026",
-          whats: "5541999001005",
-          insta: "diegomartins.drums",
-          exemplo: true
-        },
-        {
-          nome: "Thiago Rocha",
-          procura: "banda",
-          instrumento: "Violão",
-          descricao: "Toco violão e guitarra, curto sertanejo universitário e modão. Quero achar uma galera pra tocar nos fins de semana.",
-          data: "05/12/2026",
-          whats: "5541999001006",
-          insta: "thiagorocha.violao",
-          exemplo: true
-        },
-        {
-          nome: "Marcos Vinícius",
-          procura: "estudio",
-          instrumento: "Outro",
-          descricao: "Estúdio de ensaio no Portão com bateria, amps e mesa de som. Alugamos por hora, com desconto pra bandas que ensaiam toda semana.",
-          data: "04/12/2026",
-          whats: "5541999001007",
-          insta: "marcosvini.studio",
-          exemplo: true
-        },
-        {
-          nome: "Fernanda Lima",
-          procura: "aulas",
-          instrumento: "Violão",
-          descricao: "Dou aulas de violão e guitarra pra iniciantes, em Curitiba ou online. Primeira aula experimental gratuita pra conhecer o método.",
-          data: "03/12/2026",
-          whats: "5541999001008",
-          insta: "fernandalima.aulas",
-          exemplo: true
-        }
-      ];
+      var posts = [];
 
       var filtroAtual = "todos";
       var buscaAtual = "";
@@ -1255,23 +1163,17 @@
           article.className = "post";
 
           var badge = "";
-          if (p.exemplo) badge = '<span class="badge-exemplo">Exemplo</span>';
-          else if (p.novo) badge = '<span class="badge-novo">Novo</span>';
+          if (p.novo) badge = '<span class="badge-novo">Novo</span>';
 
-          // Anúncios de exemplo não têm botões de contato: ninguém deve tentar
-          // falar com um anúncio que é só demonstração.
-          var actions = "";
-          if (!p.exemplo) {
-            var instaBtn = "";
-            if (p.insta) {
-              instaBtn = '<a class="btn-contact btn-ig" href="https://instagram.com/' + esc(encodeURIComponent(p.insta)) + '" target="_blank" rel="noopener">' + igSvg + ' Instagram</a>';
-            }
-            actions =
-              '<div class="post-actions">' +
-                '<a class="btn-contact btn-wa" href="https://wa.me/' + esc(p.whats) + '" target="_blank" rel="noopener">' + waSvg + ' WhatsApp</a>' +
-                instaBtn +
-              '</div>';
+          var instaBtn = "";
+          if (p.insta) {
+            instaBtn = '<a class="btn-contact btn-ig" href="https://instagram.com/' + esc(encodeURIComponent(p.insta)) + '" target="_blank" rel="noopener">' + igSvg + ' Instagram</a>';
           }
+          var actions =
+            '<div class="post-actions">' +
+              '<a class="btn-contact btn-wa" href="https://wa.me/' + esc(p.whats) + '" target="_blank" rel="noopener">' + waSvg + ' WhatsApp</a>' +
+              instaBtn +
+            '</div>';
 
           article.innerHTML =
             '<div class="post-top">' +
@@ -1325,9 +1227,12 @@
           } else {
             texto.textContent = "Nenhum anúncio combina com o que você digitou. Tenta outra palavra — ou anuncia você o que procura.";
           }
-        } else {
+        } else if (filtroAtual !== "todos") {
           titulo.textContent = "Nenhum anúncio nessa categoria ainda";
           texto.textContent = "Seja o primeiro — toca em “Quero anunciar” lá em cima.";
+        } else {
+          titulo.textContent = "Nenhum anúncio ainda";
+          texto.textContent = "Não há anúncio no mural ainda — seja o primeiro a anunciar! Toca em “Quero anunciar” lá em cima.";
         }
         emptyEl.appendChild(titulo);
         emptyEl.appendChild(texto);
