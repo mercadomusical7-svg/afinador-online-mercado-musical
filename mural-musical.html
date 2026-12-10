@@ -25,6 +25,10 @@
         --shadow:0 1px 2px rgba(0,0,0,.05), 0 8px 24px rgba(0,0,0,.05);
         --wa:#1FAF57;
         --wa-dark:#178A44;
+        --board:#D8B582;
+        --board-frame:#8A6234;
+        --ink:#2B2118;
+        --ink-soft:#6F5C40;
       }
       @media (prefers-color-scheme: dark){
         :root{
@@ -37,6 +41,8 @@
           --field:#262624;
           --field-line:#44443F;
           --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+          --board:#8C6C3E;
+          --board-frame:#5A4226;
         }
       }
       *{box-sizing:border-box}
@@ -54,29 +60,87 @@
 
       /* ---------- Header ---------- */
       .topbar{
-        background:var(--yellow);
-        color:#111;
-        border-bottom:3px solid #111;
+        position:relative;
+        background-color:var(--board);
+        background-image:
+          radial-gradient(rgba(59,38,14,.16) 1.3px, transparent 1.8px),
+          radial-gradient(rgba(255,244,214,.18) 1.3px, transparent 1.8px);
+        background-size:24px 24px, 31px 31px;
+        background-position:0 0, 9px 13px;
+        color:#FFF8E7;
+        border-bottom:6px solid var(--board-frame);
+        box-shadow:inset 0 2px 16px rgba(59,38,14,.22);
+        overflow:hidden;
+      }
+      .mini-note{
+        display:none;
+        position:absolute;
+        top:86px;
+        width:138px;
+        padding:28px 12px 14px;
+        font-family:"Archivo", system-ui, sans-serif;
+        font-size:.92rem;
+        font-weight:700;
+        line-height:1.35;
+        text-align:center;
+        color:#3A2C10;
+        box-shadow:0 8px 16px rgba(0,0,0,.18);
+        z-index:1;
+      }
+      .mini-note::before{
+        content:"";
+        position:absolute;
+        top:-10px;
+        left:50%;
+        width:74px;
+        height:22px;
+        transform:translateX(-50%) rotate(-2deg);
+        background:linear-gradient(180deg, rgba(255,250,205,.9), rgba(243,233,175,.78));
+        box-shadow:0 1px 2px rgba(59,38,14,.25);
+      }
+      .mini-note.left{left:4%; transform:rotate(-5deg); background:#FF8A3D; color:#2B1600}
+      .mini-note.right{right:4%; transform:rotate(4deg); background:#8FA8C8; color:#101E33}
+      @media (min-width:1080px){
+        .mini-note{display:block}
       }
       .topbar-inner{
-        max-width:680px;
+        max-width:720px;
         margin:0 auto;
-        padding:14px 20px 14px;
+        padding:20px 20px 18px;
         text-align:center;
       }
       .topbar h1{
         margin:0;
-        font-size:clamp(1.45rem, 5vw, 1.8rem);
+        font-size:clamp(1.7rem, 6vw, 2.3rem);
         font-weight:900;
         letter-spacing:-.02em;
-        line-height:1;
+        line-height:.95;
         white-space:nowrap;
+        text-transform:uppercase;
       }
       .title-row{
-        display:flex;
+        display:inline-flex;
         align-items:center;
         justify-content:center;
         gap:14px;
+        position:relative;
+        background:#FFD93B;
+        color:#241A0E;
+        padding:14px 24px 12px;
+        border-radius:3px;
+        transform:rotate(-1.2deg);
+        box-shadow:0 8px 16px rgba(59,38,14,.4);
+      }
+      .title-row::before{
+        content:"";
+        position:absolute;
+        top:-11px;
+        left:50%;
+        width:92px;
+        height:24px;
+        transform:translateX(-50%) rotate(-2deg);
+        background:linear-gradient(180deg, rgba(255,250,205,.9), rgba(243,233,175,.78));
+        box-shadow:0 1px 2px rgba(59,38,14,.25);
       }
       .title-icons{
         display:flex;
@@ -87,7 +151,7 @@
       }
       .title-icons svg{
         display:block;
-        width:clamp(19px, 5.5vw, 30px);
+        width:clamp(24px, 6.5vw, 38px);
         height:auto;
       }
       @media (max-width:420px){
@@ -95,17 +159,16 @@
         .title-icons{gap:6px}
       }
       .topbar p{
-        margin:5px auto 0;
-        max-width:100%;
-        font-size:clamp(.68rem, 2.9vw, .82rem);
-        line-height:1.25;
-        font-weight:500;
-        white-space:nowrap;
-        overflow:hidden;
-        text-overflow:ellipsis;
+        margin:14px auto 0;
+        max-width:560px;
+        font-size:clamp(.88rem, 3.2vw, .98rem);
+        line-height:1.4;
+        font-weight:700;
+        color:#FFF3D6;
+        text-shadow:0 1px 3px rgba(59,38,14,.5);
       }
       .btn-anunciar{
-        margin-top:11px;
+        margin-top:14px;
         display:inline-flex;
         align-items:center;
         justify-content:center;
@@ -114,22 +177,29 @@
         color:var(--yellow);
         border:2px solid #111;
         border-radius:999px;
-        padding:9px 26px;
-        min-height:44px;
-        font-size:.98rem;
-        font-weight:800;
+        padding:11px 26px;
+        min-height:48px;
+        font-size:1rem;
+        font-weight:900;
+        letter-spacing:.01em;
         cursor:pointer;
         width:100%;
         max-width:300px;
-        transition:transform .12s ease, background .12s ease;
+        box-shadow:0 6px 0 rgba(0,0,0,.9);
+        transition:transform .12s ease, background .12s ease, box-shadow .12s ease;
       }
+      .btn-anunciar:hover{transform:translateY(-1px); box-shadow:0 7px 0 rgba(0,0,0,.9)}
       .btn-anunciar:active{transform:scale(.98)}
       .btn-anunciar svg{flex:none}
       .topbar .micro{
-        margin-top:8px;
-        font-size:.78rem;
+        margin-top:10px;
+        font-size:.82rem;
         font-weight:600;
-        opacity:.75;
+        opacity:.8;
+        max-width:520px;
+        margin-left:auto;
+        margin-right:auto;
+        line-height:1.45;
       }
 
       /* ---------- Menu superior ---------- */
@@ -182,9 +252,6 @@
       }
       .btn-config:active{transform:scale(.98)}
       .btn-config svg{flex:none}
-      /* Configuração escondida do público: só aparece com ?config na URL */
-      #openConfig{display:none}
-      #openConfig.show{display:inline-flex}
 
       /* ---------- Configuração ---------- */
       .config-h{
@@ -424,50 +491,168 @@
       }
       .btn-limpar:active{transform:scale(.98)}
       .approval-note{
-        background:var(--surface);
-        border:1px solid var(--line);
-        border-radius:14px;
-        padding:12px 16px;
+        position:relative;
+        background:#FFFDF4;
+        color:#3B332A;
+        border:none;
+        border-radius:3px;
+        padding:18px 16px 14px;
         font-size:.9rem;
         line-height:1.5;
         font-weight:600;
-        box-shadow:var(--shadow);
+        box-shadow:0 4px 10px rgba(59,38,14,.3);
+        transform:rotate(.5deg);
       }
-      .approval-note strong{font-weight:800}
-      /* ---------- Feed ---------- */
+      .approval-note::before{
+        content:"";
+        position:absolute;
+        top:-11px;
+        left:50%;
+        width:92px;
+        height:24px;
+        transform:translateX(-50%) rotate(-2deg);
+        background:linear-gradient(180deg, rgba(255,250,205,.9), rgba(243,233,175,.78));
+        box-shadow:0 1px 2px rgba(59,38,14,.25);
+      }
+      .approval-note strong{font-weight:800; color:#171207}
+      /* ---------- Feed / quadro de cortiça ---------- */
       .feed{
         max-width:680px;
         margin:0 auto;
-        padding:20px 16px 48px;
+        padding:12px 16px 48px;
+      }
+      .board{
+        position:relative;
+        border:12px solid var(--board-frame);
+        border-radius:20px;
+        background-color:var(--board);
+        background-image:
+          radial-gradient(rgba(59,38,14,.16) 1.3px, transparent 1.8px),
+          radial-gradient(rgba(255,244,214,.18) 1.3px, transparent 1.8px);
+        background-size:24px 24px, 31px 31px;
+        background-position:0 0, 9px 13px;
+        box-shadow:inset 0 2px 16px rgba(59,38,14,.22), inset 0 0 0 2px rgba(0,0,0,.06), var(--shadow);
+        padding:28px 18px 24px;
         display:flex;
         flex-direction:column;
-        gap:14px;
+        gap:22px;
       }
       .feed-head{
         display:flex;
-        align-items:baseline;
+        align-items:center;
         justify-content:space-between;
         gap:12px;
-        padding:2px 4px 0;
+        padding:4px 2px 0;
       }
       .feed-head h2{
+        position:relative;
         margin:0;
-        font-size:1.05rem;
-        font-weight:800;
+        font-size:1.08rem;
+        font-weight:900;
+        background:#FFFDF4;
+        color:#241A0E;
+        padding:8px 18px;
+        border-radius:3px;
+        transform:rotate(-1.6deg);
+        box-shadow:0 3px 8px rgba(59,38,14,.35);
+      }
+      .feed-head h2::before{
+        content:"";
+        position:absolute;
+        top:-9px;
+        left:50%;
+        transform:translateX(-50%);
+        width:16px;
+        height:16px;
+        border-radius:50%;
+        background:radial-gradient(circle at 35% 30%, #FF9A86, #D63A2A 62%, #9E2312);
+        box-shadow:0 2px 3px rgba(0,0,0,.35);
       }
       .feed-head span{
-        font-size:.85rem;
-        color:var(--muted);
-        font-weight:600;
+        font-size:.8rem;
+        font-weight:700;
+        color:#43300F;
+        background:rgba(255,253,244,.78);
+        padding:5px 11px;
+        border-radius:999px;
+        box-shadow:0 2px 5px rgba(59,38,14,.25);
         white-space:nowrap;
       }
-      .post{
-        background:var(--surface);
-        border:1px solid var(--line);
-        border-radius:18px;
-        padding:18px;
-        box-shadow:var(--shadow);
+      #posts{
+        display:grid;
+        grid-template-columns:repeat(auto-fill, minmax(228px, 1fr));
+        gap:24px 20px;
+        align-items:start;
       }
+      .board .empty{
+        background:rgba(255,253,244,.55);
+        border:2px dashed rgba(43,30,12,.45);
+        color:#4A3A20;
+        border-radius:6px;
+      }
+      .board .empty .empty-title{color:#2B2118}
+      .post{
+        position:relative;
+        background:var(--paper, #FFD93B);
+        color:var(--ink);
+        border:none;
+        border-radius:3px;
+        padding:22px 18px 18px;
+        box-shadow:0 10px 18px rgba(59,38,14,.35);
+        transition:transform .18s ease, box-shadow .18s ease;
+      }
+      #posts .post:nth-child(4n+1){--paper:#FFD93B; transform:rotate(-1.1deg)}
+      #posts .post:nth-child(4n+2){--paper:#FF9F45; transform:rotate(1deg)}
+      #posts .post:nth-child(4n+3){--paper:#D6C48A; transform:rotate(-.6deg)}
+      #posts .post:nth-child(4n){--paper:#92A8C4; transform:rotate(1.2deg)}
+      #posts .post:hover{transform:rotate(0deg); box-shadow:0 14px 24px rgba(59,38,14,.4)}
+      .post::before{
+        content:"";
+        position:absolute;
+        top:-11px;
+        left:50%;
+        width:92px;
+        height:24px;
+        transform:translateX(-50%) rotate(-2deg);
+        background:linear-gradient(180deg, rgba(255,250,205,.9), rgba(243,233,175,.78));
+        box-shadow:0 1px 2px rgba(59,38,14,.25);
+      }
+      .post-cta{
+        position:relative;
+        min-height:170px;
+        border:2.5px dashed rgba(43,30,12,.5);
+        background:rgba(255,253,244,.45);
+        border-radius:3px;
+        color:#3A2A12;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        gap:8px;
+        padding:20px 16px;
+        cursor:pointer;
+        text-align:center;
+        transform:rotate(.8deg);
+        transition:transform .18s ease, background .18s ease;
+      }
+      .post-cta:hover{transform:rotate(0deg); background:rgba(255,253,244,.7)}
+      .post-cta:focus-visible{outline:3px solid #241A0E; outline-offset:2px}
+      .post-cta .cta-plus{
+        width:46px;
+        height:46px;
+        border-radius:50%;
+        background:var(--yellow);
+        border:2px solid #241A0E;
+        color:#241A0E;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-size:1.5rem;
+        font-weight:900;
+        line-height:1;
+      }
+      .post-cta .cta-title{font-weight:900; font-size:1.02rem}
+      .post-cta .cta-sub{font-size:.82rem; font-weight:600; color:#5C4A2E; line-height:1.4}
       .post-top{
         display:flex;
         gap:12px;
@@ -478,9 +663,9 @@
         width:52px;
         height:52px;
         border-radius:50%;
-        background:var(--yellow);
-        color:#111;
-        border:2px solid #111;
+        background:#FFFDF4;
+        color:#241A0E;
+        border:2px solid #241A0E;
         display:flex;
         align-items:center;
         justify-content:center;
@@ -504,9 +689,9 @@
         font-weight:800;
         letter-spacing:.04em;
         text-transform:uppercase;
-        background:var(--surface-2);
-        border:1px solid var(--line);
-        color:var(--muted);
+        background:rgba(255,255,255,.55);
+        border:1px solid rgba(36,26,14,.35);
+        color:#5C4A2E;
         border-radius:999px;
         padding:3px 8px;
       }
@@ -515,15 +700,15 @@
         font-weight:800;
         letter-spacing:.04em;
         text-transform:uppercase;
-        background:var(--yellow);
-        border:1px solid #111;
-        color:#111;
+        background:#241A0E;
+        border:1px solid #241A0E;
+        color:var(--yellow);
         border-radius:999px;
         padding:3px 8px;
       }
       .post-date{
         font-size:.82rem;
-        color:var(--muted);
+        color:var(--ink-soft);
         font-weight:600;
         margin-top:2px;
       }
@@ -541,23 +726,22 @@
       .badge-inst{
         font-size:.78rem;
         font-weight:800;
-        background:#111;
+        background:#241A0E;
         color:var(--yellow);
         border-radius:999px;
         padding:5px 12px;
         letter-spacing:.01em;
         white-space:nowrap;
       }
-      @media (prefers-color-scheme: dark){
-        .badge-inst{background:var(--yellow); color:#111}
-      }
       .post-desc{
-        margin:10px 0 0;
-        font-size:.97rem;
-        line-height:1.55;
-        color:var(--text);
+        margin:8px 0 0;
+        font-family:"Archivo", system-ui, sans-serif;
+        font-size:1rem;
+        font-weight:500;
+        line-height:1.5;
+        color:var(--ink);
         display:-webkit-box;
-        -webkit-line-clamp:3;
+        -webkit-line-clamp:4;
         -webkit-box-orient:vertical;
         overflow:hidden;
       }
@@ -584,7 +768,7 @@
       }
       .btn-wa{background:var(--wa); color:#fff}
       .btn-wa:hover{background:var(--wa-dark)}
-      .btn-ig{background:var(--surface); color:var(--text); border-color:var(--text)}
+      .btn-ig{background:rgba(255,255,255,.6); color:var(--ink); border-color:var(--ink)}
       .btn-contact svg{flex:none}
       .empty{
         display:none;
@@ -640,6 +824,8 @@
       @media (prefers-reduced-motion: reduce){
         .sheet{animation:none}
         html{scroll-behavior:auto}
+        .post, .post-cta, .feed-head h2, .approval-note, .mini-note, .title-row{transform:none}
+        .post, .post-cta{transition:none}
       }
       .sheet-head{
         display:flex;
@@ -764,6 +950,8 @@
           </button>
         </div>
       </div>
+      <div class="mini-note left" aria-hidden="true">tô sem banda — procuro uma pra tocar rock!</div>
+      <div class="mini-note right" aria-hidden="true">dou aulas de violão em Curitiba</div>
       <div class="topbar-inner">
         <div class="title-row">
           <span class="title-icons" aria-hidden="true">
@@ -800,16 +988,18 @@
     </div>
 
     <main class="feed" id="feed">
-      <div class="feed-head">
-        <h2>Mural</h2>
-        <span id="feedMeta"></span>
+      <div class="board">
+        <div class="feed-head">
+          <h2>Mural</h2>
+          <span id="feedMeta"></span>
+        </div>
+        <div class="approval-note"><strong>Aprovação da loja:</strong> anúncio novo não aparece na hora — cada um é conferido pela loja antes de entrar no mural.</div>
+        <div id="posts"></div>
+        <div class="empty" id="emptyState"></div>
       </div>
-      <div class="approval-note"><strong>Aprovação da loja:</strong> anúncio novo não aparece na hora — cada um é conferido pela loja antes de entrar no mural.</div>
-      <div id="posts" style="display:flex; flex-direction:column; gap:14px"></div>
-      <div class="empty" id="emptyState"></div>
     </main>
 
-    <p class="foot-note">Mural da Loja Mercado Musical — Curitiba.</p>
+    <p class="foot-note">Mural da Loja Mercado Musical — Curitiba. Os anúncios marcados como “Exemplo” são só pra mostrar como o mural fica.</p>
 
     <!-- Formulário -->
     <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
@@ -817,7 +1007,7 @@
         <div class="sheet-head">
           <div>
             <h2 id="sheetTitle">Anunciar no mural</h2>
-            <p>Preenche aí embaixo e envia. Seu anúncio vai pra aprovação da loja e só aparece no mural depois de aprovado. Seu WhatsApp aparece no anúncio para quem quiser falar com você.</p>
+            <p>Preenche aí embaixo e envia. Seu anúncio vai pra aprovação da loja e só aparece no mural depois de aprovado.</p>
           </div>
           <button class="btn-close" id="closeForm" type="button" aria-label="Fechar formulário">✕</button>
         </div>
@@ -930,10 +1120,88 @@
           .replace(/^-+|-+$/g, "");
       }
 
-      // Mural zerado em 10/12/2026: os 8 anúncios de exemplo foram removidos.
-      // Anúncios reais entram aqui depois de aprovados pela loja.
-      // (Backup com os exemplos: mural-musical-com-exemplos-backup-2026-12-10.html)
-      var posts = [];
+      var posts = [
+        {
+          nome: "Rafael Torres",
+          procura: "banda",
+          instrumento: "Guitarra",
+          descricao: "Toco guitarra base e solo, influências de rock nacional e blues. Quero entrar numa banda pra ensaiar em Curitiba e fazer shows pequenos.",
+          data: "Hoje, 09/12/2026",
+          whats: "5541999001001",
+          insta: "rafael.torres.gtr",
+          exemplo: true
+        },
+        {
+          nome: "Camila Duarte",
+          procura: "musico",
+          instrumento: "Teclado",
+          descricao: "Tenho uma banda de pop e MPB e estamos sem tecladista. Ensaios no Xaxim, às quintas à noite, repertório já montado.",
+          data: "Ontem, 08/12/2026",
+          whats: "5541999001002",
+          insta: "camiladuarte.musica",
+          exemplo: true
+        },
+        {
+          nome: "Bruno Almeida",
+          procura: "musico",
+          instrumento: "Baixo",
+          descricao: "Sou baixista de banda autoral de rock. Procuramos vocalista com presença de palco pra fechar a formação e começar a gravar.",
+          data: "08/12/2026",
+          whats: "5541999001003",
+          insta: "brunoalmeida.bass",
+          exemplo: true
+        },
+        {
+          nome: "Aline Santos",
+          procura: "banda",
+          instrumento: "Vocal",
+          descricao: "Canto MPB, samba e pop. Procuro banda ou violonista pra montar um duo e tocar em eventos e barzinhos em Curitiba e região.",
+          data: "07/12/2026",
+          whats: "5541999001004",
+          insta: "aline.santos.canta",
+          exemplo: true
+        },
+        {
+          nome: "Diego Martins",
+          procura: "musico",
+          instrumento: "Bateria",
+          descricao: "Procuro baterista pra projeto de worship. Ensaios no sábado à tarde no Boqueirão e cultos aos domingos de manhã.",
+          data: "06/12/2026",
+          whats: "5541999001005",
+          insta: "diegomartins.drums",
+          exemplo: true
+        },
+        {
+          nome: "Thiago Rocha",
+          procura: "banda",
+          instrumento: "Violão",
+          descricao: "Toco violão e guitarra, curto sertanejo universitário e modão. Quero achar uma galera pra tocar nos fins de semana.",
+          data: "05/12/2026",
+          whats: "5541999001006",
+          insta: "thiagorocha.violao",
+          exemplo: true
+        },
+        {
+          nome: "Marcos Vinícius",
+          procura: "estudio",
+          instrumento: "Outro",
+          descricao: "Estúdio de ensaio no Portão com bateria, amps e mesa de som. Alugamos por hora, com desconto pra bandas que ensaiam toda semana.",
+          data: "04/12/2026",
+          whats: "5541999001007",
+          insta: "marcosvini.studio",
+          exemplo: true
+        },
+        {
+          nome: "Fernanda Lima",
+          procura: "aulas",
+          instrumento: "Violão",
+          descricao: "Dou aulas de violão e guitarra pra iniciantes, em Curitiba ou online. Primeira aula experimental gratuita pra conhecer o método.",
+          data: "03/12/2026",
+          whats: "5541999001008",
+          insta: "fernandalima.aulas",
+          exemplo: true
+        }
+      ];
 
       var filtroAtual = "todos";
       var buscaAtual = "";
@@ -990,16 +1258,10 @@
           if (p.exemplo) badge = '<span class="badge-exemplo">Exemplo</span>';
           else if (p.novo) badge = '<span class="badge-novo">Novo</span>';
 
-          // Todo anúncio tem botão de WhatsApp. Nos exemplos, o botão vai para
-          // a loja (os números dos exemplos são fictícios); no anúncio real,
-          // vai para o WhatsApp de quem anunciou. Instagram só no anúncio real.
+          // Anúncios de exemplo não têm botões de contato: ninguém deve tentar
+          // falar com um anúncio que é só demonstração.
           var actions = "";
-          if (p.exemplo) {
-            actions =
-              '<div class="post-actions">' +
-                '<a class="btn-contact btn-wa" href="https://wa.me/554132465900" target="_blank" rel="noopener">' + waSvg + ' WhatsApp</a>' +
-              '</div>';
-          } else {
+          if (!p.exemplo) {
             var instaBtn = "";
             if (p.insta) {
               instaBtn = '<a class="btn-contact btn-ig" href="https://instagram.com/' + esc(encodeURIComponent(p.insta)) + '" target="_blank" rel="noopener">' + igSvg + ' Instagram</a>';
@@ -1027,6 +1289,18 @@
           postsEl.appendChild(article);
         });
 
+        // Post-it vazio no fim do quadro: convite pra pessoa colar o anúncio
+        // dela — toca e abre o formulário de cadastro.
+        var cta = document.createElement("button");
+        cta.type = "button";
+        cta.className = "post-cta";
+        cta.innerHTML =
+          '<span class="cta-plus" aria-hidden="true">+</span>' +
+          '<span class="cta-title">Cole seu anúncio aqui</span>' +
+          '<span class="cta-sub">É grátis: preenche o cadastro e, depois da aprovação da loja, seu recado entra no mural.</span>';
+        cta.addEventListener("click", abrirForm);
+        postsEl.appendChild(cta);
+
         emptyEl.classList.toggle("show", visiveis === 0);
         if (visiveis === 0) renderEmptyState();
         if (buscaAtual) {
@@ -1051,9 +1325,6 @@
           } else {
             texto.textContent = "Nenhum anúncio combina com o que você digitou. Tenta outra palavra — ou anuncia você o que procura.";
           }
-        } else if (posts.length === 0) {
-          titulo.textContent = "Nenhum anúncio ainda";
-          texto.textContent = "Seja o primeiro a anunciar — toca em “Quero anunciar” lá em cima.";
         } else {
           titulo.textContent = "Nenhum anúncio nessa categoria ainda";
           texto.textContent = "Seja o primeiro — toca em “Quero anunciar” lá em cima.";
@@ -1276,10 +1547,6 @@
         document.body.style.overflow = "";
         configMsg.classList.remove("show");
         document.getElementById("openConfig").focus();
-      }
-      /* Configuração só para a loja: o botão só aparece com ?config na URL */
-      if (/[?&]config\b/.test(location.search) || location.hash.indexOf("config") !== -1) {
-        document.getElementById("openConfig").classList.add("show");
       }
       document.getElementById("openConfig").addEventListener("click", abrirConfig);
       document.getElementById("closeConfig").addEventListener("click", fecharConfig);
