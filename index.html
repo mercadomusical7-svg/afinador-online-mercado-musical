@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>Afinador Online — Mercado Musical</title>
+    <title>Prévia Afinador TU-3</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet" />
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
@@ -14,31 +17,27 @@
         --yellow: #FED42A;
         --yellow-dark: #E3BC00;
         --ink: #141414;
-        --paper: #FFFFFF;
+        --paper: #DDE0E3;
         --panel: #F5F5F3;
-        --panel-line: #E3E3DE;
-        --muted: #5C5C58;
+        --panel-line: #C9CBC9;
+        --muted: #55554F;
         --good: #1E9E50;
         --good-bg: #E3F5EA;
         --bad: #C62F2F;
         --bad-bg: #FBE7E7;
-        --needle: #141414;
-        --tick: #B9B9B2;
         color-scheme: light;
       }
       @media (prefers-color-scheme: dark) {
         :root {
           --ink: #F4F4F0;
-          --paper: #101010;
-          --panel: #1B1B1B;
-          --panel-line: #333330;
+          --paper: #17181B;
+          --panel: #1E1F22;
+          --panel-line: #3A3B3E;
           --muted: #A8A8A0;
           --good: #3ED07B;
           --good-bg: #12301E;
           --bad: #FF7A6B;
           --bad-bg: #3A1714;
-          --needle: #FED42A;
-          --tick: #4A4A44;
           color-scheme: dark;
         }
       }
@@ -54,69 +53,201 @@
       }
       .wrap { max-width: 560px; margin: 0 auto; padding: 20px 16px 8px; }
 
-      h1 {
-        font-size: 1.65rem;
-        line-height: 1.15;
-        margin: 4px 0 2px;
-        letter-spacing: -0.01em;
-      }
-      h1 .brand {
-        background: var(--yellow);
-        color: #141414;
-        padding: 0 8px;
-        border-radius: 4px;
-        box-decoration-break: clone;
-        -webkit-box-decoration-break: clone;
-      }
-      .sub { color: var(--muted); margin: 6px 0 18px; font-size: 0.98rem; }
+      .intro { margin: 2px 2px 16px; font-size: 0.98rem; color: var(--muted); }
+      .intro strong { color: var(--ink); }
 
-      /* ---------- Painel do afinador ---------- */
-      .tuner {
+      /* ---------- Abas Afinador / Metrônomo ---------- */
+      .tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+      .tab-btn {
+        flex: 1; font: inherit; font-size: 1rem; font-weight: 700;
+        padding: 10px 8px; min-height: 2.75rem;
+        border-radius: 12px; border: 1px solid var(--panel-line);
+        background: var(--panel); color: var(--ink); cursor: pointer;
+      }
+      .tab-btn[aria-selected="true"] { background: var(--yellow); border-color: var(--yellow-dark); color: #141414; }
+      .tab-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+      /* ================= O PEDAL (cara do TU-3) ================= */
+      .pedal {
+        max-width: 400px;
+        margin: 0 auto;
+        background: linear-gradient(180deg, #FEFEFC 0%, #F4F4EF 55%, #E9E9E2 100%);
+        border: 1px solid #C6C6BC;
+        border-radius: 20px;
+        padding: 16px 16px 18px;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28), 0 3px 8px rgba(0, 0, 0, 0.18), inset 0 1px 0 #FFFFFF;
+        color: #141414;
+      }
+
+      /* ---------- Visor preto ---------- */
+      .visor {
+        position: relative;
+        background: linear-gradient(180deg, #0A0A0A, #161616 70%, #101010);
+        border-radius: 8px;
+        border: 1px solid #000;
+        box-shadow: inset 0 0 0 1px #2C2C2C, inset 0 6px 18px rgba(0, 0, 0, 0.9);
+        padding: 10px 12px 8px;
+        overflow: hidden;
+      }
+      .visor-top {
+        display: flex; justify-content: space-between; align-items: center;
+        font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em;
+        color: #D8D8D2;
+        padding: 0 2px;
+      }
+      .check { display: inline-flex; align-items: center; gap: 7px; }
+      .check-led {
+        width: 10px; height: 10px; border-radius: 50%;
+        background: #3A0D0A;
+        box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.8);
+        transition: background 0.15s ease, box-shadow 0.15s ease;
+      }
+      .check-led.on {
+        background: #FF2E1F;
+        box-shadow: 0 0 8px 2px rgba(255, 46, 31, 0.75), inset 0 0 2px rgba(255, 255, 255, 0.35);
+      }
+      .visor svg { display: block; width: 100%; height: auto; }
+      .led-glow { transition: opacity 0.16s linear; }
+
+      .note-big {
+        position: absolute;
+        left: 0; right: 0;
+        top: 57%;
+        transform: translateY(-50%);
+        text-align: center;
+        font-family: "Share Tech Mono", "Courier New", monospace;
+        font-size: 4.4rem;
+        line-height: 1;
+        color: #FF2A18;
+        text-shadow: 0 0 6px rgba(255, 42, 24, 0.85), 0 0 22px rgba(255, 42, 24, 0.45);
+        pointer-events: none;
+      }
+      .note-big sub { font-size: 1.7rem; }
+      .note-big:empty::before { content: "––"; opacity: 0.13; text-shadow: none; }
+      .note-big.tuned {
+        color: #2FE05C;
+        text-shadow: 0 0 6px rgba(47, 224, 92, 0.85), 0 0 22px rgba(47, 224, 92, 0.45);
+      }
+      .note-name {
+        position: absolute;
+        left: 0; right: 0;
+        bottom: 7px;
+        text-align: center;
+        font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em;
+        color: #9A9A92;
+        pointer-events: none;
+      }
+
+      /* ---------- Faixa dos conectores e nome ---------- */
+      .pedal-mid {
+        display: flex; justify-content: space-between; align-items: flex-start;
+        margin-top: 14px;
+        font-weight: 800; font-size: 0.92rem; letter-spacing: 0.04em;
+      }
+      .jacks-left { display: flex; flex-direction: column; gap: 3px; }
+      .jacks-right { padding-top: 1px; }
+      .jack-arrow { color: #D8232A; font-weight: 900; margin-right: 5px; }
+      .jacks-right .jack-arrow { margin-right: 0; margin-left: 5px; }
+      .pedal-name {
+        margin: 8px 0 14px;
+        color: #D8232A;
+        font-style: italic;
+        line-height: 1.02;
+      }
+      .pedal-name .line1 { display: block; font-size: 2rem; font-weight: 900; letter-spacing: -0.01em; }
+      .pedal-name .line2 { display: block; font-size: 1.45rem; font-weight: 900; margin-left: 52%; margin-top: 1px; }
+
+      /* ---------- Footswitch: é o botão do microfone ---------- */
+      .footswitch {
+        display: block; width: 100%;
+        min-height: 148px;
+        padding: 16px 18px 14px;
+        font: inherit;
+        background: linear-gradient(180deg, #2E2E2E 0%, #1B1B1B 45%, #131313 100%);
+        color: #C9C9C2;
+        border: 1px solid #000;
+        border-radius: 12px;
+        cursor: pointer;
+        box-shadow: 0 8px 0 #0A0A0A, 0 14px 22px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        transform: translateY(0);
+        transition: transform 0.07s ease, box-shadow 0.07s ease;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      /* Pisado com o dedo/clique: afunda enquanto pressionado… */
+      .footswitch:active {
+        transform: translateY(6px);
+        box-shadow: 0 2px 0 #0A0A0A, 0 5px 10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+      /* …e fica afundado enquanto o microfone estiver ligado. */
+      .footswitch.on {
+        transform: translateY(6px);
+        box-shadow: 0 2px 0 #0A0A0A, 0 5px 10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+      .footswitch:focus-visible { outline: 3px solid var(--yellow-dark); outline-offset: 3px; }
+      .foot-top {
+        display: flex; justify-content: space-between; align-items: center;
+      }
+      .foot-led {
+        width: 13px; height: 13px; border-radius: 50%;
+        background: #330D0A;
+        box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.9);
+        transition: background 0.15s ease, box-shadow 0.15s ease;
+      }
+      .footswitch.on .foot-led {
+        background: #FF2E1F;
+        box-shadow: 0 0 10px 3px rgba(255, 46, 31, 0.8), inset 0 0 2px rgba(255, 255, 255, 0.4);
+      }
+      .foot-label {
+        font-size: 0.78rem; font-weight: 700; letter-spacing: 0.22em;
+        color: #7E7E76;
+      }
+      .footswitch.on .foot-label { color: #B9B9B0; }
+      .foot-text {
+        display: block;
+        margin-top: 52px;
+        text-align: center;
+        font-size: 1.02rem; font-weight: 800; letter-spacing: 0.05em;
+        color: #E8E8E0;
+      }
+      .foot-hint {
+        display: block;
+        margin-top: 4px;
+        text-align: center;
+        font-size: 0.82rem;
+        color: #8A8A82;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .footswitch { transition: none; }
+        .led-glow { transition: none; }
+      }
+
+      /* ---------- Leituras abaixo do pedal ---------- */
+      .readout { text-align: center; margin-top: 18px; }
+      .status {
+        display: inline-block;
+        padding: 7px 16px;
+        border-radius: 999px;
+        font-weight: 700; font-size: 1rem;
         background: var(--panel);
         border: 1px solid var(--panel-line);
-        border-radius: 16px;
-        padding: 18px 16px 14px;
-        text-align: center;
+        color: var(--ink);
+        min-width: 190px;
       }
-      .note-row {
-        display: flex; align-items: baseline; justify-content: center; gap: 10px;
-        min-height: 84px;
-      }
-      .note-big {
-        font-size: 4.2rem; font-weight: 800; line-height: 1;
-        letter-spacing: -0.02em;
-        font-variant-numeric: tabular-nums;
-      }
-      .note-big sub { font-size: 1.6rem; font-weight: 700; }
-      .note-big.tuned { color: var(--good); }
-      .note-name { font-size: 1.05rem; color: var(--muted); font-weight: 600; }
+      .status.good { background: var(--good-bg); color: var(--good); border-color: var(--good); }
+      .status.low, .status.high { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
+      .cents-line { margin-top: 8px; font-size: 0.95rem; color: var(--muted); font-variant-numeric: tabular-nums; min-height: 1.4em; }
       .freq {
         font-size: 1rem; color: var(--muted);
         font-variant-numeric: tabular-nums;
         min-height: 1.5em;
       }
       .freq strong { color: var(--ink); font-size: 1.15rem; }
-
-      .gauge-wrap { margin: 4px auto 0; max-width: 420px; }
-      .gauge-wrap svg { display: block; width: 100%; height: auto; }
-
-      .status {
-        display: inline-block;
-        margin-top: 2px;
-        padding: 7px 16px;
-        border-radius: 999px;
-        font-weight: 700; font-size: 1rem;
-        background: var(--panel-line);
-        color: var(--ink);
-        min-width: 190px;
-      }
-      .status.good { background: var(--good-bg); color: var(--good); }
-      .status.low, .status.high { background: var(--bad-bg); color: var(--bad); }
-      .cents-line { margin-top: 8px; font-size: 0.95rem; color: var(--muted); font-variant-numeric: tabular-nums; min-height: 1.4em; }
-
       .level-row {
         display: flex; align-items: center; gap: 10px;
-        max-width: 420px; margin: 14px auto 2px;
+        max-width: 420px; margin: 12px auto 2px;
         font-size: 0.82rem; color: var(--muted);
       }
       .level-track {
@@ -131,39 +262,14 @@
         transform-origin: left center;
         transition: transform 90ms linear;
       }
-
-      /* ---------- Botão do microfone ---------- */
-      .mic-btn {
-        display: block; width: 100%;
-        margin: 18px 0 6px;
-        min-height: 60px;
-        padding: 14px 20px;
-        font: inherit; font-size: 1.15rem; font-weight: 800;
-        background: var(--yellow); color: #141414;
-        border: none; border-radius: 14px;
-        cursor: pointer;
-        box-shadow: 0 3px 0 var(--yellow-dark);
-      }
-      .mic-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--yellow-dark); }
-      .mic-btn.on { background: var(--ink); color: var(--yellow); box-shadow: 0 3px 0 #000; }
-      @media (prefers-color-scheme: dark) {
-        .mic-btn.on { background: var(--yellow); color: #141414; box-shadow: 0 3px 0 var(--yellow-dark); }
-      }
-      .mic-btn .dot {
-        display: inline-block; width: 11px; height: 11px; border-radius: 50%;
-        background: #141414; margin-right: 9px; vertical-align: baseline;
-      }
-      .mic-btn.on .dot { background: #E33; animation: pulse 1.1s ease-in-out infinite; }
-      @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+      .mic-msg { text-align: center; color: var(--muted); font-size: 0.92rem; margin: 10px 4px 0; min-height: 1.3em; }
+      .mic-msg.error { color: var(--bad); font-weight: 600; }
       @media (prefers-reduced-motion: reduce) {
-        .mic-btn.on .dot { animation: none; }
         .level-fill { transition: none; }
       }
-      .mic-msg { text-align: center; color: var(--muted); font-size: 0.92rem; margin: 8px 4px 0; min-height: 1.3em; }
-      .mic-msg.error { color: var(--bad); font-weight: 600; }
 
       /* ---------- Afinações ---------- */
-      .tunings { margin: 0 0 16px; }
+      .tunings { margin: 22px 0 16px; }
       .tunings-title { font-size: 1.05rem; margin: 0 0 10px; }
       .tunings-title span { color: var(--muted); font-weight: 400; font-size: 0.92rem; }
       .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -194,17 +300,6 @@
       .string-cell.active { border-color: var(--yellow-dark); box-shadow: inset 0 0 0 1px var(--yellow-dark); }
       .string-cell.tuned { background: var(--good-bg); border-color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
       .strings-hint { color: var(--muted); font-size: 0.88rem; margin: 10px 2px 0; }
-
-      /* ---------- Abas Afinador / Metrônomo ---------- */
-      .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
-      .tab-btn {
-        flex: 1; font: inherit; font-size: 1rem; font-weight: 700;
-        padding: 10px 8px; min-height: 2.75rem;
-        border-radius: 12px; border: 1px solid var(--panel-line);
-        background: var(--panel); color: var(--ink); cursor: pointer;
-      }
-      .tab-btn[aria-selected="true"] { background: var(--yellow); border-color: var(--yellow-dark); color: #141414; }
-      .tab-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
       /* ---------- Metrônomo ---------- */
       .metronome {
@@ -265,8 +360,7 @@
   </head>
   <body>
     <div class="wrap">
-      <h1>Afinador Online <span class="brand">Mercado Musical</span></h1>
-      <p class="sub">Afinador cromático e metrônomo grátis: afine pelo microfone ou marque o ritmo. O afinador lê sons de 20 Hz a 20.000 Hz — cordas, voz, assobio e qualquer instrumento.</p>
+      <p class="intro">Prévia do afinador com a cara do pedal TU-3. <strong>Pise no pedal preto</strong> para ligar o microfone e testar — pise de novo para desligar.</p>
 
       <div class="tabs" role="tablist" aria-label="Ferramentas">
         <button class="tab-btn" type="button" data-tab="afinador" aria-selected="true">Afinador</button>
@@ -274,56 +368,71 @@
       </div>
 
       <div id="tabAfinador">
-      <section class="tunings" aria-label="Escolha a afinação">
-        <h2 class="tunings-title">Afinação <span>— guitarra e violão, 6 cordas</span></h2>
-        <div class="chips" id="tuningChips" role="group" aria-label="Tipos de afinação"></div>
-        <div class="strings" id="stringTargets" aria-label="Nota alvo de cada corda"></div>
-        <p class="strings-hint">Da 6ª corda (a mais grossa) para a 1ª (a mais fina). Toque uma corda de cada vez e ajuste até a agulha ficar no centro — a corda que você está afinando acende na lista.</p>
-      </section>
 
-      <section class="tuner" aria-label="Medidor de afinação">
-        <div class="note-row">
+      <div class="pedal" aria-label="Afinador com visual do pedal TU-3">
+        <div class="visor">
+          <div class="visor-top">
+            <span class="check"><span class="check-led" id="checkLed" aria-hidden="true"></span>CHECK</span>
+            <span>PITCH</span>
+          </div>
+          <svg viewBox="0 0 400 178" role="img" aria-hidden="true">
+            <g id="ledArc"></g>
+            <text x="34" y="166" text-anchor="middle" font-size="15" fill="#8E8E86" font-weight="700">−50</text>
+            <text x="366" y="166" text-anchor="middle" font-size="15" fill="#8E8E86" font-weight="700">+50</text>
+          </svg>
           <div class="note-big" id="noteBig"></div>
           <div class="note-name" id="noteName">Toque uma nota</div>
         </div>
-        <div class="freq" id="freqLine">Frequência: <strong>— Hz</strong></div>
 
-        <div class="gauge-wrap" aria-hidden="true">
-          <svg viewBox="0 0 400 190" role="img">
-            <!-- zona central (afinado) -->
-            <path d="M 177.3 24.8 A 145 145 0 0 1 222.7 24.8 L 218.8 49.5 A 120 120 0 0 0 181.2 49.5 Z" fill="var(--good)" opacity="0.55"></path>
-            <!-- arco base -->
-            <path d="M 55 168 A 145 145 0 0 1 345 168" fill="none" stroke="var(--tick)" stroke-width="3"></path>
-            <g id="ticks"></g>
-            <text x="55" y="190" text-anchor="middle" font-size="14" fill="var(--muted)" font-weight="700">−50</text>
-            <text x="200" y="16" text-anchor="middle" font-size="14" fill="var(--good)" font-weight="700">0</text>
-            <text x="345" y="190" text-anchor="middle" font-size="14" fill="var(--muted)" font-weight="700">+50</text>
-            <text x="66" y="120" text-anchor="middle" font-size="12.5" fill="var(--muted)">abaixo</text>
-            <text x="334" y="120" text-anchor="middle" font-size="12.5" fill="var(--muted)">acima</text>
-            <line id="needleLine" x1="200" y1="168" x2="200" y2="42" stroke="var(--needle)" stroke-width="5" stroke-linecap="round"></line>
-            <circle cx="200" cy="168" r="11" fill="var(--needle)"></circle>
-            <circle cx="200" cy="168" r="4.5" fill="var(--yellow)"></circle>
-          </svg>
+        <div class="pedal-mid" aria-hidden="true">
+          <div class="jacks-left">
+            <span><span class="jack-arrow">◀</span>OUTPUT</span>
+            <span><span class="jack-arrow">◀</span>BYPASS</span>
+          </div>
+          <div class="jacks-right">
+            <span>INPUT<span class="jack-arrow">▶</span></span>
+          </div>
+        </div>
+        <div class="pedal-name" aria-hidden="true">
+          <span class="line1">Chromatic Tuner</span>
+          <span class="line2">TU-3</span>
         </div>
 
+        <button class="footswitch" id="micBtn" type="button" aria-pressed="false" aria-label="Pisar no pedal para ligar ou desligar o microfone">
+          <span class="foot-top">
+            <span class="foot-led" aria-hidden="true"></span>
+            <span class="foot-label">MICROFONE</span>
+            <span class="foot-led" aria-hidden="true" style="visibility:hidden"></span>
+          </span>
+          <span class="foot-text" id="micBtnText">Pise para ligar o microfone</span>
+          <span class="foot-hint">o pedal é o botão — pise para ligar e desligar</span>
+        </button>
+      </div>
+
+      <div class="readout">
         <div><span class="status" id="statusPill">Microfone desligado</span></div>
         <div class="cents-line" id="centsLine">&nbsp;</div>
-
+        <div class="freq" id="freqLine">Frequência: <strong>— Hz</strong></div>
         <div class="level-row" aria-hidden="true">
           <span>Sinal</span>
           <div class="level-track"><div class="level-fill" id="levelFill"></div></div>
         </div>
-      </section>
+        <p class="mic-msg" id="micMsg">O som é analisado no seu aparelho — nada é gravado nem enviado.</p>
+      </div>
 
-      <button class="mic-btn" id="micBtn" type="button"><span class="dot" aria-hidden="true"></span><span id="micBtnText">Ligar o microfone e afinar</span></button>
-      <p class="mic-msg" id="micMsg">O som é analisado no seu aparelho — nada é gravado nem enviado.</p>
+      <section class="tunings" aria-label="Escolha a afinação">
+        <h2 class="tunings-title">Afinação <span>— guitarra e violão, 6 cordas</span></h2>
+        <div class="chips" id="tuningChips" role="group" aria-label="Tipos de afinação"></div>
+        <div class="strings" id="stringTargets" aria-label="Nota alvo de cada corda"></div>
+        <p class="strings-hint">Da 6ª corda (a mais grossa) para a 1ª (a mais fina). Toque uma corda de cada vez e ajuste até os LEDs verdes do centro acenderem — a corda que você está afinando acende na lista.</p>
+      </section>
 
       <section class="howto">
         <h2>Como afinar</h2>
         <ol>
-          <li>Ligue o microfone. <span>Permita o acesso quando o navegador pedir.</span></li>
+          <li>Pise no pedal para ligar o microfone. <span>Permita o acesso quando o navegador pedir.</span></li>
           <li>Toque uma nota de cada vez, perto do celular ou do computador. <span>Vale corda, voz ou assobio.</span></li>
-          <li>Agulha no centro e selo verde: nota afinada. <span>À esquerda, aperte a tarraxa; à direita, afrouxe.</span></li>
+          <li>LEDs verdes no centro e letra verde: nota afinada. <span>LEDs à esquerda, aperte a tarraxa; à direita, afrouxe.</span></li>
         </ol>
       </section>
       </div>
@@ -376,7 +485,7 @@
       var $ = function (id) { return document.getElementById(id); };
       var noteBig = $("noteBig"), noteName = $("noteName"), freqLine = $("freqLine"),
           statusPill = $("statusPill"), centsLine = $("centsLine"),
-          needleLine = $("needleLine"), levelFill = $("levelFill"),
+          levelFill = $("levelFill"), checkLed = $("checkLed"),
           micBtn = $("micBtn"), micBtnText = $("micBtnText"), micMsg = $("micMsg");
 
       /* ================= Afinações (6 cordas, da 6ª para a 1ª) =================
@@ -447,31 +556,67 @@
         });
       }
 
-      /* ================= Medidor (ticks) ================= */
-      (function buildTicks() {
-        var g = $("ticks"), cx = 200, cy = 168, r1 = 138, r2 = 150;
+      /* ================= Medidor: arco de LEDs do TU-3 =================
+         21 segmentos de −50 a +50 cents (passo de 5) num arco de −75° a
+         +75°, como a agulha antiga — vermelhos nas pontas, âmbar no meio,
+         verdes no centro. Quem move os LEDs é SEMPRE o displayCents (o
+         valor já suavizado: média móvel + easing lento do tick), nunca a
+         leitura crua. Cada LED acende com brilho proporcional à
+         proximidade do valor (o brilho cai com a distância), então a luz
+         DESLIZA pelo arco em vez de pular de segmento em segmento. */
+      var ledSegs = []; // { cents, glow (rect), last (última opacidade) }
+      (function buildMeter() {
+        var g = $("ledArc"), cx = 200, cy = 168, r = 130;
         var ns = "http://www.w3.org/2000/svg";
         for (var c = -50; c <= 50; c += 5) {
-          var major = (c % 10 === 0);
-          var a = (c / 50) * 75 * Math.PI / 180; // -75°..+75°
-          var rr1 = major ? r1 - 4 : r1 + 3;
-          var line = document.createElementNS(ns, "line");
-          line.setAttribute("x1", cx + rr1 * Math.sin(a)); line.setAttribute("y1", cy - rr1 * Math.cos(a));
-          line.setAttribute("x2", cx + r2 * Math.sin(a));  line.setAttribute("y2", cy - r2 * Math.cos(a));
-          line.setAttribute("stroke", c === 0 ? "var(--good)" : "var(--tick)");
-          line.setAttribute("stroke-width", major ? 3 : 1.6);
-          g.appendChild(line);
+          var a = (c / 50) * 75; // graus
+          var rad = a * Math.PI / 180;
+          var x = cx + r * Math.sin(rad), y = cy - r * Math.cos(rad);
+          var color = Math.abs(c) <= 10 ? "#2FE05C" : (Math.abs(c) <= 30 ? "#FFB02E" : "#FF3B26");
+          // LED apagado (base, bem fraquinho — como LED desligado no visor)
+          var base = document.createElementNS(ns, "rect");
+          base.setAttribute("x", -5); base.setAttribute("y", -13);
+          base.setAttribute("width", 10); base.setAttribute("height", 26);
+          base.setAttribute("rx", 3);
+          base.setAttribute("fill", color);
+          base.setAttribute("opacity", 0.13);
+          base.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ") rotate(" + a.toFixed(1) + ")");
+          g.appendChild(base);
+          // LED aceso (brilho por cima, opacidade = intensidade)
+          var glow = document.createElementNS(ns, "rect");
+          glow.setAttribute("x", -5); glow.setAttribute("y", -13);
+          glow.setAttribute("width", 10); glow.setAttribute("height", 26);
+          glow.setAttribute("rx", 3);
+          glow.setAttribute("fill", color);
+          glow.setAttribute("opacity", 0);
+          glow.setAttribute("class", "led-glow");
+          glow.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ") rotate(" + a.toFixed(1) + ")");
+          g.appendChild(glow);
+          ledSegs.push({ cents: c, glow: glow, last: -1 });
         }
       })();
 
-      function setNeedle(cents) {
-        var clamped = Math.max(-50, Math.min(50, cents));
-        var a = (clamped / 50) * 75 * Math.PI / 180;
-        var len = 126;
-        needleLine.setAttribute("x2", (200 + len * Math.sin(a)).toFixed(1));
-        needleLine.setAttribute("y2", (168 - len * Math.cos(a)).toFixed(1));
+      function setMeter(cents) {
+        // Sem nota na tela (silêncio ou microfone desligado), os LEDs
+        // ficam apagados — nada de centro verde sem som.
+        var active = listening && shownNote !== "";
+        var inTune = active && Math.abs(cents) <= 6;
+        for (var i = 0; i < ledSegs.length; i++) {
+          var seg = ledSegs[i];
+          var inten = 0;
+          if (active) {
+            // Brilho cai gradualmente com a distância do valor suavizado.
+            inten = Math.max(0, 1 - Math.abs(seg.cents - cents) / 16);
+            inten = inten * inten * (0.35 + 0.65 * inten);
+            // Afinado: o trio central acende inteiro, como no TU-3.
+            if (inTune && Math.abs(seg.cents) <= 10) inten = 1;
+          }
+          if (Math.abs(inten - seg.last) > 0.02) {
+            seg.last = inten;
+            seg.glow.style.opacity = inten.toFixed(3);
+          }
+        }
       }
-      setNeedle(0);
 
       /* ================= Microfone ================= */
       var audioCtx = null, analyser = null, micStream = null, rafId = null;
@@ -505,6 +650,7 @@
         if (listening) { statusPill.textContent = "Ouvindo… toque uma nota"; statusPill.className = "status"; }
       }
 
+      // O footswitch do pedal É o botão do microfone.
       micBtn.addEventListener("click", function () {
         if (listening) stopMic(); else startMic();
       });
@@ -554,7 +700,9 @@
             source.connect(analyser);
             listening = true;
             micBtn.classList.add("on");
-            micBtnText.textContent = "Desligar o microfone";
+            micBtn.setAttribute("aria-pressed", "true");
+            micBtnText.textContent = "Microfone ligado — pise para desligar";
+            checkLed.classList.add("on");
             if (audioCtx.state === "running") {
               setMicMsg("Microfone ligado. Toque uma nota de cada vez, perto do aparelho.", false);
             } else {
@@ -591,15 +739,17 @@
         if (audioCtx) { audioCtx.onstatechange = null; audioCtx.close(); audioCtx = null; }
         analyser = null;
         micBtn.classList.remove("on");
-        micBtnText.textContent = "Ligar o microfone e afinar";
-        setMicMsg("Microfone desligado. Toque no botão para ligar de novo.", false);
+        micBtn.setAttribute("aria-pressed", "false");
+        micBtnText.textContent = "Pise para ligar o microfone";
+        checkLed.classList.remove("on");
+        setMicMsg("Microfone desligado. Pise no pedal para ligar de novo.", false);
         statusPill.textContent = "Microfone desligado";
         statusPill.className = "status";
         levelFill.style.transform = "scaleX(0)";
         displayCents = 0;
         targetCents = 0;
         resetReading();
-        setNeedle(0);
+        setMeter(0);
       }
 
       /* ============ Detecção de pitch: 20 Hz a 20.000 Hz ============
@@ -786,8 +936,8 @@
           updateDisplay(freq);
         } else if (lastPitchAt > 0) {
           var idle = now - lastPitchAt;
-          // O som acabou: a agulha VOLTA ao centro sozinha — antes ela
-          // ficava congelada na última nota, muitas vezes no verde.
+          // O som acabou: o medidor VOLTA ao centro sozinho — antes ele
+          // ficava congelado na última nota, muitas vezes no verde.
           if (idle > 200) targetCents = 0;
           // Afinado: a letra fica verde e se mantém — o som acabou mas a
           // nota afinada não some; só limpa quando a última nota não
@@ -807,15 +957,15 @@
           }
         }
 
-        // Agulha: aproxima do alvo a cada frame, devagar o bastante para
+        // Medidor: aproxima do alvo a cada frame, devagar o bastante para
         // deslizar suave (não pular com o ruído), mas acompanhando a mão
-        // na tarraxa.
+        // na tarraxa. Os LEDs são movidos por este displayCents suavizado.
         var diff = targetCents - displayCents;
         if (Math.abs(diff) > 0.02) {
           displayCents += diff * 0.20;
           if (Math.abs(targetCents - displayCents) <= 0.02) displayCents = targetCents;
-          setNeedle(displayCents);
         }
+        setMeter(displayCents);
       }
 
       function updateDisplay(freq) {
@@ -834,7 +984,7 @@
           smoothCents = cents;
         }
         if (noteStableCount < 3) return;
-        // Média móvel dos cents: amortece o ruído; a agulha desliza
+        // Média móvel dos cents: amortece o ruído; o medidor desliza
         // devagar em vez de pular a cada frame.
         smoothCents += (cents - smoothCents) * 0.35;
         var sc = smoothCents;
@@ -1007,6 +1157,8 @@
         var dots = metroDots.children;
         for (var i = 0; i < dots.length; i++) dots[i].classList.remove("on");
       }
+
+      setMeter(0);
     </script>
   <script>
 /* Mercado Musical — altura automática do iframe/embed (mm-resize) v2.
@@ -1044,5 +1196,5 @@
   sendHeight();
 })();
 </script>
-</body>
+  </body>
 </html>
