@@ -194,6 +194,55 @@
       .string-cell.tuned { background: var(--good-bg); border-color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
       .strings-hint { color: var(--muted); font-size: 0.88rem; margin: 10px 2px 0; }
 
+      /* ---------- Abas Afinador / Metrônomo ---------- */
+      .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+      .tab-btn {
+        flex: 1; font: inherit; font-size: 1rem; font-weight: 700;
+        padding: 10px 8px; min-height: 2.75rem;
+        border-radius: 12px; border: 1px solid var(--panel-line);
+        background: var(--panel); color: var(--ink); cursor: pointer;
+      }
+      .tab-btn[aria-selected="true"] { background: var(--yellow); border-color: var(--yellow-dark); color: #141414; }
+      .tab-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+      /* ---------- Metrônomo ---------- */
+      .metronome {
+        background: var(--panel);
+        border: 1px solid var(--panel-line);
+        border-radius: 16px;
+        padding: 18px 16px 14px;
+        text-align: center;
+      }
+      .metro-bpm { font-size: 4rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+      .metro-bpm-label { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+      .metro-dots { display: flex; justify-content: center; gap: 12px; margin: 18px 0 6px; min-height: 18px; }
+      .metro-dot { width: 18px; height: 18px; border-radius: 50%; background: var(--panel-line); }
+      .metro-dot.on { background: var(--yellow); }
+      .metro-dot.accent.on { background: var(--good); }
+      .metro-slider { width: 100%; max-width: 420px; margin: 14px auto 4px; accent-color: var(--yellow-dark); }
+      .metro-row { display: flex; gap: 8px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
+      .metro-row-label { color: var(--muted); font-size: 0.88rem; margin: 14px 0 0; }
+      .metro-btn {
+        font: inherit; font-size: 1rem; font-weight: 700;
+        padding: 10px 18px; min-height: 2.75rem;
+        border-radius: 12px; border: 1px solid var(--panel-line);
+        background: var(--paper); color: var(--ink); cursor: pointer;
+      }
+      .metro-btn[aria-pressed="true"] { background: var(--yellow); border-color: var(--yellow-dark); color: #141414; }
+      .metro-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+      .metro-play {
+        display: block; width: 100%; margin: 16px 0 4px; min-height: 60px;
+        padding: 14px 20px; font: inherit; font-size: 1.15rem; font-weight: 800;
+        background: var(--yellow); color: #141414; border: none; border-radius: 14px;
+        cursor: pointer; box-shadow: 0 3px 0 var(--yellow-dark);
+      }
+      .metro-play:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--yellow-dark); }
+      .metro-play.on { background: var(--ink); color: var(--yellow); box-shadow: 0 3px 0 #000; }
+      @media (prefers-color-scheme: dark) {
+        .metro-play.on { background: var(--yellow); color: #141414; box-shadow: 0 3px 0 var(--yellow-dark); }
+      }
+      .metro-hint { color: var(--muted); font-size: 0.92rem; margin: 8px 4px 0; }
+
       /* ---------- Como usar ---------- */
       .howto { margin-top: 26px; }
       .howto h2 { font-size: 1.05rem; margin: 0 0 8px; }
@@ -216,8 +265,14 @@
   <body>
     <div class="wrap">
       <h1>Afinador Online <span class="brand">Mercado Musical</span></h1>
-      <p class="sub">Afinador cromático: ligue o microfone, toque qualquer nota e veja na hora se ela está abaixo, afinada ou acima do tom. Lê sons de 20 Hz a 20.000 Hz — cordas, voz, assobio e qualquer instrumento.</p>
+      <p class="sub">Afinador cromático e metrônomo grátis: afine pelo microfone ou marque o ritmo. O afinador lê sons de 20 Hz a 20.000 Hz — cordas, voz, assobio e qualquer instrumento.</p>
 
+      <div class="tabs" role="tablist" aria-label="Ferramentas">
+        <button class="tab-btn" type="button" data-tab="afinador" aria-selected="true">Afinador</button>
+        <button class="tab-btn" type="button" data-tab="metronomo" aria-selected="false">Metrônomo</button>
+      </div>
+
+      <div id="tabAfinador">
       <section class="tunings" aria-label="Escolha a afinação">
         <h2 class="tunings-title">Afinação <span>— guitarra e violão, 6 cordas</span></h2>
         <div class="chips" id="tuningChips" role="group" aria-label="Tipos de afinação"></div>
@@ -269,6 +324,28 @@
           <li>Toque uma nota de cada vez, perto do celular ou do computador. <span>Vale corda, voz ou assobio.</span></li>
           <li>Agulha no centro e selo verde: nota afinada. <span>À esquerda, aperte a tarraxa; à direita, afrouxe.</span></li>
         </ol>
+      </section>
+      </div>
+
+      <section class="metronome" id="tabMetronomo" aria-label="Metrônomo" hidden>
+        <div class="metro-bpm" id="metroBpm">100</div>
+        <div class="metro-bpm-label">batidas por minuto (BPM)</div>
+        <div class="metro-dots" id="metroDots" aria-hidden="true"></div>
+        <input class="metro-slider" id="metroSlider" type="range" min="40" max="208" step="1" value="100" aria-label="Andamento em BPM" />
+        <div class="metro-row" role="group" aria-label="Ajuste fino do andamento">
+          <button class="metro-btn" id="metroMinus" type="button" aria-label="Diminuir 1 BPM">− 1</button>
+          <button class="metro-btn" id="metroPlus" type="button" aria-label="Aumentar 1 BPM">+ 1</button>
+          <button class="metro-btn" id="metroTap" type="button">Marcar o ritmo (tap)</button>
+        </div>
+        <p class="metro-row-label">Batidas por compasso</p>
+        <div class="metro-row" role="group" aria-label="Batidas por compasso">
+          <button class="metro-btn metro-beats" type="button" data-beats="2" aria-pressed="false">2</button>
+          <button class="metro-btn metro-beats" type="button" data-beats="3" aria-pressed="false">3</button>
+          <button class="metro-btn metro-beats" type="button" data-beats="4" aria-pressed="true">4</button>
+          <button class="metro-btn metro-beats" type="button" data-beats="6" aria-pressed="false">6</button>
+        </div>
+        <button class="metro-play" id="metroPlay" type="button">▶ Iniciar o metrônomo</button>
+        <p class="metro-hint">O som é gerado no seu aparelho — nada é gravado nem enviado. O primeiro tempo de cada compasso é mais forte.</p>
       </section>
 
       <footer>
@@ -775,6 +852,127 @@
           statusPill.className = cls;
         }
         if (centsLine.textContent !== line) centsLine.textContent = line;
+      }
+
+      /* ================= Abas Afinador / Metrônomo ================= */
+      var tabAfinador = $("tabAfinador"), tabMetronomo = $("tabMetronomo");
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var isMetro = btn.getAttribute("data-tab") === "metronomo";
+          document.querySelectorAll(".tab-btn").forEach(function (b) {
+            b.setAttribute("aria-selected", b === btn ? "true" : "false");
+          });
+          tabAfinador.hidden = isMetro;
+          tabMetronomo.hidden = !isMetro;
+          if (isMetro) { if (listening) stopMic(); }
+          else { if (metroPlaying) stopMetro(); }
+        });
+      });
+
+      /* ================= Metrônomo =================
+         Agendador com lookahead: a cada 25 ms agenda os cliques dos
+         próximos 120 ms no relógio do AudioContext — o ritmo fica
+         estável mesmo se a aba perder o foco por instantes. O clique
+         é um oscilador curto (880 Hz no tempo 1, 440 Hz nos demais). */
+      var metroBpmEl = $("metroBpm"), metroSlider = $("metroSlider"),
+          metroDots = $("metroDots"), metroPlay = $("metroPlay"),
+          metroMinus = $("metroMinus"), metroPlus = $("metroPlus"), metroTap = $("metroTap");
+      var metroBpm = 100, metroBeats = 4, metroPlaying = false;
+      var metroCtx = null, metroTimer = null, metroNextTime = 0, metroBeat = 0;
+      var tapTimes = [];
+
+      function buildDots() {
+        metroDots.innerHTML = "";
+        for (var i = 0; i < metroBeats; i++) {
+          var d = document.createElement("span");
+          d.className = "metro-dot" + (i === 0 ? " accent" : "");
+          metroDots.appendChild(d);
+        }
+      }
+      buildDots();
+
+      function setBpm(v) {
+        metroBpm = Math.max(40, Math.min(208, Math.round(v)));
+        metroBpmEl.textContent = metroBpm;
+        if (+metroSlider.value !== metroBpm) metroSlider.value = metroBpm;
+      }
+      metroSlider.addEventListener("input", function () { setBpm(+metroSlider.value); });
+      metroMinus.addEventListener("click", function () { setBpm(metroBpm - 1); });
+      metroPlus.addEventListener("click", function () { setBpm(metroBpm + 1); });
+
+      metroTap.addEventListener("click", function () {
+        var now = Date.now();
+        tapTimes.push(now);
+        if (tapTimes.length > 5) tapTimes.shift();
+        if (tapTimes.length >= 2) {
+          var intervals = [];
+          for (var i = 1; i < tapTimes.length; i++) intervals.push(tapTimes[i] - tapTimes[i - 1]);
+          intervals.sort(function (a, b) { return a - b; });
+          var med = intervals[Math.floor(intervals.length / 2)];
+          if (med > 0) setBpm(60000 / med);
+        }
+      });
+
+      document.querySelectorAll(".metro-beats").forEach(function (b) {
+        b.addEventListener("click", function () {
+          metroBeats = +b.getAttribute("data-beats");
+          document.querySelectorAll(".metro-beats").forEach(function (x) {
+            x.setAttribute("aria-pressed", x === b ? "true" : "false");
+          });
+          buildDots();
+        });
+      });
+
+      function metroClick(time, accent) {
+        var osc = metroCtx.createOscillator();
+        var gain = metroCtx.createGain();
+        osc.frequency.value = accent ? 880 : 440;
+        gain.gain.setValueAtTime(0.5, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.06);
+        osc.connect(gain);
+        gain.connect(metroCtx.destination);
+        osc.start(time);
+        osc.stop(time + 0.08);
+      }
+
+      function metroScheduler() {
+        if (!metroPlaying) return;
+        var ahead = 0.12;
+        while (metroNextTime < metroCtx.currentTime + ahead) {
+          var accent = (metroBeat % metroBeats === 0);
+          metroClick(metroNextTime, accent);
+          var beatIndex = metroBeat % metroBeats;
+          var delay = Math.max(0, (metroNextTime - metroCtx.currentTime) * 1000);
+          setTimeout(function (idx) {
+            var dots = metroDots.children;
+            for (var i = 0; i < dots.length; i++) dots[i].classList.toggle("on", i === idx);
+          }, delay, beatIndex);
+          metroNextTime += 60 / metroBpm;
+          metroBeat++;
+        }
+      }
+
+      metroPlay.addEventListener("click", function () {
+        if (metroPlaying) { stopMetro(); return; }
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!metroCtx) metroCtx = new AC();
+        if (metroCtx.state !== "running") metroCtx.resume();
+        metroPlaying = true;
+        metroBeat = 0;
+        metroNextTime = metroCtx.currentTime + 0.05;
+        metroPlay.classList.add("on");
+        metroPlay.textContent = "■ Parar o metrônomo";
+        metroTimer = setInterval(metroScheduler, 25);
+      });
+
+      function stopMetro() {
+        metroPlaying = false;
+        if (metroTimer) { clearInterval(metroTimer); metroTimer = null; }
+        metroPlay.classList.remove("on");
+        metroPlay.textContent = "▶ Iniciar o metrônomo";
+        var dots = metroDots.children;
+        for (var i = 0; i < dots.length; i++) dots[i].classList.remove("on");
       }
     </script>
   </body>
