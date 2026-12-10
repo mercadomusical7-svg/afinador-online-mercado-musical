@@ -304,6 +304,36 @@
         padding: 18px 16px 14px;
         text-align: center;
       }
+      /* Pirâmide clássica (metrônomo de pêndulo) */
+      .metro-pyramid-wrap { display: flex; flex-direction: column; align-items: center; margin: 4px auto 10px; }
+      .metro-pyramid-handle { width: 52px; height: 14px; border: 3px solid #111; border-bottom: none; border-radius: 10px 10px 0 0; }
+      .metro-pyramid {
+        position: relative;
+        width: min(320px, 88vw);
+        height: 400px;
+        background: linear-gradient(160deg, #2e2e31 0%, #101012 45%, #000 100%);
+        clip-path: polygon(17% 0, 83% 0, 100% 100%, 0 100%);
+        overflow: hidden;
+      }
+      .metro-scale { position: absolute; top: 16px; left: 19%; right: 19%; bottom: 54px; display: flex; flex-direction: column; justify-content: space-between; }
+      .metro-scale-row { display: flex; justify-content: space-between; align-items: center; color: #e8c766; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+      .metro-scale-row .n { min-width: 24px; text-align: center; }
+      .metro-scale-row .t { font-size: 8px; letter-spacing: .14em; color: #d4af37; opacity: .95; font-weight: 800; }
+      .metro-pendulum { position: absolute; left: 50%; bottom: 48px; width: 0; height: 336px; transform-origin: 50% 100%; will-change: transform; }
+      .metro-rod { position: absolute; left: -3px; top: 0; width: 6px; height: 100%; background: linear-gradient(90deg, #8a8a8a, #f4f4f4 45%, #c9c9c9); border-radius: 3px; }
+      .metro-weight { position: absolute; left: 50%; top: 49%; transform: translateX(-50%); width: 34px; height: 46px; background: linear-gradient(90deg, #8a6d1f, #f5d76e 45%, #c9a227); border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,.55); transition: top .25s ease; }
+      .metro-pendulum.accent .metro-weight { box-shadow: 0 0 16px 4px rgba(245,215,110,.95), 0 2px 6px rgba(0,0,0,.55); }
+      .metro-pendulum.accent .metro-rod { background: linear-gradient(90deg, #d4af37, #fff7cf 45%, #e8c766); }
+      .metro-pivot { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f5d76e, #8a6d1f); z-index: 3; }
+      .metro-brand { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; color: #d4af37; font-size: 10px; letter-spacing: .3em; font-weight: 800; }
+      .metro-pyramid-base { width: min(350px, 94vw); height: 26px; background: linear-gradient(180deg, #1c1c1e, #000); border-radius: 6px 6px 10px 10px; margin-top: -1px; }
+      @media (max-width: 420px) {
+        .metro-pyramid { height: 360px; }
+        .metro-pendulum { height: 300px; }
+        .metro-scale-row { font-size: 10px; }
+        .metro-scale-row .t { font-size: 7px; }
+        .metro-weight { width: 30px; height: 42px; }
+      }
       .metro-bpm { font-size: 4rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
       .metro-bpm-label { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
       .metro-dots { display: flex; justify-content: center; gap: 12px; margin: 18px 0 6px; min-height: 18px; }
@@ -433,8 +463,21 @@
       </div>
 
       <section class="metronome" id="tabMetronomo" aria-label="Metrônomo" hidden>
+        <div class="metro-pyramid-wrap">
+          <div class="metro-pyramid-handle" aria-hidden="true"></div>
+          <div class="metro-pyramid">
+            <div class="metro-scale" id="metroScale" aria-hidden="true"></div>
+            <div class="metro-pendulum" id="metroPendulum" aria-hidden="true">
+              <div class="metro-rod"></div>
+              <div class="metro-weight" id="metroWeight"></div>
+            </div>
+            <div class="metro-pivot" aria-hidden="true"></div>
+            <div class="metro-brand" aria-hidden="true">MERCADO MUSICAL</div>
+          </div>
+          <div class="metro-pyramid-base" aria-hidden="true"></div>
+        </div>
         <div class="metro-bpm" id="metroBpm">100</div>
-        <div class="metro-bpm-label">batidas por minuto (BPM)</div>
+        <div class="metro-bpm-label">batidas por minuto (BPM) · <span id="metroTempo">Moderato</span></div>
         <div class="metro-dots" id="metroDots" aria-hidden="true"></div>
         <input class="metro-slider" id="metroSlider" type="range" min="40" max="208" step="1" value="100" aria-label="Andamento em BPM" />
         <div class="metro-row" role="group" aria-label="Ajuste fino do andamento">
@@ -957,7 +1000,7 @@
         // na tarraxa. Os LEDs são movidos por este displayCents suavizado.
         var diff = targetCents - displayCents;
         if (Math.abs(diff) > 0.02) {
-          displayCents += diff * 0.20;
+          displayCents += diff * 0.13;
           if (Math.abs(targetCents - displayCents) <= 0.02) displayCents = targetCents;
         }
         setMeter(displayCents);
@@ -1051,13 +1094,56 @@
          Agendador com lookahead: a cada 25 ms agenda os cliques dos
          próximos 120 ms no relógio do AudioContext — o ritmo fica
          estável mesmo se a aba perder o foco por instantes. O clique
-         é um oscilador curto (880 Hz no tempo 1, 440 Hz nos demais). */
+         é um oscilador curto (2000 Hz no tempo 1, 1200 Hz nos demais). */
       var metroBpmEl = $("metroBpm"), metroSlider = $("metroSlider"),
           metroDots = $("metroDots"), metroPlay = $("metroPlay"),
           metroMinus = $("metroMinus"), metroPlus = $("metroPlus"), metroTap = $("metroTap");
       var metroBpm = 100, metroBeats = 4, metroPlaying = false;
       var metroCtx = null, metroTimer = null, metroNextTime = 0, metroBeat = 0;
+      var metroRaf = null, metroBeatTime0 = 0;
+      var PENDULUM_AMP = 18;
       var tapTimes = [];
+
+      /* Escala dourada do metrônomo clássico (valores da foto). */
+      var SCALE_VALUES = [40,42,44,46,48,50,52,54,56,58,60,62,66,68,72,78,80,84,88,92,94,100,108,112,116,120,124,132,136,144,152,160,168,176,184,192,200,208];
+      var SCALE_ROWS = [
+        [40,42,"Largo"],[44,46,""],[48,50,""],[52,54,""],[56,58,""],[60,62,""],
+        [66,68,"Adagio"],[72,78,"Andante"],[80,84,""],[88,92,""],[94,100,""],[108,112,"Moderato"],
+        [116,120,""],[124,132,"Allegro"],[136,144,""],[152,160,""],[168,176,"Presto"],[184,192,""],[200,208,""]
+      ];
+      var metroScale = $("metroScale"), metroPendulum = $("metroPendulum"),
+          metroWeight = $("metroWeight"), metroTempoEl = $("metroTempo");
+      SCALE_ROWS.forEach(function (r) {
+        var row = document.createElement("div");
+        row.className = "metro-scale-row";
+        row.innerHTML = '<span class="n">' + r[0] + '</span><span class="t">' + r[2] + '</span><span class="n">' + r[1] + '</span>';
+        metroScale.appendChild(row);
+      });
+      function tempoName(bpm) {
+        if (bpm < 66) return "Largo";
+        if (bpm < 76) return "Adagio";
+        if (bpm < 108) return "Andante";
+        if (bpm < 120) return "Moderato";
+        if (bpm < 168) return "Allegro";
+        return "Presto";
+      }
+      function bpmToPos(bpm) {
+        var v = SCALE_VALUES;
+        if (bpm <= v[0]) return 0;
+        if (bpm >= v[v.length - 1]) return 100;
+        for (var i = 0; i < v.length - 1; i++) {
+          if (bpm >= v[i] && bpm <= v[i + 1]) {
+            var f = (bpm - v[i]) / (v[i + 1] - v[i]);
+            return ((i + f) / (v.length - 1)) * 100;
+          }
+        }
+        return 50;
+      }
+      function updateWeight() {
+        var pos = bpmToPos(metroBpm);
+        metroWeight.style.top = (2 + pos * 0.82).toFixed(1) + "%";
+        metroTempoEl.textContent = tempoName(metroBpm);
+      }
 
       function buildDots() {
         metroDots.innerHTML = "";
@@ -1068,11 +1154,19 @@
         }
       }
       buildDots();
+      updateWeight();
 
       function setBpm(v) {
+        var oldBpm = metroBpm;
         metroBpm = Math.max(40, Math.min(208, Math.round(v)));
         metroBpmEl.textContent = metroBpm;
         if (+metroSlider.value !== metroBpm) metroSlider.value = metroBpm;
+        updateWeight();
+        if (metroPlaying && metroCtx) {
+          var now = metroCtx.currentTime;
+          var beatsElapsed = (now - metroBeatTime0) * oldBpm / 60;
+          metroBeatTime0 = now - beatsElapsed * 60 / metroBpm;
+        }
       }
       metroSlider.addEventListener("input", function () { setBpm(+metroSlider.value); });
       metroMinus.addEventListener("click", function () { setBpm(metroBpm - 1); });
@@ -1104,7 +1198,7 @@
       function metroClick(time, accent) {
         var osc = metroCtx.createOscillator();
         var gain = metroCtx.createGain();
-        osc.frequency.value = accent ? 880 : 440;
+        osc.frequency.value = accent ? 2000 : 1200;
         gain.gain.setValueAtTime(0.5, time);
         gain.gain.exponentialRampToValueAtTime(0.001, time + 0.06);
         osc.connect(gain);
@@ -1130,6 +1224,22 @@
         }
       }
 
+      /* Pêndulo: o ângulo segue o relógio do AudioContext, sem deriva.
+         Um ciclo completo (esquerda → direita → esquerda) dura 2 batidas:
+         a 100 BPM, 1,2 s. O pêndulo está num extremo a cada batida. */
+      function metroPendulumTick() {
+        if (!metroPlaying) return;
+        var t = metroCtx.currentTime;
+        var phase = Math.PI * metroBpm * (t - metroBeatTime0) / 60;
+        var angle = PENDULUM_AMP * Math.cos(phase);
+        metroPendulum.style.transform = "rotate(" + angle.toFixed(2) + "deg)";
+        var beatFloat = (t - metroBeatTime0) * metroBpm / 60;
+        var beatIdx = Math.floor(beatFloat);
+        var isAccent = (((beatIdx % metroBeats) + metroBeats) % metroBeats) === 0;
+        metroPendulum.classList.toggle("accent", isAccent && (beatFloat - beatIdx) < 0.3);
+        metroRaf = requestAnimationFrame(metroPendulumTick);
+      }
+
       metroPlay.addEventListener("click", function () {
         if (metroPlaying) { stopMetro(); return; }
         var AC = window.AudioContext || window.webkitAudioContext;
@@ -1139,14 +1249,19 @@
         metroPlaying = true;
         metroBeat = 0;
         metroNextTime = metroCtx.currentTime + 0.05;
+        metroBeatTime0 = metroNextTime;
         metroPlay.classList.add("on");
         metroPlay.textContent = "■ Parar o metrônomo";
         metroTimer = setInterval(metroScheduler, 25);
+        metroRaf = requestAnimationFrame(metroPendulumTick);
       });
 
       function stopMetro() {
         metroPlaying = false;
         if (metroTimer) { clearInterval(metroTimer); metroTimer = null; }
+        if (metroRaf) { cancelAnimationFrame(metroRaf); metroRaf = null; }
+        metroPendulum.style.transform = "rotate(0deg)";
+        metroPendulum.classList.remove("accent");
         metroPlay.classList.remove("on");
         metroPlay.textContent = "▶ Iniciar o metrônomo";
         var dots = metroDots.children;
@@ -1155,6 +1270,8 @@
 
       setMeter(0);
     </script>
+  </body>
+</html>
   <script>
 /* Mercado Musical — altura automática do iframe/embed (mm-resize) v2.
    A ferramenta avisa a altura real dela à página-mãe (Nuvemshop via GTM),
@@ -1191,5 +1308,3 @@
   sendHeight();
 })();
 </script>
-  </body>
-</html>
