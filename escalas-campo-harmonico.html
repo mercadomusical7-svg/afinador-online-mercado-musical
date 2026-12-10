@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Escalas e Campo Harmônico — Mercado Musical</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --yellow: #FED42A;
+        --yellow-ink: #141414;
+        --bg: #ffffff;
+        --surface: #f6f5f1;
+        --surface-2: #eceae3;
+        --ink: #161513;
+        --muted: #5d594f;
+        --line: #ddd8cc;
+        --board-violao: #4a2c17;
+        --board-guitarra: #1d1d20;
+        --fret-wire: #b9b3a4;
+        --dot-bg: #fdfcf8;
+        --dot-ink: #161513;
+        --card: #ffffff;
+        --chip-bg: #ffffff;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121110;
+          --surface: #1c1a17;
+          --surface-2: #262320;
+          --ink: #f4f1e8;
+          --muted: #a79f8f;
+          --line: #37332c;
+          --fret-wire: #8f897b;
+          --card: #1c1a17;
+          --chip-bg: #1c1a17;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, select { min-height: 2.25rem; }
+      .brand {
+        font-family: "Oswald", sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        font-weight: 600;
+      }
+      .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+
+      /* ---------- header ---------- */
+      header.topo {
+        background: #111110;
+        color: #fff;
+        border-bottom: 6px solid var(--yellow);
+      }
+      .topo-in { padding: 18px 0 20px; }
+      .topo .brand { font-size: clamp(1.35rem, 5.4vw, 2rem); color: var(--yellow); line-height: 1.1; }
+      .topo .cidade { color: #cfc9ba; font-size: 0.92rem; margin-top: 2px; letter-spacing: 0.04em; }
+      h1 {
+        font-family: "Oswald", sans-serif;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-size: clamp(1.7rem, 6.4vw, 2.6rem);
+        line-height: 1.12;
+        margin: 22px 0 6px;
+      }
+      .sub { color: var(--muted); font-size: 1.02rem; margin: 0 0 4px; max-width: 62ch; }
+      .sub strong { color: var(--ink); }
+
+      /* ---------- controls ---------- */
+      .controles {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 14px 14px 6px;
+        margin: 18px 0 20px;
+      }
+      .grupo { margin-bottom: 12px; }
+      .grupo > span.rotulo {
+        display: block;
+        font-family: "Oswald", sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--muted);
+        margin-bottom: 7px;
+      }
+      .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+      .chip {
+        appearance: none;
+        border: 1.5px solid var(--line);
+        background: var(--chip-bg);
+        color: var(--ink);
+        font: inherit;
+        font-weight: 600;
+        font-size: 0.95rem;
+        border-radius: 999px;
+        padding: 7px 14px;
+        min-height: 2.4rem;
+        cursor: pointer;
+      }
+      .chip:hover { border-color: var(--ink); }
+      .chip[aria-pressed="true"] {
+        background: #141414;
+        border-color: #141414;
+        color: var(--yellow);
+      }
+      @media (prefers-color-scheme: dark) {
+        .chip[aria-pressed="true"] { background: var(--yellow); border-color: var(--yellow); color: #141414; }
+      }
+      .seg { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--chip-bg); }
+      .seg button {
+        appearance: none; border: 0; background: transparent; color: var(--ink);
+        font: inherit; font-weight: 600; font-size: 0.95rem;
+        padding: 7px 16px; min-height: 2.4rem; cursor: pointer;
+      }
+      .seg button[aria-pressed="true"] { background: #141414; color: var(--yellow); }
+      @media (prefers-color-scheme: dark) {
+        .seg button[aria-pressed="true"] { background: var(--yellow); color: #141414; }
+      }
+      .linha-dupla { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+      .linha-dupla .grupo { margin-bottom: 12px; }
+
+      /* ---------- fretboard ---------- */
+      .secao-titulo {
+        font-family: "Oswald", sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-weight: 600;
+        font-size: 1.28rem;
+        margin: 30px 0 4px;
+      }
+      .secao-sub { color: var(--muted); margin: 0 0 12px; font-size: 0.97rem; }
+      .board-frame {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 14px 12px 10px;
+      }
+      .board-scroll { position: relative; }
+      .board {
+        display: grid;
+        grid-template-columns: 30px 30px repeat(15, 1fr);
+        grid-template-rows: repeat(6, 42px) 20px;
+        position: relative;
+        border-radius: 8px;
+        overflow: hidden;
+        background: var(--board-violao);
+        transition: background 0.25s ease;
+      }
+      .board.guitarra { background: var(--board-guitarra); }
+      .cell { position: relative; border-right: 1px solid rgba(185,179,164,0.55); }
+      .cell.nut { border-right: 5px solid #e8e2d2; background: rgba(0,0,0,0.22); }
+      .cell.lab {
+        border-right: 0; background: var(--surface);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 0.72rem; font-weight: 700; color: var(--muted);
+        text-align: center; line-height: 1.15;
+      }
+      .cell.num {
+        border-right: 0; background: var(--surface);
+        display: flex; align-items: flex-start; justify-content: center;
+        padding-top: 3px;
+        font-size: 0.68rem; font-weight: 600; color: var(--muted);
+      }
+      .cell.num.marca { color: var(--ink); font-weight: 700; }
+      .string-line {
+        position: absolute; left: 0; right: 0; top: 50%;
+        transform: translateY(-50%);
+        background: linear-gradient(#d8d2c2, #a49c88);
+        pointer-events: none;
+      }
+      .board.guitarra .string-line { background: linear-gradient(#e3e3e6, #9a9aa0); }
+      .dot {
+        position: absolute; top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        width: min(30px, 92%); aspect-ratio: 1;
+        border-radius: 50%;
+        background: var(--dot-bg); color: var(--dot-ink);
+        border: 0; padding: 0; cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+        font-family: inherit; font-weight: 700;
+        font-size: clamp(0.5rem, 2.1vw, 0.78rem);
+        box-shadow: 0 1px 3px rgba(0,0,0,0.45);
+        z-index: 2;
+      }
+      .dot.tonica { background: var(--yellow); color: #141414; box-shadow: 0 0 0 2px rgba(0,0,0,0.35), 0 1px 4px rgba(0,0,0,0.5); }
+      .dot:active { transform: translate(-50%, -50%) scale(1.18); }
+      .markers { position: absolute; inset: 0; display: grid; grid-template-columns: 30px 30px repeat(15, 1fr); grid-template-rows: repeat(6, 42px) 20px; pointer-events: none; }
+      .marker { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34%; }
+      .marker i { width: 9px; height: 9px; border-radius: 50%; background: rgba(240,234,218,0.5); display: block; }
+      .legenda { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 10px; font-size: 0.9rem; color: var(--muted); }
+      .legenda .item { display: inline-flex; align-items: center; gap: 7px; }
+      .bolinha { width: 16px; height: 16px; border-radius: 50%; display: inline-block; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.25); }
+      .bolinha.t { background: var(--yellow); }
+      .bolinha.n { background: var(--dot-bg); }
+
+      /* ---------- scale info ---------- */
+      .notas-lista { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 6px; }
+      .nota-chip {
+        display: inline-flex; flex-direction: column; align-items: center;
+        border: 1.5px solid var(--line); border-radius: 10px;
+        padding: 5px 12px 4px; background: var(--card); min-width: 52px;
+      }
+      .nota-chip b { font-size: 1.08rem; line-height: 1.2; }
+      .nota-chip small { color: var(--muted); font-size: 0.72rem; font-weight: 600; }
+      .nota-chip.raiz { background: var(--yellow); border-color: var(--yellow); color: #141414; }
+      .nota-chip.raiz small { color: #4d4305; }
+      .formula { color: var(--muted); font-size: 0.97rem; margin: 6px 0 0; max-width: 68ch; }
+      .formula strong { color: var(--ink); }
+
+      /* ---------- harmonic field ---------- */
+      .acordes { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 12px; margin-top: 12px; }
+      .acorde {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px 10px 10px;
+        text-align: center;
+      }
+      .acorde .grau {
+        font-family: "Oswald", sans-serif; font-weight: 600;
+        font-size: 1.05rem; letter-spacing: 0.04em;
+      }
+      .acorde .nome { font-size: 1.3rem; font-weight: 700; line-height: 1.25; }
+      .acorde .qual { color: var(--muted); font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; }
+      .acorde svg { display: block; margin: 2px auto 4px; max-width: 118px; width: 100%; height: auto; }
+      .acorde .tons { color: var(--muted); font-size: 0.85rem; }
+      .acorde .setima {
+        display: inline-block; margin-top: 7px;
+        background: var(--surface-2); border-radius: 999px;
+        font-size: 0.78rem; font-weight: 600; padding: 3px 10px;
+      }
+      .acorde.destaque { border: 2px solid var(--yellow); }
+      .progressao {
+        margin-top: 14px; background: #141414; color: #f4f1e8;
+        border-radius: 14px; padding: 14px 16px;
+      }
+      .progressao .rot {
+        font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: 0.1em;
+        font-size: 0.78rem; color: var(--yellow); font-weight: 600;
+      }
+      .progressao .seq { font-size: 1.25rem; font-weight: 700; margin-top: 3px; }
+      .progressao p { margin: 4px 0 0; color: #cfc9ba; font-size: 0.92rem; }
+
+      /* ---------- tips / cta / footer ---------- */
+      .dicas { display: grid; gap: 10px; margin-top: 12px; }
+      @media (min-width: 720px) { .dicas { grid-template-columns: repeat(3, 1fr); } }
+      .dica { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+      .dica h3 { margin: 0 0 5px; font-size: 1rem; }
+      .dica p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+      .cta {
+        margin: 34px 0 8px; background: var(--yellow); color: #141414;
+        border-radius: 16px; padding: 20px;
+        display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+      }
+      .cta .txt { font-size: 1.08rem; font-weight: 600; max-width: 46ch; }
+      .cta .txt .brand { display: block; font-size: 0.85rem; margin-bottom: 3px; }
+      .botoes { display: flex; flex-wrap: wrap; gap: 9px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 2.9rem; padding: 10px 18px; border-radius: 999px;
+        font-weight: 700; text-decoration: none; font-size: 0.98rem;
+      }
+      .btn.preto { background: #141414; color: #fff; }
+      .btn.branco { background: #fff; color: #141414; border: 1.5px solid #141414; }
+      footer { border-top: 1px solid var(--line); margin-top: 30px; padding: 20px 0 26px; color: var(--muted); font-size: 0.92rem; }
+      footer .brand { color: var(--ink); font-size: 1rem; }
+      footer a { color: inherit; }
+      @media (max-width: 560px) {
+        .board { grid-template-rows: repeat(6, 36px) 18px; }
+        .markers { grid-template-rows: repeat(6, 36px) 18px; }
+        .board { grid-template-columns: 24px 24px repeat(15, 1fr); }
+        .markers { grid-template-columns: 24px 24px repeat(15, 1fr); }
+        .cell.lab { font-size: 0.6rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topo">
+      <div class="wrap topo-in">
+        <div class="brand">Mercado Musical</div>
+        <div class="cidade">Curitiba · Instrumentos musicais, luthieria e aulas</div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <h1>Escalas e Campo Harmônico</h1>
+      <p class="sub">Escolha o <strong>tom</strong> e a <strong>escala</strong> e veja na hora onde cada nota fica no braço do violão ou da guitarra — com a <strong>tônica destacada em amarelo</strong>. Toque numa nota para ouvir o som. Embaixo, o <strong>campo harmônico</strong> do tom, com o diagrama de cada acorde.</p>
+
+      <section class="controles" aria-label="Escolhas da ferramenta">
+        <div class="linha-dupla">
+          <div class="grupo">
+            <span class="rotulo" id="rot-inst">Instrumento</span>
+            <div class="seg" role="group" aria-labelledby="rot-inst">
+              <button type="button" id="inst-violao" aria-pressed="true">Violão</button>
+              <button type="button" id="inst-guitarra" aria-pressed="false">Guitarra</button>
+            </div>
+          </div>
+          <div class="grupo">
+            <span class="rotulo" id="rot-modo">No braço, mostrar</span>
+            <div class="seg" role="group" aria-labelledby="rot-modo">
+              <button type="button" id="modo-notas" aria-pressed="true">Notas</button>
+              <button type="button" id="modo-graus" aria-pressed="false">Graus</button>
+            </div>
+          </div>
+        </div>
+        <div class="grupo">
+          <span class="rotulo" id="rot-tom">Tom</span>
+          <div class="chips" id="chips-tom" role="group" aria-labelledby="rot-tom"></div>
+        </div>
+        <div class="grupo">
+          <span class="rotulo" id="rot-escala">Escala</span>
+          <div class="chips" id="chips-escala" role="group" aria-labelledby="rot-escala"></div>
+        </div>
+      </section>
+
+      <h2 class="secao-titulo" id="titulo-braco">Braço</h2>
+      <p class="secao-sub" id="sub-braco"></p>
+      <div class="board-frame">
+        <div class="board-scroll">
+          <div class="board" id="board" aria-label="Braço do instrumento com as notas da escala"></div>
+          <div class="markers" id="markers" aria-hidden="true"></div>
+        </div>
+        <div class="legenda">
+          <span class="item"><span class="bolinha t"></span> Tônica (nota principal do tom)</span>
+          <span class="item"><span class="bolinha n"></span> Outras notas da escala</span>
+          <span class="item">Afinação padrão: Mi – Lá – Ré – Sol – Si – Mi (E–A–D–G–B–E)</span>
+        </div>
+      </div>
+
+      <h2 class="secao-titulo">Notas da escala</h2>
+      <div class="notas-lista" id="notas-lista"></div>
+      <p class="formula" id="formula"></p>
+
+      <h2 class="secao-titulo" id="titulo-campo">Campo harmônico</h2>
+      <p class="secao-sub" id="sub-campo"></p>
+      <div class="acordes" id="acordes"></div>
+      <div class="progressao" id="progressao"></div>
+
+      <h2 class="secao-titulo">Como praticar</h2>
+      <div class="dicas">
+        <div class="dica">
+          <h3>1. Devagar e falando as notas</h3>
+          <p>Toque a escala subindo e descendo bem devagar, falando o nome de cada nota em voz alta. É assim que o braço inteiro vai ficando “no dedo”.</p>
+        </div>
+        <div class="dica">
+          <h3>2. Um trecho por vez</h3>
+          <p>Em vez de tentar o braço todo de uma vez, treine 4 ou 5 casas por alguns dias. Depois junte os trechos — é o jeito mais rápido de decorar qualquer escala.</p>
+        </div>
+        <div class="dica">
+          <h3>3. Escala + acordes juntos</h3>
+          <p>Toque a progressão do campo harmônico, grave no celular e improvise por cima usando só as notas da escala. Errou? Quase sempre é nota de fora da escala.</p>
+        </div>
+      </div>
+
+      <div class="cta">
+        <div class="txt">
+          <span class="brand">Mercado Musical</span>
+          Quer um violão ou uma guitarra pra treinar tudo isso? Passa na loja pra testar pessoalmente ou chama no WhatsApp.
+        </div>
+        <div class="botoes">
+          <a class="btn preto" href="https://wa.me/554132465900" target="_blank" rel="noopener">WhatsApp (41) 3246-5900</a>
+          <a class="btn branco" href="https://www.lojamercadomusical.com.br" target="_blank" rel="noopener">lojamercadomusical.com.br</a>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="brand">Mercado Musical</div>
+        <p>Shopping Boulevard, Loja 2006 — BR-116, Linha Verde, 16303, Xaxim, Curitiba/PR.<br />
+        Seg a sáb, 11h às 21h · Dom, 14h às 18h · WhatsApp <a href="https://wa.me/554132465900" target="_blank" rel="noopener">(41) 3246-5900</a> · <a href="https://www.lojamercadomusical.com.br" target="_blank" rel="noopener">lojamercadomusical.com.br</a></p>
+      </div>
+    </footer>
+
+    <script>
+    (function () {
+      "use strict";
+
+      /* ================= Teoria: notas, tons e escalas ================= */
+      // Ciclo de letras (nomes das notas) e suas classes de altura naturais.
+      var LETRAS = ["A", "B", "C", "D", "E", "F", "G"];
+      var PC_NATURAL = { A: 9, B: 11, C: 0, D: 2, E: 4, F: 5, G: 7 };
+      var ACIDENTE = { "-2": "𝄫", "-1": "♭", "0": "", "1": "♯", "2": "𝄪" };
+
+      // Nome correto de uma nota: letra do grau + acidente necessário p/ atingir a altura.
+      function nomeNota(letraIdx, letraOffset, pcAlvo) {
+        var letra = LETRAS[(letraIdx + letraOffset) % 7];
+        var dif = ((pcAlvo - PC_NATURAL[letra]) % 12 + 18) % 12 - 6;
+        return letra + (ACIDENTE[String(dif)] || "");
+      }
+
+      // Os 12 tons (grafia mais comum no violão/guitarra).
+      var TONS = [
+        { rotulo: "C",  letra: "C", ac: 0 },
+        { rotulo: "D♭", letra: "D", ac: -1 },
+        { rotulo: "D",  letra: "D", ac: 0 },
+        { rotulo: "E♭", letra: "E", ac: -1 },
+        { rotulo: "E",  letra: "E", ac: 0 },
+        { rotulo: "F",  letra: "F", ac: 0 },
+        { rotulo: "F♯", letra: "F", ac: 1 },
+        { rotulo: "G",  letra: "G", ac: 0 },
+        { rotulo: "A♭", letra: "A", ac: -1 },
+        { rotulo: "A",  letra: "A", ac: 0 },
+        { rotulo: "B♭", letra: "B", ac: -1 },
+        { rotulo: "B",  letra: "B", ac: 0 }
+      ];
+      function pcTom(tom) { return (PC_NATURAL[tom.letra] + tom.ac + 12) % 12; }
+      function idxLetra(tom) { return LETRAS.indexOf(tom.letra); }
+
+      // Escalas: intervalos (semitons), deslocamento de letra por grau,
+      // nome do grau e a família do campo harmônico.
+      var ESCALAS = {
+        maior: {
+          rotulo: "Maior", intervalos: [0, 2, 4, 5, 7, 9, 11], letras: [0, 1, 2, 3, 4, 5, 6],
+          graus: ["1", "2", "3", "4", "5", "6", "7"], familia: "maior",
+          formula: "<strong>Fórmula:</strong> Tom – Tom – Semitom – Tom – Tom – Tom – Semitom. É a escala de referência: dela saem o campo harmônico maior e quase toda a teoria do violão e da guitarra."
+        },
+        menor: {
+          rotulo: "Menor natural", intervalos: [0, 2, 3, 5, 7, 8, 10], letras: [0, 1, 2, 3, 4, 5, 6],
+          graus: ["1", "2", "♭3", "4", "5", "♭6", "♭7"], familia: "menor",
+          formula: "<strong>Fórmula:</strong> Tom – Semitom – Tom – Tom – Semitom – Tom – Tom. É a escala menor “pura”, relativa da maior que está um tom e meio acima (ex.: Lá menor é a relativa de Dó maior — as mesmas notas)."
+        },
+        pentmaior: {
+          rotulo: "Pentatônica maior", intervalos: [0, 2, 4, 7, 9], letras: [0, 1, 2, 4, 5],
+          graus: ["1", "2", "3", "5", "6"], familia: "maior",
+          formula: "<strong>Fórmula:</strong> a escala maior sem os graus 4 e 7. Cinco notas de som aberto e “pra cima” — muito usada em sertanejo, country, MPB e solos melódicos."
+        },
+        pentmenor: {
+          rotulo: "Pentatônica menor", intervalos: [0, 3, 5, 7, 10], letras: [0, 2, 3, 4, 6],
+          graus: ["1", "♭3", "4", "5", "♭7"], familia: "menor",
+          formula: "<strong>Fórmula:</strong> a menor natural sem os graus 2 e ♭6. É a escala nº 1 do rock, do blues e dos solos de guitarra — se aprender uma só, comece por esta."
+        },
+        blues: {
+          rotulo: "Blues", intervalos: [0, 3, 5, 6, 7, 10], letras: [0, 2, 3, 4, 4, 6],
+          graus: ["1", "♭3", "4", "♭5", "5", "♭7"], familia: "menor",
+          formula: "<strong>Fórmula:</strong> a pentatônica menor com uma nota a mais, a ♭5 — a famosa <em>blue note</em>. É ela que dá aquele som “chorado” e característico do blues."
+        }
+      };
+
+      // Campo harmônico: tríades diatônicas (qualidade: maj, min ou dim) e a tétrade de cada grau.
+      var CAMPOS = {
+        maior: {
+          nome: "maior",
+          numeros: ["I", "ii", "iii", "IV", "V", "vi", "vii°"],
+          intervalos: [0, 2, 4, 5, 7, 9, 11],
+          qualidades: ["maj", "min", "min", "maj", "maj", "min", "dim"],
+          tetrades: ["maj7", "m7", "m7", "maj7", "7", "m7", "ø7"],
+          qualRotulo: { maj: "maior", min: "menor", dim: "diminuto" }
+        },
+        menor: {
+          nome: "menor natural",
+          numeros: ["i", "ii°", "III", "iv", "v", "VI", "VII"],
+          intervalos: [0, 2, 3, 5, 7, 8, 10],
+          qualidades: ["min", "dim", "maj", "min", "min", "maj", "maj"],
+          tetrades: ["m7", "ø7", "maj7", "m7", "m7", "maj7", "7"],
+          qualRotulo: { maj: "maior", min: "menor", dim: "diminuto" }
+        }
+      };
+
+      /* ================= Diagramas de acordes ================= */
+      // Casas por corda, da 6ª (Mi grave) à 1ª (Mi agudo); -1 = não toca.
+      // Dedos: 1 indicador, 2 médio, 3 anelar, 4 mindinho; 0 = corda solta/sem dedo.
+      var DICIONARIO = {
+        "C":    { casas: [-1, 3, 2, 0, 1, 0],  dedos: [0, 3, 2, 0, 1, 0] },
+        "D":    { casas: [-1, -1, 0, 2, 3, 2], dedos: [0, 0, 0, 1, 3, 2] },
+        "Dm":   { casas: [-1, -1, 0, 2, 3, 1], dedos: [0, 0, 0, 2, 3, 1] },
+        "E":    { casas: [0, 2, 2, 1, 0, 0],   dedos: [0, 2, 3, 1, 0, 0] },
+        "Em":   { casas: [0, 2, 2, 0, 0, 0],   dedos: [0, 2, 3, 0, 0, 0] },
+        "F":    { casas: [-1, -1, 3, 2, 1, 1], dedos: [0, 0, 3, 2, 1, 1] },
+        "G":    { casas: [3, 2, 0, 0, 0, 3],   dedos: [2, 1, 0, 0, 0, 3] },
+        "A":    { casas: [-1, 0, 2, 2, 2, 0],  dedos: [0, 0, 1, 2, 3, 0] },
+        "Am":   { casas: [-1, 0, 2, 2, 1, 0],  dedos: [0, 0, 2, 3, 1, 0] },
+        "Bm":   { casas: [-1, 2, 4, 4, 3, 2],  dedos: [0, 1, 3, 4, 2, 1], pestana: { casa: 2, de: 1, ate: 5 } },
+        "F♯":   { casas: [2, 4, 4, 3, 2, 2],   dedos: [1, 3, 4, 2, 1, 1], pestana: { casa: 2, de: 0, ate: 5 } },
+        "F♯m":  { casas: [2, 4, 4, 2, 2, 2],   dedos: [1, 3, 4, 1, 1, 1], pestana: { casa: 2, de: 0, ate: 5 } },
+        "G♯m":  { casas: [4, 6, 6, 4, 4, 4],   dedos: [1, 3, 4, 1, 1, 1], pestana: { casa: 4, de: 0, ate: 5 } },
+        "C♯m":  { casas: [-1, 4, 6, 6, 5, 4], dedos: [0, 1, 3, 4, 2, 1], pestana: { casa: 4, de: 1, ate: 5 } },
+        "D♯°":  { casas: [-1, -1, 1, 2, 4, 2], dedos: [0, 0, 1, 2, 4, 3] }
+      };
+
+      // Formas móveis (pestana) geradas a partir da fundamental do acorde.
+      function formaMovel(pc, qualidade) {
+        var i;
+        if (qualidade === "dim") {
+          var f5 = (pc - 9 + 12) % 12; // fundamental na 5ª corda
+          if (f5 >= 1 && f5 <= 8) {
+            return { casas: [-1, f5, f5 + 1, f5 + 2, f5 + 1, -1], dedos: [0, 1, 2, 4, 3, 0] };
+          }
+          var f3 = (pc - 7 + 12) % 12; // fundamental na 3ª corda
+          if (f3 === 0) f3 = 12;
+          return { casas: [-1, f3 + 1, -1, f3, f3 + 2, -1], dedos: [0, 2, 0, 1, 3, 0] };
+        }
+        var f6 = (pc - 4 + 12) % 12; // fundamental na 6ª corda
+        if (f6 <= 7) {
+          if (qualidade === "maj") {
+            if (f6 === 0) return { casas: [0, 2, 2, 1, 0, 0], dedos: [0, 2, 3, 1, 0, 0] };
+            return {
+              casas: [0, 2, 2, 1, 0, 0].map(function (o) { return o + f6; }),
+              dedos: [1, 3, 4, 2, 1, 1], pestana: { casa: f6, de: 0, ate: 5 }
+            };
+          }
+          if (f6 === 0) return { casas: [0, 2, 2, 0, 0, 0], dedos: [0, 2, 3, 0, 0, 0] };
+          return {
+            casas: [0, 2, 2, 0, 0, 0].map(function (o) { return o + f6; }),
+            dedos: [1, 3, 4, 1, 1, 1], pestana: { casa: f6, de: 0, ate: 5 }
+          };
+        }
+        var f5b = (pc - 9 + 12) % 12; // fundamental na 5ª corda
+        if (qualidade === "maj") {
+          return {
+            casas: [-1, 0, 2, 2, 2, 0].map(function (o) { return o < 0 ? -1 : o + f5b; }),
+            dedos: [0, 1, 3, 3, 3, 1], pestana: { casa: f5b + 2, de: 2, ate: 4 }
+          };
+        }
+        return {
+          casas: [-1, 0, 2, 2, 1, 0].map(function (o) { return o < 0 ? -1 : o + f5b; }),
+          dedos: [0, 1, 3, 4, 2, 1], pestana: null
+        };
+      }
+
+      function voicing(nome, pc, qualidade) {
+        if (DICIONARIO[nome]) return DICIONARIO[nome];
+        return formaMovel(pc, qualidade);
+      }
+
+      // Desenha o diagrama (SVG) de um acorde.
+      function diagramaSVG(v) {
+        var casas = v.casas, dedos = v.dedos;
+        var tocadas = casas.filter(function (c) { return c > 0; });
+        var minCasa = tocadas.length ? Math.min.apply(null, tocadas) : 1;
+        var temSolta = casas.indexOf(0) !== -1;
+        // Com corda solta (ou nota na 1ª casa) o diagrama começa na pestana fixa (casa 1);
+        // senão, a janela começa uma casa antes da menor casa usada.
+        var base = (temSolta || minCasa <= 1) ? 0 : minCasa - 1;
+        var X0 = 18, DX = 17, Y0 = 26, DY = 20, LINHAS = 5;
+        var s = "";
+        s += '<svg viewBox="0 0 122 142" role="img" aria-label="Diagrama do acorde">';
+        // cordas (verticais) e trastes (horizontais)
+        for (var i = 0; i < 6; i++) {
+          s += '<line x1="' + (X0 + i * DX) + '" y1="' + Y0 + '" x2="' + (X0 + i * DX) + '" y2="' + (Y0 + (LINHAS - 1) * DY) + '" stroke="var(--muted)" stroke-width="1"/>';
+        }
+        for (var j = 0; j < LINHAS; j++) {
+          var y = Y0 + j * DY;
+          var w = (base === 0 && j === 0) ? 4 : 1;
+          s += '<line x1="' + X0 + '" y1="' + y + '" x2="' + (X0 + 5 * DX) + '" y2="' + y + '" stroke="var(--ink)" stroke-width="' + w + '"/>';
+        }
+        if (base > 0) {
+          s += '<text x="4" y="' + (Y0 + DY * 0.68) + '" font-size="10" font-weight="700" fill="var(--muted)">' + (base + 1) + 'ª</text>';
+        }
+        // pestana
+        if (v.pestana) {
+          var p = v.pestana;
+          var py = Y0 + (p.casa - base - 0.5) * DY;
+          s += '<rect x="' + (X0 + p.de * DX - 8) + '" y="' + (py - 7) + '" width="' + ((p.ate - p.de) * DX + 16) + '" height="14" rx="7" fill="var(--ink)"/>';
+        }
+        // marcas acima: x (não toca) ou o (solta)
+        for (var k = 0; k < 6; k++) {
+          var x = X0 + k * DX;
+          if (casas[k] === -1) {
+            s += '<text x="' + x + '" y="15" font-size="11" font-weight="700" text-anchor="middle" fill="var(--muted)">×</text>';
+          } else if (casas[k] === 0) {
+            s += '<circle cx="' + x + '" cy="11" r="4" fill="none" stroke="var(--muted)" stroke-width="1.4"/>';
+          }
+        }
+        // dedos
+        for (var m = 0; m < 6; m++) {
+          if (casas[m] > 0) {
+            var cx = X0 + m * DX;
+            var cy = Y0 + (casas[m] - base - 0.5) * DY;
+            var ehPestana = v.pestana && casas[m] === v.pestana.casa && dedos[m] === 1;
+            if (!ehPestana) {
+              s += '<circle cx="' + cx + '" cy="' + cy + '" r="8" fill="var(--ink)"/>';
+            }
+            if (dedos[m] > 0) {
+              s += '<text x="' + cx + '" y="' + (cy + 3.4) + '" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--bg)">' + dedos[m] + '</text>';
+            }
+          }
+        }
+        s += "</svg>";
+        return s;
+      }
+
+      /* ================= Braço ================= */
+      // Cordas da 1ª (aguda, em cima) à 6ª (grave, embaixo): altura solta (MIDI) e nome.
+      var CORDAS = [
+        { n: "1ª", nome: "Mi", midi: 64, esp: 1 },
+        { n: "2ª", nome: "Si", midi: 59, esp: 1.4 },
+        { n: "3ª", nome: "Sol", midi: 55, esp: 1.9 },
+        { n: "4ª", nome: "Ré", midi: 50, esp: 2.4 },
+        { n: "5ª", nome: "Lá", midi: 45, esp: 2.9 },
+        { n: "6ª", nome: "Mi", midi: 40, esp: 3.4 }
+      ];
+      var CASAS = 15;
+      var MARCAS = { 3: 1, 5: 1, 7: 1, 9: 1, 12: 2, 15: 1 };
+
+      var estado = { instrumento: "violao", tom: 9, escala: "maior", modo: "notas" }; // padrão: Lá maior
+
+      var actx = null;
+      function tocarNota(midi) {
+        try {
+          if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+          if (actx.state === "suspended") actx.resume();
+          var f = 440 * Math.pow(2, (midi - 69) / 12);
+          var o = actx.createOscillator(), g = actx.createGain();
+          o.type = "triangle"; o.frequency.value = f;
+          g.gain.setValueAtTime(0.0001, actx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.22, actx.currentTime + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 0.9);
+          o.connect(g); g.connect(actx.destination);
+          o.start(); o.stop(actx.currentTime + 0.95);
+        } catch (e) { /* sem áudio: segue o jogo */ }
+      }
+
+      function mapaEscala() {
+        var tom = TONS[estado.tom], esc = ESCALAS[estado.escala], raiz = pcTom(tom);
+        var mapa = {}; // pc -> {nome, grau, raiz}
+        for (var i = 0; i < esc.intervalos.length; i++) {
+          var pc = (raiz + esc.intervalos[i]) % 12;
+          mapa[pc] = { nome: nomeNota(idxLetra(tom), esc.letras[i], pc), grau: esc.graus[i], raiz: i === 0 };
+        }
+        return mapa;
+      }
+
+      function desenharBraco() {
+        var board = document.getElementById("board");
+        var markers = document.getElementById("markers");
+        var mapa = mapaEscala();
+        board.className = "board" + (estado.instrumento === "guitarra" ? " guitarra" : "");
+        var html = "";
+        CORDAS.forEach(function (corda, ci) {
+          html += '<div class="cell lab">' + corda.n + "<br>" + corda.nome + "</div>";
+          for (var casa = 0; casa <= CASAS; casa++) {
+            var pc = (corda.midi + casa) % 12;
+            var info = mapa[pc];
+            html += '<div class="cell' + (casa === 0 ? " nut" : "") + '">';
+            html += '<span class="string-line" style="height:' + corda.esp + 'px"></span>';
+            if (info) {
+              var rotulo = estado.modo === "notas" ? info.nome : info.grau;
+              html += '<button type="button" class="dot' + (info.raiz ? " tonica" : "") + '" data-midi="' + (corda.midi + casa) + '" aria-label="Nota ' + info.nome + ", " + corda.n + " corda, casa " + (casa === 0 ? "solta" : casa) + '">' + rotulo + "</button>";
+            }
+            html += "</div>";
+          }
+          void ci;
+        });
+        // linha de números das casas
+        html += '<div class="cell num"></div><div class="cell num">solta</div>';
+        for (var n = 1; n <= CASAS; n++) {
+          html += '<div class="cell num' + (MARCAS[n] ? " marca" : "") + '">' + n + "</div>";
+        }
+        board.innerHTML = html;
+        // marcações (bolinhas) do braço
+        var mh = '<div></div><div></div>';
+        for (var f = 1; f <= CASAS; f++) {
+          if (MARCAS[f] === 2) mh += '<div class="marker" style="grid-row:1 / 7"><i></i><i></i></div>';
+          else if (MARCAS[f] === 1) mh += '<div class="marker" style="grid-row:1 / 7"><i></i></div>';
+          else mh += "<div></div>";
+        }
+        markers.innerHTML = mh;
+        var dots = board.querySelectorAll(".dot");
+        for (var d = 0; d < dots.length; d++) {
+          dots[d].addEventListener("click", function () { tocarNota(parseInt(this.getAttribute("data-midi"), 10)); });
+        }
+      }
+
+      /* ================= Notas da escala + campo harmônico ================= */
+      function desenharInfo() {
+        var tom = TONS[estado.tom], esc = ESCALAS[estado.escala], raiz = pcTom(tom);
+        var nomeTom = nomeNota(idxLetra(tom), 0, raiz);
+        // notas da escala
+        var lista = document.getElementById("notas-lista");
+        var html = "";
+        for (var i = 0; i < esc.intervalos.length; i++) {
+          var pc = (raiz + esc.intervalos[i]) % 12;
+          html += '<span class="nota-chip' + (i === 0 ? " raiz" : "") + '"><b>' + nomeNota(idxLetra(tom), esc.letras[i], pc) + "</b><small>grau " + esc.graus[i] + "</small></span>";
+        }
+        lista.innerHTML = html;
+        document.getElementById("formula").innerHTML = esc.formula;
+        document.getElementById("titulo-braco").textContent =
+          "Braço do " + (estado.instrumento === "guitarra" ? "guitarra" : "violão") + " — " + esc.rotulo + " de " + nomeTom;
+        document.getElementById("sub-braco").textContent =
+          "Todas as posições da escala nas casas 1 a 15 (e cordas soltas). Toque numa bolinha para ouvir a nota.";
+
+        // campo harmônico da família da escala
+        var campo = CAMPOS[esc.familia];
+        var nomeFamilia = esc.familia === "maior" ? nomeTom + " maior" : nomeTom + " menor";
+        document.getElementById("titulo-campo").textContent = "Campo harmônico de " + nomeFamilia;
+        var sub = "Estes são os acordes que “moram” no tom de " + nomeFamilia + " — qualquer música nesse tom usa (quase) só eles.";
+        if (estado.escala === "pentmaior") sub = "A pentatônica maior usa as notas da escala maior, então o campo harmônico é o do tom maior. " + sub;
+        if (estado.escala === "pentmenor" || estado.escala === "blues") sub = "A pentatônica menor e a escala blues usam as notas da menor natural, então o campo harmônico é o do tom menor. " + sub;
+        document.getElementById("sub-campo").textContent = sub;
+
+        var cont = document.getElementById("acordes");
+        var htmlA = "";
+        var nomesCampo = [];
+        for (var g = 0; g < 7; g++) {
+          var pcg = (raiz + campo.intervalos[g]) % 12;
+          var letraG = esc.familia === "maior"
+            ? nomeNota(idxLetra(tom), ESCALAS.maior.letras[g], pcg)
+            : nomeNota(idxLetra(tom), ESCALAS.menor.letras[g], pcg);
+          var qual = campo.qualidades[g];
+          var sufixo = qual === "min" ? "m" : qual === "dim" ? "°" : "";
+          var nomeAcorde = letraG + sufixo;
+          nomesCampo.push(nomeAcorde);
+          // notas do acorde (fundamental, terça, quinta) com grafia correta
+          var idxL = LETRAS.indexOf(letraG.charAt(0));
+          var tercaPc = (pcg + (qual === "maj" ? 4 : 3)) % 12;
+          var quintaPc = (pcg + (qual === "dim" ? 6 : 7)) % 12;
+          var tons = letraG + " · " + nomeNota(idxL, 2, tercaPc) + " · " + nomeNota(idxL, 4, quintaPc);
+          var tetrade = letraG + campo.tetrades[g].replace("m7", "m7");
+          if (campo.tetrades[g] === "m7") tetrade = letraG + "m7";
+          else if (campo.tetrades[g] === "maj7") tetrade = letraG + "maj7";
+          else if (campo.tetrades[g] === "7") tetrade = letraG + "7";
+          else if (campo.tetrades[g] === "ø7") tetrade = letraG + "ø7";
+          htmlA += '<div class="acorde' + (g === 0 ? " destaque" : "") + '">'
+            + '<div class="grau">' + campo.numeros[g] + "</div>"
+            + '<div class="nome">' + nomeAcorde + "</div>"
+            + '<div class="qual">acorde ' + campo.qualRotulo[qual] + "</div>"
+            + diagramaSVG(voicing(nomeAcorde, pcg, qual))
+            + '<div class="tons">' + tons + "</div>"
+            + '<span class="setima">com sétima: ' + tetrade + "</span>"
+            + "</div>";
+        }
+        cont.innerHTML = htmlA;
+
+        // progressão famosa do tom
+        var prog = document.getElementById("progressao");
+        if (esc.familia === "maior") {
+          prog.innerHTML = '<span class="rot">Progressão pra treinar — I · V · vi · IV</span>'
+            + '<div class="seq">' + nomesCampo[0] + " – " + nomesCampo[4] + " – " + nomesCampo[5] + " – " + nomesCampo[3] + "</div>"
+            + "<p>A progressão mais usada no pop, no rock e no sertanejo. Toque cada acorde por 4 tempos e depois improvise com a escala aqui de cima.</p>";
+        } else {
+          prog.innerHTML = '<span class="rot">Progressão pra treinar — i · VI · III · VII</span>'
+            + '<div class="seq">' + nomesCampo[0] + " – " + nomesCampo[5] + " – " + nomesCampo[2] + " – " + nomesCampo[6] + "</div>"
+            + "<p>A volta clássica das baladas e do rock em tom menor. Toque cada acorde por 4 tempos e improvise com a escala aqui de cima.</p>";
+        }
+      }
+
+      function atualizar() { desenharBraco(); desenharInfo(); }
+
+      /* ================= Controles ================= */
+      function montarChips(id, itens, atual, aoMudar) {
+        var cont = document.getElementById(id);
+        cont.innerHTML = "";
+        itens.forEach(function (item, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip";
+          b.textContent = item;
+          b.setAttribute("aria-pressed", i === atual ? "true" : "false");
+          b.addEventListener("click", function () {
+            var chips = cont.querySelectorAll(".chip");
+            for (var c = 0; c < chips.length; c++) chips[c].setAttribute("aria-pressed", "false");
+            b.setAttribute("aria-pressed", "true");
+            aoMudar(i);
+          });
+          cont.appendChild(b);
+        });
+      }
+
+      montarChips("chips-tom", TONS.map(function (t) { return t.rotulo; }), estado.tom, function (i) {
+        estado.tom = i; atualizar();
+      });
+      var ordemEscalas = ["maior", "menor", "pentmaior", "pentmenor", "blues"];
+      montarChips("chips-escala", ordemEscalas.map(function (k) { return ESCALAS[k].rotulo; }), 0, function (i) {
+        estado.escala = ordemEscalas[i]; atualizar();
+      });
+
+      function seg(idA, idB, valorA, valorB, aplicar) {
+        var a = document.getElementById(idA), b = document.getElementById(idB);
+        a.addEventListener("click", function () {
+          a.setAttribute("aria-pressed", "true"); b.setAttribute("aria-pressed", "false"); aplicar(valorA);
+        });
+        b.addEventListener("click", function () {
+          b.setAttribute("aria-pressed", "true"); a.setAttribute("aria-pressed", "false"); aplicar(valorB);
+        });
+        void valorB;
+      }
+      seg("inst-violao", "inst-guitarra", "violao", "guitarra", function (v) { estado.instrumento = v; atualizar(); });
+      seg("modo-notas", "modo-graus", "notas", "graus", function (v) { estado.modo = v; desenharBraco(); });
+
+      atualizar();
+    })();
+    </script>
+  </body>
+</html>
