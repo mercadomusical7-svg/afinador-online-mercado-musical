@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
     <title>Afinador Online — Mercado Musical</title>
     <style>
@@ -14,7 +14,7 @@
         --yellow: #FED42A;
         --yellow-dark: #E3BC00;
         --ink: #141414;
-        --paper: #FFFFFF;
+        --paper: #F5F5F5;
         --panel: #F5F5F3;
         --panel-line: #E3E3DE;
         --muted: #5C5C58;
@@ -26,22 +26,6 @@
         --tick: #B9B9B2;
         color-scheme: light;
       }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --ink: #F4F4F0;
-          --paper: #101010;
-          --panel: #1B1B1B;
-          --panel-line: #333330;
-          --muted: #A8A8A0;
-          --good: #3ED07B;
-          --good-bg: #12301E;
-          --bad: #FF7A6B;
-          --bad-bg: #3A1714;
-          --needle: #FED42A;
-          --tick: #4A4A44;
-          color-scheme: dark;
-        }
-      }
 
       * { box-sizing: border-box; }
       html { -webkit-text-size-adjust: 100%; }
@@ -52,21 +36,18 @@
         color: var(--ink);
         line-height: 1.45;
       }
-      .wrap { max-width: 560px; margin: 0 auto; padding: 20px 16px 8px; }
+      /* ---------- Cabeçalho amarelo (igual avaliador/aulas) ---------- */
+      header { background: #FED42A; padding: 30px 20px 26px; text-align: center; }
+      header h1 { font-size: 27px; font-weight: 800; color: #000; line-height: 1.2; margin: 0; }
+      header p { margin: 8px 0 0; font-size: 15px; color: #000; }
+
+      .wrap { max-width: 560px; margin: 0 auto; padding: 20px 16px 32px; }
 
       h1 {
         font-size: 1.65rem;
         line-height: 1.15;
         margin: 4px 0 2px;
         letter-spacing: -0.01em;
-      }
-      h1 .brand {
-        background: var(--yellow);
-        color: #141414;
-        padding: 0 8px;
-        border-radius: 4px;
-        box-decoration-break: clone;
-        -webkit-box-decoration-break: clone;
       }
       .sub { color: var(--muted); margin: 6px 0 18px; font-size: 0.98rem; }
 
@@ -189,9 +170,6 @@
       }
       .mic-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--yellow-dark); }
       .mic-btn.on { background: var(--ink); color: var(--yellow); box-shadow: 0 3px 0 #000; }
-      @media (prefers-color-scheme: dark) {
-        .mic-btn.on { background: var(--yellow); color: #141414; box-shadow: 0 3px 0 var(--yellow-dark); }
-      }
       .mic-btn .dot {
         display: inline-block; width: 11px; height: 11px; border-radius: 50%;
         background: #141414; margin-right: 9px; vertical-align: baseline;
@@ -288,9 +266,6 @@
       }
       .metro-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--yellow-dark); }
       .metro-btn.on { background: var(--ink); color: var(--yellow); box-shadow: 0 3px 0 #000; }
-      @media (prefers-color-scheme: dark) {
-        .metro-btn.on { background: var(--yellow); color: #141414; box-shadow: 0 3px 0 var(--yellow-dark); }
-      }
       .metro-note { color: var(--muted); font-size: 0.88rem; margin: 8px 4px 0; }
 
       footer {
@@ -306,9 +281,11 @@
     </style>
   </head>
   <body>
+    <header>
+      <h1 id="titulo">Afinador Online</h1>
+      <p id="subtitulo">Ligue o microfone, toque uma nota e veja se está afinada.</p>
+    </header>
     <div class="wrap">
-      <h1 id="titulo">Afinador Online <span class="brand">Mercado Musical</span></h1>
-      <p class="sub" id="subtitulo">Afinador cromático: ligue o microfone, toque qualquer nota e veja na hora se ela está abaixo, afinada ou acima do tom. Lê sons de 20 Hz a 20.000 Hz — cordas, voz, assobio e qualquer instrumento.</p>
 
       <div class="tabs" role="tablist" aria-label="Ferramentas">
         <button type="button" id="tabBtnAfinador" class="active" role="tab" aria-selected="true">Afinador</button>
@@ -1081,10 +1058,10 @@
       var tabBtnAfinador = $("tabBtnAfinador"), tabBtnMetronomo = $("tabBtnMetronomo"),
           tabPanelAfinador = $("tabAfinador"), tabPanelMetronomo = $("tabMetronomo");
       var currentTab = "afinador";
-      var TITULO_AFINADOR = 'Afinador Online <span class="brand">Mercado Musical</span>';
-      var SUB_AFINADOR = "Afinador cromático: ligue o microfone, toque qualquer nota e veja na hora se ela está abaixo, afinada ou acima do tom. Lê sons de 20 Hz a 20.000 Hz — cordas, voz, assobio e qualquer instrumento.";
-      var TITULO_METRONOMO = 'Metrônomo Online <span class="brand">Mercado Musical</span>';
-      var SUB_METRONOMO = "Metrônomo: escolha o andamento de 40 a 208 BPM, o compasso em 2, 3 ou 4 tempos e aperte o botão para marcar o ritmo. Dá para bater o tempo com o botão de tap ou mudar o BPM no meio da prática.";
+      var TITULO_AFINADOR = 'Afinador Online';
+      var SUB_AFINADOR = "Ligue o microfone, toque uma nota e veja se está afinada.";
+      var TITULO_METRONOMO = 'Metrônomo Online';
+      var SUB_METRONOMO = "Escolha o andamento e marque o ritmo.";
 
       function selectTab(which) {
         if (which !== "afinador" && which !== "metronomo") which = "afinador";
