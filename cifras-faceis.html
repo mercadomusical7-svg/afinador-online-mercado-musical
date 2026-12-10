@@ -1659,5 +1659,34 @@
 
     renderGrid();
     </script>
-  </body>
+  <script>
+/* Mercado Musical — altura automática do iframe/embed (mm-resize).
+   A ferramenta avisa a altura real dela à página-mãe (Nuvemshop via GTM),
+   que ajusta a altura do iframe/embed para o conteúdo nunca ficar cortado. */
+(function(){
+  function sendHeight(){
+    try{
+      var h=Math.max(
+        document.body?document.body.scrollHeight:0,
+        document.documentElement?document.documentElement.scrollHeight:0,
+        document.body?document.body.offsetHeight:0,
+        document.documentElement?document.documentElement.offsetHeight:0
+      )+20;
+      if(window.parent&&window.parent!==window){
+        window.parent.postMessage({type:'mm-resize',height:h},'*');
+      }
+    }catch(e){}
+  }
+  var t=null;
+  function schedule(){if(t){clearTimeout(t);}t=setTimeout(sendHeight,150);}
+  window.addEventListener('load',sendHeight);
+  window.addEventListener('resize',schedule);
+  if(document.body&&window.MutationObserver){
+    var obs=new MutationObserver(schedule);
+    obs.observe(document.body,{subtree:true,childList:true,attributes:true});
+  }
+  sendHeight();
+})();
+</script>
+</body>
 </html>
