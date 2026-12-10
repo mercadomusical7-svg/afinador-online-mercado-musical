@@ -889,6 +889,21 @@
         .form-error{background:#3A1D1D; border-color:#6E3434; color:#F3B8B8}
       }
       .form-error.show{display:block}
+      .form-block-note{
+        background:#FFF6D8;
+        border:1.5px solid var(--yellow-dark);
+        color:#5C4A00;
+        border-radius:12px;
+        padding:11px 14px;
+        font-size:.88rem;
+        font-weight:600;
+        line-height:1.45;
+        margin:0;
+      }
+      .form-block-note strong{font-weight:800}
+      @media (prefers-color-scheme: dark){
+        .form-block-note{background:#3A3312; border-color:#8A7414; color:#F3E3A1}
+      }
       .btn-postar{
         background:var(--yellow);
         color:#111;
@@ -1052,6 +1067,8 @@
 
           <p class="form-note">Anúncio só em texto, sem foto. Ao enviar, abre o WhatsApp com a mensagem pronta pra loja — o anúncio só aparece no mural depois que a loja aprovar.</p>
 
+          <p class="form-block-note"><strong>Aviso:</strong> anúncios com palavrões, palavras obscenas ou discurso de ódio são bloqueados automaticamente e não são enviados. Se o texto tiver alguma palavra não permitida, o envio é interrompido e você precisa revisar o que escreveu.</p>
+
           <button class="btn-postar" type="submit">Enviar pra aprovação</button>
         </form>
       </div>
@@ -1138,6 +1155,66 @@
         return String(s == null ? "" : s).toLowerCase()
           .normalize("NFD")
           .replace(/[\u0300-\u036f]/g, "");
+      }
+
+      // Bloqueio automático de palavrões, palavras obscenas e discurso de ódio.
+      // A comparação é por palavra inteira e ignora maiúscula/minúscula e
+      // acento (usa normalizarTexto), então pega "PORRA", "porra" e "pórra".
+      var palavrasProibidas = [
+        // palavrões e termos obscenos (pt-BR)
+        "porra", "caralho", "caralha", "cacete", "caceta", "kct",
+        "merda", "bosta",
+        "foder", "foda", "fodase", "fodido", "fodida",
+        "puta", "putaria", "puto", "putinha", "putona",
+        "buceta", "boceta", "bucetao",
+        "cu", "cuzao", "piroca", "pirocao", "xoxota", "xana",
+        "punheta", "boquete", "arrombado", "arrombada",
+        "fdp", "pqp", "vsf", "tnc",
+        // ofensas e insultos
+        "desgraca", "corno", "cornudo", "babaca", "otario", "otaria",
+        "idiota", "imbecil", "trouxa", "safado", "safada",
+        "vadia", "piranha", "vagabundo", "vagabunda", "escroto", "escrota",
+        // discurso de ódio / termos discriminatórios
+        "viado", "viadinho", "bicha", "bichona", "boiola",
+        "sapatao", "sapatona", "traveco",
+        "macaco", "macaca",
+        "retardado", "retardada", "mongoloide", "aleijado", "aleijada",
+        // palavrões comuns em inglês
+        "fuck", "fucking", "fucker", "shit", "bitch",
+        "dick", "pussy", "asshole", "whore", "slut",
+        "nigger", "nigga", "faggot"
+      ];
+
+      // Junta letras repetidas ("porrra" -> "pora") pra pegar alongamentos.
+      function colapsarRepetidas(s){
+        return s.replace(/(.)\1+/g, "$1");
+      }
+
+      var proibidasSet = {};
+      palavrasProibidas.forEach(function(p){
+        var w = normalizarTexto(p);
+        proibidasSet[w] = true;
+        var c = colapsarRepetidas(w);
+        if (w.length >= 4 && c.length >= 3) proibidasSet[c] = true;
+      });
+
+      function contemPalavraProibida(texto){
+        // Troca truques comuns de digitação (p0rra, porr@) pelas letras.
+        var t = normalizarTexto(texto)
+          .replace(/0/g, "o").replace(/1/g, "i").replace(/3/g, "e")
+          .replace(/4/g, "a").replace(/5/g, "s").replace(/7/g, "t")
+          .replace(/@/g, "a").replace(/\$/g, "s");
+        var tokens = t.split(/[^a-z0-9]+/);
+        for (var i = 0; i < tokens.length; i++) {
+          var tok = tokens[i];
+          if (!tok) continue;
+          if (proibidasSet[tok]) return true;
+          if (tok.length >= 4) {
+            var c = colapsarRepetidas(tok);
+            if (c.length >= 3 && proibidasSet[c]) return true;
+          }
+        }
+        return false;
       }
 
       function combinaBusca(p){
@@ -1398,6 +1475,15 @@
 
         var whatsDigits = whatsRaw.replace(/\D/g, "");
         if (whatsDigits.length === 10 || whatsDigits.length === 11) whatsDigits = "55" + whatsDigits;
+
+        // Bloqueio automático: nome, instrumento ou descrição com palavrão,
+        // palavra obscena ou discurso de ódio não são enviados.
+        if (contemPalavraProibida(nome) || contemPalavraProibida(instrumento) || contemPalavraProibida(desc)) {
+          errorBox.textContent = "Seu anúncio contém uma palavra não permitida (palavrão, palavra obscena ou discurso de ódio) e foi bloqueado automaticamente. Revisa o texto e tenta de novo.";
+          errorBox.classList.add("show");
+          errorBox.scrollIntoView({ block: "nearest", behavior: "smooth" });
+          return;
+        }
 
         var erros = [];
         if (!procura) erros.push("escolha o que você procura");
