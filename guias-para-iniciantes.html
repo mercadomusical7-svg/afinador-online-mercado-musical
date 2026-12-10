@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Guias para Iniciantes — Mercado Musical</title>
+    <meta name="description" content="Aprenda violão do zero: como afinar, postura, primeiros acordes (C, G, D, Em, Am) e batidas básicas. Guias curtos e práticos da Mercado Musical, Curitiba." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --amarelo: #FED42A;
+        --amarelo-escuro: #E3BC00;
+        --preto: #141414;
+        --bg: #ffffff;
+        --bg-suave: #f4f4f2;
+        --cartao: #ffffff;
+        --texto: #1b1b1b;
+        --texto-suave: #5a5a55;
+        --linha: #e3e3de;
+        --botao-texto: #141414;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #131311;
+          --bg-suave: #1c1c1a;
+          --cartao: #1e1e1c;
+          --texto: #f2f2ee;
+          --texto-suave: #b5b5ae;
+          --linha: #34342f;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      body {
+        margin: 0;
+        font-family: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--texto);
+        font-size: 1.0625rem;
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .marca {
+        font-family: "Oswald", sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        font-weight: 600;
+      }
+      h1, h2, h3 {
+        font-family: "Oswald", sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        line-height: 1.12;
+        margin: 0;
+      }
+      p { margin: 0 0 0.9rem; }
+      a { color: inherit; }
+      img { max-width: 100%; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background: var(--preto);
+        color: #fff;
+        padding: 2rem 1.25rem 2.25rem;
+        text-align: center;
+      }
+      .hero .logo {
+        width: 118px;
+        height: 118px;
+        border-radius: 20px;
+        display: block;
+        margin: 0 auto 1.1rem;
+      }
+      .hero h1 {
+        font-size: clamp(2.1rem, 8vw, 3.4rem);
+        font-weight: 700;
+      }
+      .hero h1 .destaque { color: var(--amarelo); }
+      .hero .sub {
+        max-width: 34rem;
+        margin: 0.9rem auto 0;
+        color: #d8d8d2;
+        font-size: 1.08rem;
+      }
+      .hero .cidade {
+        margin-top: 0.7rem;
+        font-size: 0.82rem;
+        color: var(--amarelo);
+      }
+
+      /* ---------- Navegação dos guias ---------- */
+      .nav-guias {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--amarelo);
+        box-shadow: 0 1px 0 rgba(0,0,0,0.15);
+      }
+      .nav-guias .trilha {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        padding: 0.55rem 1rem;
+        max-width: 62rem;
+        margin: 0 auto;
+      }
+      .nav-guias a {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.5rem;
+        padding: 0.35rem 0.85rem;
+        border-radius: 999px;
+        background: var(--preto);
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.92rem;
+        white-space: nowrap;
+      }
+      .nav-guias a.claro {
+        background: transparent;
+        color: var(--preto);
+        box-shadow: inset 0 0 0 2px var(--preto);
+      }
+
+      main { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
+      section.guia { padding: 2.4rem 0 0.6rem; scroll-margin-top: 4.2rem; }
+      @media (max-width: 40rem) { section.guia { scroll-margin-top: 10.2rem; } }
+      .guia-cab { display: flex; align-items: baseline; gap: 0.8rem; margin-bottom: 0.4rem; }
+      .guia-num {
+        font-family: "Oswald", sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        background: var(--amarelo);
+        color: var(--preto);
+        border-radius: 8px;
+        padding: 0.28rem 0.6rem;
+        flex: 0 0 auto;
+        transform: translateY(-2px);
+      }
+      h2 { font-size: clamp(1.55rem, 5.5vw, 2.1rem); font-weight: 600; }
+      h3 { font-size: 1.12rem; font-weight: 600; margin: 1.4rem 0 0.5rem; }
+      .guia-intro { color: var(--texto-suave); max-width: 44rem; }
+      .guia hr.sep {
+        border: none;
+        border-top: 2px solid var(--linha);
+        margin: 2.2rem 0 0;
+      }
+
+      /* ---------- Rota de estudo ---------- */
+      .rota {
+        background: var(--bg-suave);
+        border-radius: 16px;
+        padding: 1.2rem 1.2rem 0.6rem;
+        margin-top: 1.6rem;
+      }
+      .rota h2 { font-size: 1.35rem; margin-bottom: 0.8rem; }
+      .rota ol { list-style: none; margin: 0; padding: 0; counter-reset: passo; }
+      .rota li { margin-bottom: 0.65rem; }
+      .rota a {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        min-height: 3rem;
+        padding: 0.55rem 0.8rem;
+        background: var(--cartao);
+        border: 1px solid var(--linha);
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .rota a .n {
+        counter-increment: passo;
+        font-family: "Oswald", sans-serif;
+        font-weight: 700;
+        background: var(--preto);
+        color: var(--amarelo);
+        border-radius: 50%;
+        width: 2rem; height: 2rem;
+        display: inline-flex; align-items: center; justify-content: center;
+        flex: 0 0 auto;
+      }
+      .rota a .tempo { margin-left: auto; color: var(--texto-suave); font-weight: 500; font-size: 0.9rem; white-space: nowrap; }
+
+      /* ---------- Passos e listas ---------- */
+      ol.passos { margin: 0.4rem 0 1rem; padding-left: 1.35rem; }
+      ol.passos li { margin-bottom: 0.55rem; }
+      ul.pontos { list-style: none; margin: 0.4rem 0 1rem; padding: 0; }
+      ul.pontos li {
+        position: relative;
+        padding-left: 1.6rem;
+        margin-bottom: 0.5rem;
+      }
+      ul.pontos li::before {
+        content: "";
+        position: absolute;
+        left: 0.1rem; top: 0.52em;
+        width: 0.55rem; height: 0.55rem;
+        background: var(--amarelo);
+        border-radius: 2px;
+      }
+      ul.erros li::before { background: #d64545; border-radius: 50%; }
+
+      .dica {
+        background: var(--bg-suave);
+        border-radius: 12px;
+        padding: 0.95rem 1.05rem;
+        margin: 1rem 0;
+      }
+      .dica strong { font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.9rem; display: block; margin-bottom: 0.25rem; }
+      .dica p { margin: 0; }
+
+      /* ---------- Tabela de afinação ---------- */
+      .afinacao {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.6rem;
+        margin: 1rem 0;
+      }
+      @media (min-width: 40rem) { .afinacao { grid-template-columns: repeat(6, 1fr); } }
+      .corda {
+        background: var(--cartao);
+        border: 1px solid var(--linha);
+        border-radius: 12px;
+        text-align: center;
+        padding: 0.7rem 0.3rem 0.6rem;
+      }
+      .corda .num { font-size: 0.8rem; color: var(--texto-suave); font-weight: 600; }
+      .corda .nota {
+        font-family: "Oswald", sans-serif;
+        font-size: 1.7rem;
+        font-weight: 700;
+        display: block;
+        line-height: 1.1;
+      }
+      .corda .nome { font-weight: 600; display: block; }
+      .corda .hz { font-size: 0.82rem; color: var(--texto-suave); }
+
+      /* ---------- Botões ---------- */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: 3rem;
+        padding: 0.6rem 1.3rem;
+        border-radius: 999px;
+        background: var(--amarelo);
+        color: var(--botao-texto);
+        font-weight: 700;
+        font-size: 1rem;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .btn.preto { background: var(--preto); color: #fff; }
+      .btn.whats { background: #22a95c; color: #fff; }
+      .btn:active { transform: translateY(1px); }
+      .cta-linha { margin: 1.1rem 0 0.4rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+      /* ---------- Acordes ---------- */
+      .acordes-grade {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(9.2rem, 1fr));
+        gap: 0.8rem;
+        margin: 1rem 0;
+      }
+      .acorde {
+        background: var(--cartao);
+        border: 1px solid var(--linha);
+        border-radius: 16px;
+        padding: 0.9rem 0.6rem 0.8rem;
+        text-align: center;
+      }
+      .acorde .ac-nome {
+        font-family: "Oswald", sans-serif;
+        font-size: 1.45rem;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .acorde .ac-nome small { display: block; font-size: 0.85rem; font-weight: 500; color: var(--texto-suave); letter-spacing: 0.04em; margin-top: 0.2rem; }
+      .acorde svg { display: block; margin: 0.5rem auto 0.2rem; }
+      .acorde .ouvir {
+        margin-top: 0.45rem;
+        min-height: 2.5rem;
+        padding: 0.35rem 1rem;
+        border-radius: 999px;
+        border: 2px solid var(--preto);
+        background: transparent;
+        color: var(--texto);
+        font-weight: 700;
+        font-family: inherit;
+        font-size: 0.92rem;
+        cursor: pointer;
+        display: inline-flex; align-items: center; gap: 0.4rem;
+      }
+      @media (prefers-color-scheme: dark) { .acorde .ouvir { border-color: var(--amarelo); } }
+      .legenda {
+        display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem;
+        color: var(--texto-suave); font-size: 0.95rem; margin: 0.6rem 0 0;
+      }
+      .legenda b { color: var(--texto); }
+
+      /* ---------- Batidas ---------- */
+      .batida {
+        background: var(--cartao);
+        border: 1px solid var(--linha);
+        border-radius: 16px;
+        padding: 1rem 1.1rem 0.85rem;
+        margin-bottom: 0.8rem;
+      }
+      .batida h3 { margin-top: 0; }
+      .setas {
+        font-size: 1.65rem;
+        letter-spacing: 0.35em;
+        font-weight: 700;
+        margin: 0.3rem 0 0.4rem;
+        white-space: nowrap;
+        overflow-x: auto;
+      }
+      .setas .fraco { color: var(--texto-suave); }
+      .batida p { margin: 0; color: var(--texto-suave); }
+      .batida p b { color: var(--texto); }
+
+      /* ---------- Ferramentas ---------- */
+      .ferramentas {
+        display: grid;
+        gap: 0.8rem;
+        margin: 1rem 0 0.4rem;
+      }
+      @media (min-width: 40rem) { .ferramentas { grid-template-columns: 1fr 1fr 1fr; } }
+      .ferramenta {
+        background: var(--preto);
+        color: #fff;
+        border-radius: 16px;
+        padding: 1.15rem 1.15rem 1.2rem;
+        display: flex; flex-direction: column; gap: 0.4rem;
+      }
+      .ferramenta h3 { color: var(--amarelo); margin: 0; font-size: 1.2rem; }
+      .ferramenta p { color: #d8d8d2; margin: 0 0 0.7rem; flex: 1; }
+      .ferramenta .btn { align-self: flex-start; }
+
+      /* ---------- Loja ---------- */
+      .loja {
+        background: var(--amarelo);
+        color: var(--preto);
+        border-radius: 20px;
+        padding: 1.5rem 1.3rem;
+        margin: 2.6rem 0 0;
+      }
+      .loja h2 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+      .loja p { max-width: 38rem; }
+      .loja .btn.preto { margin-right: 0.4rem; }
+      .loja .info { margin-top: 1rem; font-size: 0.98rem; }
+      .loja .info p { margin-bottom: 0.3rem; }
+
+      footer {
+        text-align: center;
+        padding: 2.4rem 1.25rem 2rem;
+        color: var(--texto-suave);
+      }
+      footer .marca { color: var(--texto); font-size: 1.05rem; }
+      footer p { margin: 0.35rem 0 0; font-size: 0.92rem; }
+      footer a { display: inline-block; padding: 0.4rem 0.2rem; min-height: 2rem; }
+    </style>
+  </head>
+  <body>
+
+    <header class="hero">
+      <img class="logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBYRXhpZgAATU0AKgAAAAgAAgESAAMAAAABAAEAAIdpAAQAAAABAAAAJgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAACKqADAAQAAAABAAACKgAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/8AAEQgCKgIqAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMAAQEBAQEBAgEBAgMCAgIDBAMDAwMEBgQEBAQEBgcGBgYGBgYHBwcHBwcHBwgICAgICAkJCQkJCwsLCwsLCwsLC//bAEMBAgICAwMDBQMDBQsIBggLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLC//dAAQAI//aAAwDAQACEQMRAD8A/poooor/ACPP6MCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9D+miiiiv8AI8/owKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/0f6aKKKK/wAjz+jAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//S/poooor/ACPP6MCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9P+miiiiv8AI8/owKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/1P6aKKKK/wAjz+jAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//V/poooor/ACPP6MCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9b+miiiiv8AI8/owKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/1/6aKKKK/wAjz+jAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//Q/poooor/ACPP6MCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9H+miiiiv8AI8/owKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/0v6aKKKK/wAjz+jAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//T/poooor/ACPP6MCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKK/nn/AOCnP/BTj9rj4N/tt+Cv2Bv2MdO8LWviLxFo39tXOseLphDaYb7QVhRnlhjTCWzEsxdnZgigEc+9w5w5i87xbweD5U1GU5OT5YxjFXlJvsjjx2Op4Wn7Wre10lZXbb2R/QxRX8uP/DR//BwNjd/bfwOx/wBhW1/+Sq+vf+CT/wDwVo1X9rPTfHfwm/a/bw/4P+JXw31L7FfG1ukt7C/hZ5IxJB5srqWR42V/LkdGBR1wHwPocy8OcywuCq4+lWpV4U+Xn9lPnlFSdk2rJ2vZXV9+xxUM8oVKsaUoyi3e3MrJ213P3Roryz/hefwP/wCh10D/AMGdt/8AHKP+F5/A/wD6HXQP/Bnbf/HK+K+pYj/n3L7mer7an/MvvR6nRXln/C8/gf8A9DroH/gztv8A45XR+G/iF8PvGVxJaeD9e03V5Yl3OlldxXDKp7kRsxA9zUzwlaK5pQaXowVWDdlJfedhRRRXOaBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAH/1P6aKKKK/wAjz+jAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACvzj/br/4JU/sdf8FEb3Sdf/aF0e8XXNEhNraavpN19kvBbM28wOSrxyRhiWUOjFCzbCu5s/o5RXoZXm2My3ExxeArSp1Y7Si2mr6PVdGt11McRh6VeDp1oqUX0Z/CX/wWx/4Iofsw/sC/su6F+0F+zofEF46eI7bTdXi1S+juEFpcwzMrLsgjKHzI1TcSR844rtv2y/2A/wDggt+wvp/gS++M0/xPu/8AhYOmDV9N/si5trhRaEId8jSQRKM7x8qlm7kAEZ/ov/4LY/CX/hc3/BLn4v8AhuJN1xpmkLrkOMkhtImju2wB1JjidfxrI/4JP/ESz+Pf/BKP4TeOhpNv4k1XRfDb6VBb3oT97eaMZLNU8yUNs8wwKC5HfdyK/f8AAeJGcPhrB5njMVWn7LEVKVRQq+zlNTpqdNubjJLlalbTa6ufHVskwyx1ShTpxXNBSjeN0rNqVldb3R/PN+2T+wR/wQP/AGHLfwLdfF+5+KV0nxC0xdZ0z+zZoHK2ThCrzCa3hKMd4/djLrg7gOMt/bT/AGCv+CB37CGteD9C+NFx8Uribxrpkes2J02aCVUspW2rJKZbeLac5zGu51A5Ayuf31/Yg+PH/BSX9oW48cj9u79n3RPCQ0Cya58LsJApvLti2LVvPmuvvBV3XC7EXAypyMZH7IH7Qn/BT746aJ8RdS/bN/Z20Pw9qHhnTJbzwfCJRF/aOoYYrZs0891t3lEzOvloOOD20XGWdYZ2xWNnP6v/ABeXH0v3ntP4fs/cfwX9+3N52I/szC1F+7pJc/w3oy93l+Lm169P1Pwg/bW/YL/4IG/sF+LPC3g343XHxTmu/FumR6xaNp0sMkcdlK5RXlMtvFhshsxrudcfMBlc5GqfsUfA39lf/gth+z/+zx/wTb1TxA2uWUtp4g8X3eoXqzLBpspFzJbuEhiaIvp6O0iSLhxcRKME1++/7J37XX7YviL4U/Ev41f8FXfgzpHw10P4dWB1iwvoE817i3ijlluUWCWe6kMiCOPaysokZwoUkV8P/wDBvn8LPG/x/wDiB8Xv+Ct3xxg/4n/xS1a607Q1cl/IsI5Q9z5THrEHWK1i+VSq2zDo1d9PizM8JlmYYjM8TOp9XpypSvXjWo161dWpqKjFRtTg5SmuaWqV7NGX9nUKmIowoQUeeSl8DjKEYb3u/tOyTsvmf1BkgkkUlFFfy6ffhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAH//V/poooor/ACPP6MCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAOR+IHgzTfiR4B134da0gks/EGnXWmzqejRXcTROD9VY1/nw/sSfHT/AIK8/s5/sd/FK4/ZX8U6Vp3gP4I6tOdf065tbee/hnuJNsrxJLbuzRhkZmy4C7WOPX+rT/gu9+2p44/Yl/YG1LxT8Krp9P8AFfjHUrfw1pl9GPns/tMcs086HIw6wQuqN1V3Vh0r8JPhn8b9L/4IwahrP7J/wS+FWofHT4sa34Yg8T/F2+uruZtPtrZYGuZLdIEimUwwQ3LedcSgbjIN27cET+ifCvAYmlkOJn9Vp4n6xUg6dKoouLVB/vqkpTahBctVQjLV87Ss0fFcQVoSxkF7Rw5IvmlG9/f+FJLV6xu1ta+p4z4I/wCCtP8AwVO8aeEdO8WS/tO/C/Rm1CBZjY6kkEN5blv4JkXTnCuO4DEe9dT/AMPQv+Cpf/R2Hwh/76h/+Vldr+01+0B/wT88M/BD4JftI/s6/sheDfE+l/GhtQsP7PvVltbqw1rTp44JLQeQPLkV2lHksqruCk4XO0a37JXjz9jr4n/GD4peCf2qP2N/Bvw50j4MeGL/AMR+Kmi8+5v4DabBHbJCxVTLKXyMnHy4yCRX6PUoZX9Vnj3kMYwi53j7PB8ycJ+zlHl5uZtT9zbV27o8RVK/tFR+tNt215qltVdO+22p5g/xF/bn/wCCmE1r+yT+0B+2D8LrTwh4iuoBqNtp1xHFd3aROHWOJBZ2onbeqlYTOgYgE5xX9q/wC+B3gL9mn4LeGPgF8L7drbQPCWnw6dZrIQZGWIfNJIVChpJWLSSMANzsTjmv4YPCfiH/AIJ7/tv/ABE8H/Aj4o/stv8AAPSPjFNNp/w88daFd3LOb8zfZoDLC8cdvdxNcFYpSv8Aq2YDgHev7zf8G+H7S3xl8c/Cn4k/sY/tCXz6t4q+AGuroP255Gl3WMjzwxw+a+Hk8ia0nVGYDEJjXA218D4q5HiJ5R7TDQ9hRw7U50OSjGP7yXs/axlQlKM2pL2clL3oPok9fY4exkPrPLN88pqyneTei5uW0tUre8raM/oWooor+bT7gKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//W/poooor/ACPP6MCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAPyb/4LT/sN+I/29v2Fta+Gfw7gFz4w8PXcPiHQICwT7Rd2iuj24ZiFBmglkRNxC+YUyQOR/J38Tvjb+wZ+2lqVh46/bi8Y+M/2dfjtomkQ+F/GYs9InvLbXoLaMQFmijCzwTywgJNHMAnRSHAyf9CivJvHfwD+BPxS1VNc+JvgnQPEd9GgjS51TTLa8mVB0UPLGzAD0ziv1XgnxJ/sbCrBYmnNxhKUqc6c4xnDnSU4+/CpCUJ8sW4yjpJcyd7W+ezXI/rVT2tNpNpJqSbTts9GmmrvVPbQ/jL/AGRvg7p//BSb9pX4HfCX9k7wnrOgfsu/sz3UmonXtdXbea1qUtwl3cvK6fummvJ4o1WGPmCEu+UDLGv01/wUx+HnjD/gnf8A8FBPGH7cHibwffePv2f/AI86BJ4a8f2NiT5tp9ohSCYAgqInPlJNBI7BWZpI9yHa1f1uaB4e8P8AhPRbbw34VsLbS9Os0Edva2kSwQRIP4UjQBVHsBV+7tLTULSXT7+JJ7edSksUih0dG4KspyCD3BrqreLFWWaRrrDf7IoTpuk5tykpz9pObq2v7WVS1TnSVpJWRnHh2KoODn+8upc1tE0uVJR/lUdLdj/PR+E3xA/4JDfsgeN9D/aF+EHj3xx8dfE/hKY3PgDwHqmlyWNtp+qyt5kD3UxHlv5dwRLi0UFpQGCsa/pS/wCCC/7GXxo/Z6+DHjj9o/8Aads5tM+JHxw1ka7qdjcL5U9vbRtM8Ami6RTSSXM8zJgMiuiuAylV/Xrwp+zX+zl4D1+LxX4G+H/hrRdUhJMd5YaTa21whPUrJHErLn2Ne1UuM/FD+1sFUwOFp1P3vL7SdWcZzcYScowioQpwjHnfPJ8rlOVnJ6DyvIPq1VVqjXu3soppXas27ttu2i1slsFFFFfkJ9IFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAf/9f+miiiiv8AI8/owKr3F3aWgBu5Ui3dN7Bc49MkVYr+RL/g7Ou7uy+GPwUls5Xhb+1NaGUYqceTa+lfV8EcM/6w53hsn9r7P2rkua3Na0ZS2vG97W3R5+a4/wCp4WeJ5ebltpe27S317n9c0F1a3Sl7WVJQDglGDAH8Canr+MD/AINMvi1e3Gu/Gn4NareGbz7fSNctYpHJYGFp7edgD2PmQA/QV/aCu0MC5AHcnoBWnHfCc+Gs7r5POp7T2fK1K3LzKUVK9ru1r23exOUZisdhY4lRte+l72s7GfJqelwyGKa5hRlOCrOoIPuM1dVlZQykEEZBHIINf5Hv7Y/xf1n4t/tZfE74krfzyw6/4o1a8jzIf9TLcyGMcYBAj2r06Cv9Vf8AZoJP7N3w8J6nwxo//pJFX1fiN4WT4TwWBxVTFe0lXvePJy8rSi2r80r/ABW2Wx52S8QLMKtWmqfKodb3vq/JWPbKKKhubm3s7aS8vJFhhhUvJI7BVRVGSzE8AAckmvyVI+jJqK+T7T9vT9hy/wDFa+A7H4yeCJtbeY262Ca/ZNcGUdUEYm3bvbrX1erK6h0IKsMgjkEGurFYHE4blWIpShfVcyauvK+5nCrCd+SSfoxaKKy9b1zRPDWlTa74kvYNOsbYBprm6lWGGMEgAs7kKoyQOT1rmjFyaSWpo3bVmpRXE+GfiZ8NvGqXUngzxFpesLZKHuTY3kNyIVOcNJ5bnYDg8tgcH0rK+G3xo+Dvxmh1G5+EHivR/FUej3Jsr99IvYb1ba5AyYpTC7hHwc7TzitnhayUpOm7RtfR6X2v2v0vuQqkHZJrXY9LooqG5ubaztpLy8kWGGFS8kkjBURVGSWJwAAOSTWCRZNRXyXbft9fsLXviceCbT4zeB5dYaU24sk8QWJnMo6psE2d3t1r6xjkjmjWaFg6OAyspyCDyCCOoNdWKwOJw3L9YpShfbmTV/S6VzOnWhO/JJP0dx9FFFcpoFFea/EH40fBz4SrE3xV8W6N4ZE4zH/at/BZlx0yoldc/hW/4N8eeBviNo48Q/D3WrDXtPJ2i5065juoc4zjfEzLnB6Zrd4asqarOD5H1s7ffsQqkeblvr2OrooorAsKhuLm2s7d7u8kWKKMFndyFVQO5JwAKqaxrOj+HtKuNd8QXcNhY2qGSe4uZFiijQdWZ2IVQPUkV+Z//BQ/4v8Awi+MP/BMv4+3/wAJ/FOkeKbey8HavHcSaTew3qxSeQ2FcxO208cZx0r1MpyupjcTRopNQnOMHK11HmaWvTrtdXOfEYiNKEpdUm7d7K5+lem6/oOtO8ej31vdtGMsIJVkKg9ztJxWtX8Q3/BpSP8Ai7vxoP8A1BtI/wDR81f2817/AIgcJLhrO62Tqt7XkUXzcvLfmipbXla17bnHk+YvHYWOJceW99L32dvIKKK8W+Ln7SX7O/7P6W0nx28eeHvBYvTi3/tzU7ewM3X7gndC3Q9PSvkqGHq15qlQg5SeySbf3I9Kc4wXNJ2Xme00V5n8LvjT8HfjhoTeJ/gt4s0fxdpqHa11o19DfQqTngvC7gHg9fSvTKmtRqUpunVi4yW6as16phGUZLmi7oKKKKzKCiiigCrPf2Fqwjup44mIyA7hTj8SKmimhuIxNbusiHoykEce4zX8G3/B1bqF/Y/tq+ARZTyQ58GR52MVz/plz6Gv1o/4NY/ipe+Mf2EfFnw61W5M83hXxhctCrNkx2uoW8EqjHXmdZ2z3JPpX61mnhZPCcHUOLY4rmU+W9PktyqTcb83M76pfZW/kfO0M/VTM55c6drX1vvZX2t+p/TLVAarpRfyxdQ7s4x5i5z+def/ABu+IFn8Jvgv4v8AilqDKkHhvRb/AFNyxwMWkDy8njGduK/ycv2bPEGu6r+058P5NTvZ7gz+KdJeQySM29jeRMScnkk8/Wjw28LZ8WYbG4p4n2MaHL9jn5m1JtfFG1uVd9/IM8z9ZfUpU/Z8znfra23k+5/ruUVLP/rn/wB41FX5KfRBRXm+ofGX4O6Trr+FtW8W6Ja6pHKsDWc2oW8dwsrY2oY2cOGORhcZORXfX9/Y6VYz6nqk8drbWyNLNNMwSONEGWZmYgKoAySTgCtZ0akbc0Wr7ab+nclTi72exaorhPC3xT+F/jq/k0vwP4l0nWrqKMzPDYXsNzIsYIUuVjdiFBYDJGMkDvXd1NSlOm+WpFp+egRkpK8XcKKK8A+LH7WH7LfwG1SLQ/jh8SPC/g++nXdHba1q1rYzMuAchJpFbGCOcd60w2FrYifssPBzl2im39yFOpGC5puy8z3+iuI+HnxN+G/xd8MQ+NvhR4g03xNo1x/qr7SrqO8tn4zxJEzKeCO9dvWdSnOnJwqRakt09GvVFRkpK6egqqWYKvU8V+efwq/4Kt/8E+fjd8aLP9nj4WfEm11fxpf3NxZwaYtjfxO89qrvKm+W2SMbVjc5LgHHGeK/Q6Nirqw5IINfzhfsj/8ABGT9iv8AZ+/bg0b9qf4dfGmTxF4r0/UtQvodFN1p7rNLewzxyJsiYy/IsrHjkbee9fWcNYDI8RhcdPNqtSFWEL0VBXUp2lpP3ZWjdR1vHRvXt5uPrYuFSisPGLi3713qlptqtd+5/R1RRRXyB6YUVxPxC+Jnw4+Enhibxt8VvEGm+GdGtv8AW32q3UdnbpxnmSVlUcAnrXl3wq/a7/ZR+Outv4a+CfxN8K+LtSjXe1po2sWt7OF5OfLhkZscHnHauungMTUoyxEKUnTW8lFuK9XayM3WpqSg5K/a+p9D0UUVyGgUUoBJwK8Q179pn9m3wt4l/wCEN8T/ABC8Nabq+7Z9hutWtYbgNnGPLaQMDnjGK2o4arWbVGDk12Tf5EznGOsnY9uoqC1urW+tYr6xlSeCZQ8ckbBkdWGQykZBBHQip6xatoygrCsfFPhfVLlbLTNTtLmZslY4p0dzgZOAGJ4HNXNY/wCQPd/9cJP/AEE1/nOf8G5MUaf8FbPDiIoATS9f2gDgf6JKOK/Q+EOBY55lObZm8RyfU6any8vNz3U3a/MuX4N7S32018XM83eExGHoKF/aO172tt5a7n+jpRRRX54e0FFFFAH/0P6aKKKK/wAjz+jAr+Qr/g7X/wCSW/BT/sK61/6Jtq/r1r+Qr/g7X/5Jb8FP+wrrX/om2r9V8Ef+S2y71n/6amfP8Vf8iqv8v/Skfmj/AMG+2oT/ALNP/BXmy+EGuzFpPGPhe80xHHyo3n2kOsRZz2K24C+pIx1r+6f9qv4mQfBj9mH4i/Fu4YIPDXhrVdSBIJG+3tpHXgerAV/BYt837N//AAVC/Y8+P9khgi8a+E/hxqd47ncDFdW8ej3RHOAfJhbAz1we9f1m/wDBez4mt8Lf+CVfxTuLeTZca3DZaJFhtpb7ddxJIB65h8zI9M1+g+KuV/2vxXkddK/1uNKEv8carhP7k19x4vD+I+rZfi4f8+3Jr0cbo/zTr3wPqdh8OtM+JM5H2PVtSvtMgA6+bp8VrLLn8LuPH41/rjfsz/8AJtvw7/7FfR//AEkir/M2/an+Hn/Cvv8Agnj+zDPcQ+TdeJ28Za9JkAMyTXlraxHI6gx2qkZ9a/0yf2Z/+Tbfh3/2K+j/APpJFXtfSLzD67luW1l0rYmP/gufJ/7acvBVH2WIrR/uwf3q/wCp7bX8ZP8AwdM/tu+PdC8Q+E/2FvAWoz6dpN7pg8ReJBbuU+2iaWSG0tpCpBMaeVJK8bDazNGx5UY/s2r/ADk/+Dlu9luv+CpOtQydLfw/o0a/Qwlv5sa/Pfo+5VQxvF1OWIipKlCdRJ6rmVop/LmuuzSe6Pa4xxE6WXSUHbmaT9NX+h7T8YP+Dcfxv8I/+CdF5+2Hf+Pln8Y6RoEXifUfDbWIS2hs/KWae3F0JmLTwRlm3+XsdlKAAEOf1g/4NcP2wfHvxg+BHjT9l74iX8+pj4cSWNzoc1w+94tNvxIhtVJO7y4JIcxg5CrJtGFVQP3L/wCCidhaxf8ABO340WCxjyE8Ba2ioR8u1bGQAYr+SL/g05vJ0/as+KNgrHypfCMUjDsWS9hAP4Bj+dfZviTHcX8AZ3is5kp1KFWE6b5YrkTcfdVktLOSu7uzd2zy/qNLLc4wsMNopxalq9d9fyZ/drX5if8ABaAA/wDBLL42AjP/ABT/AP7cQ1+ndfmL/wAFn/8AlFn8bP8AsX//AGvFX4Fwd/yP8u/6/wBL/wBORPsMz/3Ot/hl+TP4U/8AglT+zf8Atmftp6f8Qv2Q/wBl3UYfDfhvxWdJuvG+u3MjRwwabYtciK2by1Mkn2h5mYQrjzTEAxWMOw/uO/4JNf8ABMcf8Ev/AIR+Jfhm/jY+N5fE2qR6pJcDTv7OWBkhWLy1T7RcFxxneSv+7X4Ef8Gj3/IzfHn/AK9PDn/od/X9p9fsvj1xlmP9uY3h6k4xw16cpJRV5y9nCSlKTTldaRVmlyxSaZ8xwhllH6rSxsrup7yWrsldqyW2u/qwr+Lv/g6a/ba8eaV4t8JfsMeBNRudO0ebTF8ReIxbuY1vmuJZIbW2kKkFo4hC8rRnKM0kbHLIMf2iV/nFf8HKup3N/wD8FUPENpOxKWWhaJDGD2U2wkIH/AnJ/GvF+j5lVDG8XQlXipeypzqK+3MuWKfqua67NJ7o6uMsROllzUHbmaXy1f6HoXxm/wCDcv45/CH9geX9smXxxY32uaZoaeI9X8LfYmi+y2PledMEvTMwlmhiO50MCKdrBXYhd37E/wDBrT+1z49+LPwJ8c/sv/EC+m1KL4dT2N3oc1w+94dO1ESo1qpIyI4JYd0YJOBKVGFVQP3b/b48Ma94s/4J7fGHwf4O0+41LU9R8A63aWVlZRNNPPNJYSrHFFGgLO7MQqqoJJOAM1/M/wD8Gw/7Of7SfwI+PvxRuPjV4C8ReELDUvDtosE2taZc2EU00d0DtRpo0DMFZjgEkDmvrcTxliOLOA84qZ5UhKtSqQlS0jGUVzR0ila9ouUb2bs3ds86GWQy7N8MsJFqMotS3a2e/wA7M/svr5L/AG8P2jJv2SP2OfiN+0ZYrFJf+FtFnuNPSfmJ7+TEVqrjIypndNwBBIyBX1pX58f8FUP2VviP+2z+wf45/Zj+Elzp9n4g8StpZtZtUlkhtFFlqFtdPveKOVxlIWC4Q5bAOByP584cp4Spm2Dhj5JUHUpqo3socy5m/Llvc+yxrqLD1HRV58rt620/E/hT/wCCdH/BOb47f8Ft/jT8Q/iL8SviQ+kyaKttd6zr+o2z6reXN5qDSCCJIfOt127YJMnzVWJVRVQggDQ+D2rfHb/ghv8A8FaLf4V3/iD7bp2m6vp+n66bXfHZ6voeoBHDvC38aRTb0B3eXMpCsw5b+tH/AIIbf8Ezvjp/wTU+GvxA8MfHq/0K/vvFGpWd5by6JcTXEaw2sToRIZoICpBckYBGD1Ffybf8HEPjXwn4q/4KneKde8BaraapFbabo8Mk9jOk6JcwWyBkLIWAdCAGXOQeDzX9lcP8ZPijizMuG6coVcp9haEYxjyqypq6klfeUkk3ZWVkmrn5ljMs+oZfQxsk44jnu2277vp8l+p/pOuu1yvocU2sTwzcNd+GtNupDlpLWByT6lAa26/h2UbNpn6sndXP4KP+Dm79sn4jfEr9ra0/Yp8J6jMvhbwZZWU17ptsW/0zWb9ROGlVTiTy4XhWFSuVZnIzu45T9qD/AIIW/tW/8E2v2Odb/ay8H/E+31C/Oj/2V410CxtHgjj0zV9tvcxJO0si3kaSSJu3wQ42+auGRa8D/wCCh0x13/g4Q1aPVB5yv8QvDduytyDGgsowp9toA+lf2+/8FY7O3v8A/gmt8dYLtd6jwdqsgB/vRxF1P4MAa/r/AB/EuK4WwPCmUZbGKo4iMJVk4xftOd0+Zap21lJ3Wt7a2Vj83o4GGPrZhia7fNBtRd2rWvb8kfzD/wDBpT/yVz40f9gbSP8A0fNX9vNfxDf8GlP/ACVz40f9gbSP/R81f281+R+Pn/JbYz0pf+m4H0fCH/Irpesv/SmeI/tLfGvSf2bv2efG/wAftci+0W3g7RL3VjDnb5zWsTOkYPq7gKPrX+eD+wD+xD8bf+C6H7V/jzx38ZPHkul/YYl1bXdalgN9M0t3KVgtbeFpY1RMLIE+YJFHHgKeFr+1T/guDfTaf/wSm+M0sBw0mlW0R+kl5bqf0zX4b/8ABpBZ239j/Ha/2DzvN8PR7u+3F8cfnX03hvi6mR8CZ1xJgLRxanClGbSbir072umv+Xje1m0r3scGeU44vNsLga2tOzk13ev+R+LXxY8CfHn/AIIGf8FMdNsvBfiiXV49IWx1OO7t0NpHreh3bfvre4t98igMY5ImVnYK6CRCCFYf6WOh63pviXQ7LxJosgls9Rt4rqBx0aKZQ6H8VINfwL/8HWSqP+ChXgpgMFvhzp5Puf7T1QV/bB+xNqlxrf7Gnwl1i7YtLdeDdDkcnkktZxHmp8YKks04b4f4hxSX1mrCUakkkua1mm7ab8z00XM7JIfDSVDHYzBU/gi00u2//A+4+nKKKK/nc+0CiiigD+D3/g6Y0ttc/by+GeiocNeeFLaAH3kvrhf617J/wa2eILz4T/tWfHr9lXxE23VDYW93IgGV8zw/eSWcuD2O69HHcfSvGf8Ag6bvP7O/bw+GmoZ2+R4Tt5M9Mbb64NehfslTf8Muf8HQHi34ewjyrLxzqOtJLvONqa7Y/wBswhQBjBm8pVHGAfav7PhD654Y0sr35sHVrL/uBVhL/wBuR+YSfs8+liO1SMf/AAOLX6H9F3/Bbn4mp8Kv+CWXxh1ssVk1PSE0VMDOTqs8dqR+KSN9Otf5y/wJ8EX/AIS+P3wW1m9Py+JNV0vUoVIwVjXVZLX9Tbkj2Nf2s/8AB058Tm8KfsFeGPhxbuBL4s8W2wkTOC0FhBNKxA7gSGLP1FfzQftJfDr/AIVJ+1t+yj8O5IvJnsfBvgKe4Q8kT6hdPey/+P3B/lUeBUfqfC7j9rEzry/7cp01H/0ofFj9rj79IKC+cpX/ACP9Mef/AF7/AO8aiqWf/Xv/ALxqKv4zR+nI/wA3r9vcD/iIS1QY4/4WT4e/9Ds6/vi/bqVW/Ys+MCsMg+DddBB/685a/ge/b3/5WEtU/wCyk+Hv/Q7Ov74v26f+TLvjB/2Juu/+kctf0r4p/Bwl/wBeaf8A7iPh+H98x/xy/wDbj+LP/g1IRT+3v47cgbh8PbwA98HU9N/wr++6v4E/+DUj/k/Xx5/2T68/9OWm1/fZXzf0hv8Aksav/Xun+R2cF/8AItX+Jn58/wDBVL9qfxD+xj+wN8Rf2gPBhC69p1lFZ6U5UN5V7qMyWsUu1uG8lpfNwcg7MYPQ/wANv/BLv/gkL8Vf+Cu7eOfjN44+I0nhmx0i9jguNXvbV9avtS1K5UyyBg9zA3yIVaSV5CWLqFDfMV/s5/4LgfBHxJ8ff+CX/wAUvB/g6F7nU9Os7bXIYY1LvIulXEd1MqqOWYwxybQOScV+An/Bqr+154F8L6x47/Yu8X3cNjqviS5i8Q+HxI203k0EJjvIFycGRYkjlRRyUWU9Fr6Tw4x+Lyrw9zbNsissdCrHmlyqUo0koa2aasrzeqaS5n0uuLO6NPEZzh8Pi/4Ti7K9k5a/8D8D4P8A+CaXjf4yf8Env+CySfsl+M9X8zSNV19PB2vwxM4tL1LwhbG7WMnhw8kUsbEFlR3T+Jq/0SyCDg1/Fr+3v/wSz/b7+KP/AAWZn/az+D/w8n1DwSvibw1qaasmoWEYZNPjsxNIIpLlZ/kaJhgxgnbwCME/2luQXJHTNfL+M+Z4DNXlOb0KtOeIq4ePtuSUXaaSfvKL92XvNWetopdDv4YoVsOsRhpxahGb5bp7a7X3Wn4j4P8AXp/vCv8ANj/4JCgD/gu34OA6DxP4k/8ASO/r/Scg/wBen+8K/wA2T/gkN/ync8Hf9jP4k/8ASO/r1vBb/kRcU/8AYK//AEisc3FH+94D/r4vzif6S1OUbmC+tNqteOY7KaReqxuR+ANfz6lfQ+zP84L9sjxt8b/+Cz3/AAV8k+AHhjWjBpTa/eeG/DENyzNZabpmn7zcXKxqAS0qW73Mn8bnCbtqoF43/gqJ/wAEjvjF/wAEjte8FfE3w146/wCEn0bWLhhYa7Y276PfWGq2mJQpiWeYoduHhmjmJJV8qhVS/Q/8G+N2fEv/AAWJ8B+IdR+eeaLxHdbj18yXTLzJ/Jj+df0n/wDBzX8EfjD8cv2SfAGgfBbwlrHi/UbPxeJ5rfRrGa/mih+xXCl2WFHZU3FRuIAyQOpFf3PmXFGI4c4vybhLCyhDL/YRU4uMbNv2iu5PVfAnurtvmvc/JqGAhjsuxWYTTdbmdnd+Ttb5/lY/V7/gmb+03qn7YX7Cfw2/aB8RyJLrOsaWIdVdBhX1Cyd7a4cDoN8kTPgcDdjtX3VX44/8EEfh38SPhR/wTC8D+A/ivoOo+Gtasr7WvN0/VbWSzuo1kv5nQtFKquAwbcpIwQQRxX7HV/HfGOEw+Fz7H4fCW9lGtUUbarlU3y28rWsfpeWVJzwlGdT4nGN/W2p/Nj/wcr/txfEv9l/9mfwt8GPg3rE2ha18S7y6jvb21do7lNKsETzkikUhkMsk0asynOwMv8Vfgn+yZ/wbtfGD9qn9hq3/AGwLLx9ZaFqes2N5qOieHZ9PeYXUNs0ix+ddiZfJMxjJTbBKArKSeSB/Qf8A8F0P+CTn7Tv/AAUt8XfDnWPgLqvh3T7PwhZajBdLrl1Pbs0t5JCwMYhtpwRti5JI7V+tf7Jfw7g/Y3/Yk+H3wq+OGraTpp8DeHLLTdWvzciPThLBGFlYTTiL5C2SCyqT6Cv2TKuP4cNcFZfQ4crQWPqVZSrJRUptXnyppp7rkStqulmz5jEZO8dmlaeNi/YxilHVpXsrta97n8n3/BrP+2Z8QrT4x+JP2IvFepTXvhfUdJm13RLedy62N7aSJ56Qgg7UuI5DI65Ch4twAZ2J/uBr/Nu/4Nwb64s/+CrXgyGA4W50zWYn91+xyNj81Ff6SNeX9IfLKGE4tlOhFR9rThOVusryi36vlV+71erOngyvOplyU3flk0vTR/qZ2sf8ge7/AOuEn/oJr/Of/wCDcv8A5S3eHv8AsF6//wCkktf6MGsf8ge7/wCuEn/oJr/Of/4Ny/8AlLd4e/7Bev8A/pJLXd4R/wDJKcV/9eI/+kVjHiT/AH/L/wDE/wA4n+jjRRRX8+n2QUUUUAf/0f6aKKKK/wAjz+jAr+Qr/g7X/wCSW/BT/sK61/6Jtq/r1r+Qr/g7X/5Jb8FP+wrrX/om2r9V8Ef+S2y71n/6amfP8Vf8iqv8v/Skfml/wV++HWqWP/BOz9h74/6LmBoPBMWjTXEbbJI5Y7e1uLXaRhs/645zwQMda/U//g5d/aP0vx5/wTm+C7eHbpHt/ibqln4ji8rlJbSHTzKCp/u7ryIiuK/4KO/ChPiB/wAG0nwV8bKCJPAuneEdX3KAf3dzAdPZWJ5ClrtTx/Eq1+Pn7QnxZt/23vBn7Bv7MkRaZ7bQ4NBuo/MyUafWG0gK20/L+5sEcdxG6mv3zhzCwzOWVZhV1jgMXjYzfZWnWjf0ajY+Oxs3Q+sUY71qdJr8Iv8AU9I/4LsfDOT4JfBj9kX4OzoEm0H4aRpcADaPtMpiaY4OSCZNxIz1Nf3rfsz/APJtvw7/AOxX0f8A9JIq/jV/4OzIYrb4/wDwftoBhI/DV6ij2W6wK/sq/Zn/AOTbfh3/ANivo/8A6SRV+V+JGKniuCOH8VU+KcsRJ+sql3+LPfyKmqea4ymtkoL7ke21/nD/APByl/ylO8Rf9gLRf/ScV/o8V/nHf8HLFvLB/wAFS9dkkGBLoGjOvuPI2/zBq/o2v/jLJ/8AXif/AKVArjf/AJFy/wAS/Jn6Y61/wQt/4LdeMvDl14c8T/tQw6lpWqW7QXVnd+KPEE0E8Ey4aOSN7Yq6MpwysCCODX31/wAEU/8AgjP+0R/wTS+OXi/4nfGPxL4b1yx8Q6ANKgj0WW6kmSYXMU25xPbQrs2oRkMTnHGOa/Z/9sX4h+MPhP8AsV/Ev4p/Du9/s7XvDvg7VNS027Ecc3kXVtaPJFJslV432sAdroynHII4r+fH/g3o/wCClH7bv7dPxs+Ifhb9qXxp/wAJRpWgaFb3dnCNM0+xEVxLcKhbfZ20DNlMjaxI74zQ+J+Lc/4UzTFKdCGDp8sasVTUJyu1bl5YWett5In6hl2DzDD07TdSV3F3ul63f6H9WtfmL/wWf/5RZ/Gz/sX/AP2vFX6dV+Yv/BZ//lFn8bP+xf8A/a8VfkfB3/I/y7/r/S/9ORPpMz/3Ot/hl+TP56v+DR7/AJGb48/9enhz/wBDv6/tPr+LD/g0e/5Gb48/9enhz/0O/r+0+vu/Hj/kuMf6Uv8A0zTPJ4R/5FVL/t7/ANKYV/m8f8HI/wDyla8Xf9gfQ/8A0ijr/SHr/OD/AODlCyntf+CqniaeYYW50TRJEPqotET+amvovo1v/jK6n/Xif/pdM4eOP+RfH/GvyZ/o46f/AMg+3/65J/6CKuFiepzXyP8AtvePfF3wr/YU+K/xN+H98+ma74e8EaxqOnXkYVnt7q2spJIpFDAqSrqCMgjjpX87P/BuX+3x+2X+2P8AHT4jaD+0r46vvFul6H4ft7i0huo4USG4luVXcPKjQ5KBhyTxmvzPK+CMXmGR47P6VSCpYZpSTvzPmaty2TXXq0e9iM1p0cXSwcovmns9Ladz+t2vAf2pv2j/AIefsifs9+K/2kPinI66J4UsWu5Y4iBLcSkhIYItxC+ZPKyRJkgbmGSBmvfq/Ar/AIOV7qe3/wCCWeuQwsVWfxDoyOB3USs2D+Kg/hXm8H5RSzTPMDl1dtQq1IRlbezkk7edtjbMsTLD4SrXhvGLa9bH4b/DL4nf8FTv+DiT4sa/4P0jxYPhb8HdFZf7Uh00yJY28U5fybeQIyTajcugJZZHSEbC5EWUVvyD/wCCtP7GPw6/YG/bFvv2bfhhqF/qum6ZpGmXLXepMhnlnuoBJK2I1RVXcflUA4HBJPNf1Y/8Go1vAv7D/wAQbtVAlfxzKjN3KrYWZA/Asfzr8Df+DlL/AJSp+Jf+wHon/pKtf2HwXntSlx/i+GMDTjRwOHpS5acIpXkvZ+/N/FKWr1b287t/muaYRSyinj6snKrOSu2+mui6JH+iv4O/5FDSf+vK3/8ARa10dc54O/5FDSf+vK3/APRa10dfw7W+OXqz9Xjsj/N7/b3/AOVhLVP+yk+Hv/Q7Ov7jf+Cq/wDyjc+O3/Yl6x/6Iav4df2+42i/4OFNTVxgn4j+HT+BayIr+4n/AIKsMF/4Jt/HYscf8UXrA/OBq/prxG/i8G/9eqP50j4XJPhzP/FL/wBuP5fv+DSn/krnxo/7A2kf+j5q/t5r+Ib/AINKf+SufGj/ALA2kf8Ao+av7ea+F8fP+S2xnpS/9NwPV4Q/5FdL1l/6Uz8mv+C5/wDyii+MX/YPs/8A0tt6/E3/AINIP+Rb+O3/AF8eHv8A0G+r9uP+C5MElx/wSj+MgiGSmmWjn6C9t81+In/BpBIn/CPfHaLI3ef4eOO+Nt9Xu8N/8mlzn/sIh/6VQOTG/wDJRYb/AAP8pnw9/wAHWf8AykJ8E/8AZOdP/wDTpqtf2mfsG/8AJjvwb/7EnQf/AEiir+LP/g6z/wCUhPgn/snOn/8Ap01Wv7Vv2G7OfT/2KfhBY3IKyQ+C9CRgeuRZRVr4jP8A419w2vKX5EZH/wAjjHfL8z6looor+eT7QKKKKAP4Jv8Ag63/AOT1fAH/AGJkf/pZc16Z/wAFdWuv2a/+C1X7O37UFops7DV7HwlqV3dfKiytY3ZtruNm5/5dVjViRwrgDpx5n/wdb/8AJ6vgD/sTI/8A0sua+wP+Dpf4UDUP2b/gJ8coBtOkz3WhTEL98ahaw3EWT22fZJcDvuPpX9n8L4iCwfCODq/BiKOLpS9JRi197ikfmGYQbq5jUjvCVOS+Tf6Mxv8Ag6C1K/8Ai1+07+z3+yjoMsjXGoC4m8mPBzLrF3DZwED+9+5cD1zXxn/wWo0m08O/8Fwfh/4a04BbbTIfBVpCAMARxSoqgDsMDpXpt78StM/4KI/8F/fgFr8AF/YWGgeE9UlYoSAbXSxrj78D5SJpSvoGwOtcJ/wXDOf+C7/g8n+/4P8A/RyVtwdQnl2IyjI6itKngMRVkvOtUi9f/AWRmU1XjicWtpVYRX/bq/4J/fjP/r3/AN41FUs/+vf/AHjUVfxUj9SR/m9/t7/8rCWqf9lJ8Pf+h2df3xft0/8AJl3xg/7E3Xf/AEjlr+B39vf/AJWEtU/7KT4e/wDQ7Ov74v26f+TLvjB/2Juu/wDpHLX9K+KfwcJf9eaf/uI+H4f3zH/HL/24/i1/4NSP+T9fHn/ZPrz/ANOWm1/fZX8Cf/BqR/yfr48/7J9ef+nLTa/vsr5v6Q3/ACWNX/r3T/I7OC/+Rav8TEZUdSkgDKwwQRkEHsRX8Cf/AAWc/wCCPXxH/YP+J0v7cP7F6XVr4AW/TUnTS2aO68K33mBlZCmGW18zBhlXHknEbY+Rn/rm/wCCqH7VnxG/Yj/YR8b/ALTnwmtdPvfEHhttMFrDqsUk1o322/t7V96RSQucRysVxIMMATkcH4v/AOCKv/BQ/wCLn/BU/wCB/wAR9R/ac0Pw6sek38OkGy0u0ljtbmzvbdjKk8dxPcbw/KkZAK5BBrg8OMbn3DmBrcW4OMZ4GM1SrQb+O/Lpa2651yy6XaaabT3zulhMbVjl1VtVWuaLS236/LVHHf8ABD3/AILGx/8ABQPwfN8Dvjs8Fp8WvDVqJnljAih1yyTCm6jQYCTxkgXEajaciRAFLJH/AEEV/mbftMeBZv8Agjv/AMFjd/wjuJbfR/BPiCx1rSt7l3/se/RZXtXc7mYeRLJbOxyzKCTya/0w7a6t762jvbQ5imRZEJGCVYZH6Gjxh4Ty/LcXhM3yZWweNh7SEduV6OSS6K0otLo24rRIXDWY1q9OphsVrUpPlb79n+D/ADLcH+vT/eFf5sn/AASG/wCU7ng7/sZ/En/pHf1/pNwf69P94V/myf8ABIb/AJTueDv+xn8Sf+kd/X0Pgt/yIuKf+wV/+kVjj4o/3vAf9fF+cT/SWqpqH/IPuP8Ark//AKCat1VvlLWM6r1MTj9DX8+x3R9kz/Nl/wCDc7/lLV8Pf+vHXv8A013Vf6UoJHQ4r/Nl/wCDeGzl0n/gr54D0u7+WWC28QwsDwdyaZdAj9DX9R//AAcU/tb/ALRX7H37Lngfxx+zX4qufCer6p4qFjc3FqkTtLbfZJ5ChEqOMb1U5AzxX9Q+N+QVs849wOV4WSjOrQgk5X5fjrPWyb6dEfAcKYuOEymtiKibUZO9t9on9BZJPXmkr8m/+CI3x4+Mn7S3/BOXwd8Zfj1rs/iTxLqt5qyz39wqK8kdveywxjEaouFVABgdq/WSv5xzvKqmV5jiMtrSTnRnKDavZuLabV0na60ukfb4TERr0YV4qykk1fz1Pxx/4LI/8FVdO/4JmfBjTJvCWnQa38QvGLTw6FZ3W77LBHbgebd3AUhmSMuirGGUuzfeADGvwz/ZF/4Jg/tr/wDBZ+z0n9r7/gpZ8TtXtPAWqyfatD0O1YJcXUG5l8yC32i1sYGHEcgikllXJwFKu3gP/B1vqF9N+2n4A02Zj9nt/BkbRL2BkvLncfxwK/sz/YNsbPTf2KfgzY6fGsMMfgnw9tRRgDNjCT+pr9zq1VwfwRluaZRCMcdjHLmrOKlOMVf3abd+W6sm15vezXyai8yzWvh8S26VJK0b2Tfd9z+Af/g3L/5Sv+BP+vDWf/SGav8ASdr/ADYv+DcwA/8ABV/wJn/nw1n/ANIZq/0nan6S3/JVUf8ArxD/ANLqFcDf8i+X+N/kjO1j/kD3f/XCT/0E1/nP/wDBuX/ylu8Pf9gvX/8A0klr/Rg1j/kD3f8A1wk/9BNf5z//AAbl/wDKW7w9/wBgvX//AEklqPCP/klOK/8ArxH/ANIrBxJ/v+X/AOJ/nE/0caKKK/n0+yCiiigD/9L+miiiiv8AI8/owK/kK/4O1/8AklvwU/7Cutf+ibav69a+RP2s/wBg79k79ufS9E0X9qnwkPFdt4dlnn05DfXtj5MlwFWQ5s54C24IvDlgMcY5r7Xw74kw2QcRYTN8ZGUqdJybUEnLWEoqybit2t2tDys6wVTGYKph6TSlK1r7aNPz7H5uaV8K3+NP/BufY/Dq3tTe3V18HILm0gA3NJd2Nit1bqoP8RliTb74r+QL/ggt8Nb74sf8FUfhVaTK01n4bmvNZmyciKOxt5pY8A9vtBTIH94nrX+kp8PPhH8OvhT8KdJ+B/gLTFsfCuh6dHpFlYNLJOsdlEnlrEZJXeRwE43O7Me5Jr4+/Zf/AOCVP7Af7GPxJk+L/wCzT8Pk8N+I5LKXTzeHU9RvSLadkZ1CXd1PGCxRfmChgMgHBIP3/DnithMtyrPsBKnNyxcqkqTSjaLqKUW5++rWTj8KlqmePjuHqlfEYSsmrU0lLfWzT009d7H8uX/B2f8A8nB/CH/sW77/ANKq/so/Zn/5Nt+Hf/Yr6P8A+kkVeFftY/8ABNz9in9uXxBpHin9qfwSPFV/oNtJaWMp1G/sfKhkbey7bO5gVstzlgT74r7H8NeHdF8H+G9O8I+G4Ps2naVaw2VpDuZ/Lgt0Eca7nLMdqqBliSe5Jr5PiTjDBZhwvlGSUYTVXC+0520uV88rrlak2/O8Y+Vz0MBllWjmGJxU2uWpa3fTvp+pt1/CF/wdWfs8+JPDP7UXgj9pq1t5H0LxXoK6NNOqEpHqGmSSNtd/uqZIJkManBby3IyFOP7va8u+MvwS+Ef7Q/w9vvhR8cPDtj4p8OakB9osNQiEsRZeVdf4kkU8pIhV1PKkGuHw44zfC+e0s1dNzgk4zitG4yWtr6XTs13ta6vc3zvLPr+Elh07PRp+a/qx/Jd+07/wcPfsu/Gj/gl/rfwe0Cx1eP4o+LfC48OXmmTW2LW1muIhb3U4ug214wm94sDeSVDKvzY6T/g06+BPijRPAnxX/aN1m2eDS9fuNP0PTJHQr5zWPmy3LIx+8gM0SkjjcCM5BA/UG1/4N1v+CTNrrKat/wAK+vZI0k3/AGV9b1AwHBztP+kByv8AwPJ9a/Y34f8Aw98C/CjwVpvw4+GWkWmgaBo8It7LT7CJYLeCMc7URQAMkkk9SSSeSa+64k494ZocO4rIOFcPVisTUU6kqvL7qTTUY2lLS8UtdlfVt6eRgcox88bTxeYTi/ZqyUb69Lu6Xf8A4Y7CvzF/4LP/APKLP42f9i//AO14q/TqvMvjN8G/ht+0H8Ldb+Cvxh0z+2fDHiK3+y6jZGaW386HcG2+ZA8cq/MoOUdTx1r8hyDH08DmeExtVNwp1ITaW9oyUna7SvZaXa9T6TGUZVcPUpR3kmvvR/H7/wAGj3/IzfHn/r08Of8Aod/X9p9fF37JP/BPH9jn9hW5168/ZT8GjwpL4mS2j1NhqF9feetoZDEMXlxOE2mV/ubc55zgV9o19L4l8UYXiLiPE5vgoyjSqcllNJS92nGLuouS3i7avT7jhyLAVMFgoYaq05K+22rb8u4V/CJ/wdXfs9+K/Dn7UXgf9pq3tpH8PeKdATRZLhVLJFqWmyyuUdgNq+ZBNGYwTl/LkI4U4/u7rzH4xfBb4TftCfDy/wDhP8bvD1j4o8OamFFzYahEJYmKHKsO6Oh5R0Kup5Ug0vDnjN8L55SzV0+eCTjOK0bjJa2807Nd7Wur3HneWfX8JLDp2ejT80fyKftT/wDBxV+zl8af+CZWrfBPw5pOtj4oeMfDI8OalazQotlayXEXkXc/2jefMjZN5iCpvJZQwT5sd/8A8GnXwJ8U6F8Pvix+0brVs8Gl+IbnTtD0uR0K+ebATS3TKSAGRWmiQFSRuDDqtfqHpn/Bu5/wSa0zX49dHw7u7hIpBItpPrWoPb8HIUjzwzL7Fjkdc1+xvgfwN4L+GXhDTvh/8OtJtNC0LSIVt7LT7CFbe2t4l6KkaAKo78Dk8nmvuuJePuGaHDuK4f4Vw1WKxNRTqSq8uiTUlGNpS0vFLW1lfWTZ5GByfHyxtPGZhOL5FZKN/S70Xf8A4Y6qvx4/4L1fBXxN8cP+CW/xH0jwfA11qGgLZ+IFhQZLw6bOslwRjn5LfzX99uK/YemSRxzRtDModHBVlYZBB6gg9Qa/IchzapleZYbMqSvKjOM0u/K07fO1j6TGYZYihUoS2kmvvR/BD/wQD/4K3/sxfsF/C3x/8Gf2n7m90m01TUodc0u9tLWS9WWUwiCaBkiUsjYiiZGOVbLBiu0bvye/4Kx/tbRftwftpa7+0fpPh+78O6LrVpZxaPBfrtuJrC1jEMVw4BK5lKM2FJUDgE4yf7s/Ev8AwQI/4JTeKfiJL8R7z4YrbTT3H2qSwstQu7XTWfOSBbRTKkcZP/LOPamOAoHFel/HT/gjF/wTZ/aQ8aQePviv8OEub+10+00q3Wy1G9062gs7GMRQQxW9pPDCiRoAoCoOBX9LYDxd4JwXEVXiOhhMR7avC1S/I1F+7pCPOr83LeUnLS3urV2+GrcN5rVwUcFOpDlg9N9d93bpfRJep+kPg7/kUNJ/68rf/wBFrXR1WsrO30+zh0+0XbFAixoM5wqDAGTz0FWa/lapLmk2j9BSsrH+dD/wcIfD7xx+zp/wVq1H43aYjwL4mi0fxPo9yUPledZRR27AHoWSa13MM5AYHgEV+sn/AAUz/wCC8n7KX7VH/BPbX/gt+zMdX1Hx78QNOiiv9LfT5o/7HtI9tzfmaVlEUgSGKRN0LSLglyQoNf0kftc/sO/sv/t0eCLXwF+034Xi8QWunStPYzrJJbXdpI+AxhnhZZFDgDeuSj4G5TgY+Vvgl/wRO/4Jx/AHwr4r8K+BvA0kv/Ca6XPomqXl7f3FxeNp9yMSwwylwbcOOGaEI7AAEkAV/QmG8TOF8XlmTvO8NWljMv5VDk5VCai42cm3dpKEW42XvK17SZ8ZUyLH06+J+qziqda973ur3vb73r29D+eH/g0p/wCSufGj/sDaR/6Pmr+3mvhH9j3/AIJq/scfsGazrniD9l3wxN4fuvEcENtfvLqF1eiWOBmZABcSyBcFjyuCc8193V+b+J/FOE4i4ixGbYGMo0pqCSmkpe7CMXdJyW6012PcyHAVMFgoYeq1zK+22rb7I+Uv26fgXqH7TX7G3xN+AmihTqPijw9e2diH4X7ZsL2+fbzVSv4O/wDghf8A8FIPhz/wTJ+Pnjvwt+05Y6lp2geK7SGzvZYbZ5LnTtR0uSTYs1udr7SJJY3ABdH2/Ljdj/Rxr8y/2pP+CPX/AATx/bE8dS/FH40/D+J/Et0QbrU9Mup9NnuiABunFu6JK+ABvdS+Bjdjivc8PuOcqy/K8fw9xBRnPB4mzvTtzxlG2qTaT2i730cdmmcmc5TiK2Io4zBySqQv8WzT9Pn95/Dl/wAFP/2mR/wV/wD+ClGlH9mHSby5tL+DTfCHhxLpCk90FkkczyRru8qMzTytzkrEod9p3KP9JfwL4TsvAXgfRfAumndb6JYW2nxH1S2jWNf0Wvin9kf/AIJcfsLfsO65N4u/Z08CW+ma9cRtE2rXk81/fLG4wyRy3DyGFWHDCIJu/izX6AVj4kcc5fnNDAZVktGVPB4SDjHntzybsm5WbX2e+rbemyrI8prYadbEYqSdSo7u2y32+8KKKK/Kj6EKKKKAP4Jv+Drf/k9XwB/2Jkf/AKWXNfvP/wAF9vhXD8S/+COms6wLX7VdeDn8P69bADLRsssdpK4/3YLqUsf7ua/QD9qz/gmP+w1+27400/4hftReBR4p1nS7Mafa3J1PULLZbB2kCbLO6gQ/M7HLKW564r6o+JHwf+HHxd+FGrfA74i6aNS8K65p76VfWJlliEtpIuxo/MjdJV+Xjcrhh1BzX7LU8ScHHC8NU6FOfPl8nKpdRtJOcHaDUru6i0+ZR3PmFkdV1Mc5tWrJKO+mj307vpc/hL/4NbPhvf8Ajf8Ab68R/FHUMzweEPCNwqyOxZkmvJYbeIDPYQiVQOwAA4rR/wCC4X/Kd7wd/v8Ag/8A9HJX9jn7JX/BPD9jf9hW612+/ZU8GL4Um8TJbx6k4v76+My2hcxD/TLifYFMjn5Nu7PzZwMcz8b/APgmB+wr+0f8drP9pn40eBBrXjjTzZm31M6nqNvsNgQ1v+5guo4DsIHWM7v4s19PU8YsrqcZ4niGVKr9Xlh3RhHlhzptR3XPypc3NtJu1tN0cC4axCyyGDUo86nzN3duvlfa3Q+/J/8AXv8A7xqKlJLEseppK/nM+2P83j/guT4a8efsv/8ABZLxF8XxaYF9e6L4w0SSYHy7hIoocng52rc28sZ5B+X3Fftn+1h/wcJ/Aj9qr9kTxF8CP2V/C/iG++JXj/Qb7T5LG6gjhg0uB7Z2vZ2nEhEggt1ldSq4O3LbQCK/ob/a7/YT/ZV/bq8JWXg/9p7wlb+IYtLd5NPug8lte2bSY3+TcQskiq+1d6bij7VLKSq48S/Z3/4JFf8ABPn9lzRPEmi/CXwBFC/i3TbjR9UvLu7ubq9lsLtdk1uk8kpkgSRfveQYy2ASSQMf0LPxM4Wx+UZWs5wVWeNwUYxhytKnLl5UnN8ybXupuNlrdJpO58Ysix9HE1/q1WKpVW2735le+2lutr38z+Tn/g1I/wCT9fHn/ZPrz/05abX99lfA/wCyp/wS/wD2FP2IvHt98T/2XfAg8La7qenvpVzdDU9RvS9nJLHM0ey8up0GZIY23Kob5cZwSD98V8D4qcX4PibP55rgITjTcYxtNJSvFWekZSX4nr8PZbVwODWHrNOV29NtfVI+Hv8AgpV+z9rX7Uv7BvxS+Bfhe3+16xrWhTPpsH/PW+tCtzboPQvLEqg9ic1/EZ/wQf8A+Co/wq/4Jr+P/iF4D/aWtdSt/DfjCK0c3FpAZ5rHUdLMyhXtyVbbKkzK7D5laNAVwSV/0VK/Lf8AaY/4Iw/8E4/2s/iFc/Fj4tfD6NPEl8xe8v8ASru401rtzyXmS3kSJ5CfvSFPMb+JjxXrcAcc5Tgcox3DfEVGc8HiGpXp254zVtdWlryxd76Napp6c+cZTiauJpY3BSSqQ097Zr5er+/ofw1/tb/FWf8A4LH/APBWWK9+CWkXcVj431PTND0q3uFAuFsbSNIpLiUKWCAIkk7gE7Ez1wa/01bS0g0+0i0+2yY4EWJM9dqAAfoK+Gf2RP8Agmf+xJ+wveXWt/s1+BbbRtYvo2hn1a4llvtQaJyC0az3DyPHG21SyR7FYgEgnmvu2ubxN46wOe/UcBlFGVPB4SHJBTtzO6im3ZtbRilq3u3vZaZFlNXCe1rYmSdSo7u23X/NksH+vT/eFf5sn/BIb/lO54O/7GfxJ/6R39f6S6sVYMvUc1+bvwi/4JFf8E7fgR8dbP8AaX+E/wAOhpPjewurm9t9SGrapPsnvEkjmbyZruSA7llcYMZAzkAEDE+H3G+ByLLc5weLhOUsXRdOHKotKXLUV5XlFpXktlJ76dzOcqrYuvhqlNpKnK7vfa6emj7eR+kNKpAYFhkdx60lFflp9Af5q8PiTVP+CPf/AAW+uvH/AMUNFubnSvCPijU7lYoF2yXOh61FcQpPBv2q7C1udwGQvmKULDBI+iP+C9X/AAV0+BH/AAUM0TwJ8J/2bYNTk0Pw1dXOqX99qVuLXzrqZFiiSOPczYjTzCzNjJcADjNf2q/tc/8ABPn9j/8Abp0yysf2nfBdr4huNMUpZX6SS2l/bqSSUS5t3jl8vJJ8tmaPPO3PNfMvwC/4Ie/8Eyv2cPH1p8T/AAH8OI77XNOkWWzn1m8uNTS3lQhlkSGeRofMVgCjmMshGVINf09hPF/havXwOf5rg60szw1P2a5XH2cmlJJu8k1rKT+H3b/asmfBVOG8wjCrhMPUiqE5X1vzLby8l118j0T/AIJD/ALXf2Z/+CcHwp+FHiq1ksdXj0ptSv7aUYkhuNUmkvHjcHkMnnbWHYgiv0hoJzyaK/nHN8yq5hjq+PrfHVnKb9ZNyf4s+3w1CNGlCjHaKSXyVj+J7/g7K+C3iGHx58J/2irS2d9JudPu/Dl1Oo+SK6hkNzCrH1lSSUqPSJq+l/2UP+DiH9lv4Vf8E/vAfw5j07WvEfxh8OaDZ+HLPwzBZvtv9QtEW2tm+0qPLEMpCMduZQCVWNmxn+nH43/Ar4QftJ/DPUvg58dfD9r4m8M6soW5sbsHaxU5V1ZSrxyIeUkRldTypBr4H/Zs/wCCK/8AwTi/ZR+Ktn8avhN4Bz4k0t/M0+51O9udQWzkByJIY55HjWRTjbIVLpjKkHmv2HL+PuG8Xwrhck4iwtWdXCylKn7NxUZpttRnJu8VraXKr2Sad9D5mvk+Op4+pisFUio1ElLmvdea7+Vz+LT/AINzVK/8FYfAqsMEWGtAg/8AXjNX+k5X5l/s3f8ABHn/AIJ5fskfFvT/AI5/AHwJLofijS0mjtrxtW1C6CLcRmOQeXPcyRnKMRypx1HNfppXheL3G+A4pzqnmOXwnGEaUYWmop3Upv7MpK1pLqdnDeVVsvwro1mm3JvS/Zd0uxnax/yB7v8A64Sf+gmv85//AINy/wDlLd4e/wCwXr//AKSS1/o2Twx3ED28oykilWHsRg1+aH7M3/BH79gH9j/4v2nx4+AHg+50fxRYw3EEV3Lqt9dgR3SGOUGOed0O5WPJXIPIqeBeNcBk2R53luKjN1MXTUIOKTSajUXvNyTSvNbJ9QzfKq2KxWFrU2rU5Xd791to+x+mlFFFflp9AFFFFAH/0/6aKKKK/wAjz+jAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//U/poooor/ACPP6MCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9X+miiiiv8AI8/owKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/1v6aKKKK/wAjz+jAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//X/poooor/ACPP6MCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9D+miiiiv8AI8/owKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/0f6aKKKK/wAjz+jAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//S/poooor/ACPP6MCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9P+miiiiv8AI8/owKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/1P6aKKKK/wAjz+jAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//V/poooor/ACPP6MCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9b+miiiiv8AI8/owKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/1/6aKKKK/wAjz+jAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//Q/poooor/ACPP6MCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9H+miiiiv8AI8/owKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/2Q==" alt="Logo da Mercado Musical" width="118" height="118" />
+      <h1>Guias para <span class="destaque">iniciantes</span></h1>
+      <p class="sub">Você pegou um violão e não sabe por onde começar? Aqui está o caminho, em guias curtos e diretos: afinar, segurar, os primeiros acordes e as primeiras batidas.</p>
+      <p class="cidade marca">Mercado Musical · Curitiba</p>
+    </header>
+
+    <nav class="nav-guias" aria-label="Índice dos guias">
+      <div class="trilha">
+        <a href="#afinar">1 · Afinar</a>
+        <a href="#primeiros-passos">2 · Primeiros passos</a>
+        <a href="#postura">3 · Postura</a>
+        <a href="#acordes">4 · Primeiros acordes</a>
+        <a href="#batidas">5 · Batidas e ritmos</a>
+        <a class="claro" href="#ferramentas">Ferramentas grátis</a>
+      </div>
+    </nav>
+
+    <main>
+      <div class="rota">
+        <h2>Por onde começar</h2>
+        <ol>
+          <li><a href="#afinar"><span class="n">1</span> Como afinar o violão <span class="tempo">5 min</span></a></li>
+          <li><a href="#primeiros-passos"><span class="n">2</span> Como tocar: primeiros passos <span class="tempo">roteiro</span></a></li>
+          <li><a href="#postura"><span class="n">3</span> Postura e como segurar <span class="tempo">4 min</span></a></li>
+          <li><a href="#acordes"><span class="n">4</span> Primeiros acordes <span class="tempo">C · G · D · Em · Am</span></a></li>
+          <li><a href="#batidas"><span class="n">5</span> Batidas e ritmos básicos <span class="tempo">3 batidas</span></a></li>
+        </ol>
+      </div>
+
+      <!-- ============ GUIA 1: AFINAR ============ -->
+      <section class="guia" id="afinar">
+        <div class="guia-cab"><span class="guia-num">Guia 1</span><h2>Como afinar o violão</h2></div>
+        <p class="guia-intro">Violão desafinado desanima qualquer um — e a culpa nem é sua. Afine sempre antes de tocar: leva menos de um minuto e muda tudo. A afinação padrão, da corda mais grossa (6ª) para a mais fina (1ª), é <strong>Mi – Lá – Ré – Sol – Si – Mi</strong>.</p>
+
+        <div class="afinacao" aria-label="Afinação padrão das cordas">
+          <div class="corda"><span class="num">6ª corda</span><span class="nota">E</span><span class="nome">Mi</span><span class="hz">82 Hz</span></div>
+          <div class="corda"><span class="num">5ª corda</span><span class="nota">A</span><span class="nome">Lá</span><span class="hz">110 Hz</span></div>
+          <div class="corda"><span class="num">4ª corda</span><span class="nota">D</span><span class="nome">Ré</span><span class="hz">147 Hz</span></div>
+          <div class="corda"><span class="num">3ª corda</span><span class="nota">G</span><span class="nome">Sol</span><span class="hz">196 Hz</span></div>
+          <div class="corda"><span class="num">2ª corda</span><span class="nota">B</span><span class="nome">Si</span><span class="hz">247 Hz</span></div>
+          <div class="corda"><span class="num">1ª corda</span><span class="nota">E</span><span class="nome">Mi</span><span class="hz">329 Hz</span></div>
+        </div>
+
+        <h3>Passo a passo com o afinador online</h3>
+        <ol class="passos">
+          <li>Abra o <strong>afinador online da <span class="marca">Mercado Musical</span></strong> no celular e permita o uso do microfone.</li>
+          <li>Toque <strong>uma corda por vez</strong>, começando pela 6ª (a mais grossa, de cima).</li>
+          <li>Olhe a agulha: se ela estiver à <strong>esquerda</strong>, a nota está baixa — aperte a tarraxa devagar. Se estiver à <strong>direita</strong>, está alta — afrouxe um pouco.</li>
+          <li>Repita até a agulha parar no <strong>centro</strong> e a nota acender como correta.</li>
+          <li>Passe por todas as cordas e, no fim, confira a 6ª de novo: mexer nas outras pode alterar um pouquinho a tensão dela.</li>
+        </ol>
+
+        <div class="dica">
+          <strong>Dica de quem afina todo dia</strong>
+          <p>Chegue na nota sempre "de baixo para cima": deixe a corda um pouquinho abaixo da nota certa e vá apertando até chegar. Assim ela segura a afinação por mais tempo. E cordas novas desafinam bastante nos primeiros dias — é normal, não é defeito do violão.</p>
+        </div>
+
+        <div class="cta-linha">
+          <a class="btn" href="https://mercadomusical7-svg.github.io/afinador-online-mercado-musical/" target="_blank" rel="noopener">Abrir o afinador online grátis</a>
+        </div>
+        <hr class="sep" />
+      </section>
+
+      <!-- ============ GUIA 2: PRIMEIROS PASSOS ============ -->
+      <section class="guia" id="primeiros-passos">
+        <div class="guia-cab"><span class="guia-num">Guia 2</span><h2>Como tocar violão: primeiros passos</h2></div>
+        <p class="guia-intro">Não tente aprender tudo de uma vez. Quem toca há anos começou exatamente por aqui, nesta ordem. Quinze minutos por dia valem mais do que três horas uma vez por semana.</p>
+
+        <h3>O roteiro</h3>
+        <ul class="pontos">
+          <li><strong>Semana 1 — postura e afinação.</strong> Aprenda a segurar o violão (Guia 3) e afine antes de cada prática (Guia 1). Toque as cordas soltas, uma por uma, para acostumar os dedos.</li>
+          <li><strong>Semana 2 — dois acordes.</strong> Comece por <strong>Em</strong> e <strong>Am</strong>, os mais fáceis (Guia 4). Monte o acorde, toque corda por corda e confira se todas soam limpas.</li>
+          <li><strong>Semana 3 — troca de acordes.</strong> Alterne Em ↔ Am sem parar o ritmo, bem devagar. Depois entre com <strong>G</strong>, <strong>C</strong> e <strong>D</strong>.</li>
+          <li><strong>Semana 4 — primeira batida.</strong> Pegue a batida básica do Guia 5 e junte com as trocas. Aí você já toca a primeira música inteira.</li>
+        </ul>
+
+        <h3>O que esperar dos dedos</h3>
+        <p>A ponta dos dedos vai doer um pouco nas primeiras duas semanas — é o calo se formando. Se doer demais, pare e volte no dia seguinte. Unhas da mão que aperta as cordas devem ficar <strong>curtas</strong>, senão a corda não encosta direito no traste e o som sai abafado.</p>
+
+        <div class="dica">
+          <strong>Regra dos 15 minutos</strong>
+          <p>Deixe o violão fora da capa, num suporte ou encostado onde você o veja. Instrumento guardado no armário quase nunca é praticado; instrumento à vista vira hábito.</p>
+        </div>
+        <hr class="sep" />
+      </section>
+
+      <!-- ============ GUIA 3: POSTURA ============ -->
+      <section class="guia" id="postura">
+        <div class="guia-cab"><span class="guia-num">Guia 3</span><h2>Postura e como segurar o violão</h2></div>
+        <p class="guia-intro">Postura errada cansa o braço, dói as costas e deixa o som sujo. Ajustar isso no começo poupa semanas de vício errado depois.</p>
+
+        <h3>Sentado, do jeito certo</h3>
+        <ol class="passos">
+          <li>Sente-se numa cadeira <strong>sem braços</strong>, com as costas retas e os dois pés no chão.</li>
+          <li>Apoie a curva da caixa do violão sobre a <strong>perna direita</strong> (quem é canhoto e toca com violão de canhoto, inverte tudo).</li>
+          <li>A caixa fica encostada no seu corpo, levemente inclinada para você enxergar o braço — mas sem "deitar" o violão no colo.</li>
+          <li>O braço do violão fica mais ou menos na <strong>horizontal</strong>, um pouco levantado. Se a mão que segura o braço está "segurando o peso" dele, algo está errado.</li>
+          <li>O antebraço direito apoia sobre a caixa, e a mão direita cai naturalmente sobre a <strong>boca do violão</strong> (o buraco redondo).</li>
+        </ol>
+
+        <h3>A mão que aperta as cordas</h3>
+        <ul class="pontos">
+          <li><strong>Polegar atrás do braço</strong>, no meio dele — nunca abraçando o braço nem aparecendo por cima.</li>
+          <li>Dedos <strong>curvados</strong>, apertando com a <strong>pontinha</strong>, bem atrás do traste (a barrinha de metal).</li>
+          <li>Aperte só a força necessária para a nota soar limpa. Força demais desafina a nota e cansa a mão.</li>
+          <li>Pulso relaxado, levemente para fora. Se o pulso dobra muito, aproxime o cotovelo do corpo.</li>
+        </ul>
+
+        <h3>Erros mais comuns</h3>
+        <ul class="pontos erros">
+          <li>Deitar o violão no colo para "enxergar" as cordas — você enxerga, mas a mão perde alcance.</li>
+          <li>Tocar no sofá afundado ou na cama — a caixa fica torta e o braço cai.</li>
+          <li>Apertar as cordas no meio da casa, longe do traste — o som chia e exige força dobrada.</li>
+        </ul>
+        <hr class="sep" />
+      </section>
+
+      <!-- ============ GUIA 4: ACORDES ============ -->
+      <section class="guia" id="acordes">
+        <div class="guia-cab"><span class="guia-num">Guia 4</span><h2>Primeiros acordes</h2></div>
+        <p class="guia-intro">Com estes cinco acordes você já toca centenas de músicas. Toque em "Ouvir" para escutar como cada um deve soar, monte o desenho com calma e confira corda por corda.</p>
+
+        <div class="acordes-grade" id="acordes-grade"></div>
+
+        <p class="legenda">
+          <span><b>○</b> = corda solta, pode tocar</span>
+          <span><b>✕</b> = não toque essa corda</span>
+          <span><b>Número no círculo</b> = qual dedo usar</span>
+          <span><b>1</b> indicador · <b>2</b> médio · <b>3</b> anelar</span>
+        </p>
+
+        <h3>Como montar um acorde sem travar</h3>
+        <ol class="passos">
+          <li>Coloque os dedos <strong>um de cada vez</strong>, na ordem que for mais confortável — no começo não existe "montar de uma vez".</li>
+          <li>Toque <strong>corda por corda</strong>, da 6ª à 1ª. A que chiar ou ficar muda, ajuste só aquele dedo: chegue mais perto do traste e aperte com a pontinha.</li>
+          <li>Quando todas soarem, dê uma batida completa e ouça o acorde inteiro.</li>
+        </ol>
+
+        <h3>O exercício que destrava tudo: trocas de 1 minuto</h3>
+        <p>Escolha dois acordes — comece por <strong>Em ↔ Am</strong>, depois <strong>G ↔ C</strong> e <strong>Am ↔ D</strong>. Troque de um para o outro sem parar, no ritmo que conseguir, contando quantas trocas limpas faz em 1 minuto. Anote o número e tente bater no dia seguinte. É o exercício que mais acelera quem está começando.</p>
+
+        <div class="dica">
+          <strong>Por que Em e Am primeiro?</strong>
+          <p>Os dois usam só dois dedos e ficam na mesma região do braço. Com eles, sua mão aprende o caminho antes de enfrentar acordes de três dedos como C, G e D.</p>
+        </div>
+        <hr class="sep" />
+      </section>
+
+      <!-- ============ GUIA 5: BATIDAS ============ -->
+      <section class="guia" id="batidas">
+        <div class="guia-cab"><span class="guia-num">Guia 5</span><h2>Batidas e ritmos básicos</h2></div>
+        <p class="guia-intro">A batida é a mão direita (a que não aperta as cordas) descendo e subindo sobre as cordas. <strong>↓</strong> é para baixo, <strong>↑</strong> é para cima. Comece só com o polegar ou a ponta dos dedos, bem devagar — velocidade vem depois da constância.</p>
+
+        <div class="batida">
+          <h3>1 · Batida básica (serve para quase tudo)</h3>
+          <div class="setas" aria-label="Para baixo, para baixo, para cima, para cima, para baixo, para cima">↓ ↓ <span class="fraco">↑ ↑</span> ↓ <span class="fraco">↑</span></div>
+          <p>A batida que acompanha MPB, pop e louvor. Conte <b>"1, 2, 3, 4"</b> e desça nos tempos. É a primeira que vale decorar.</p>
+        </div>
+
+        <div class="batida">
+          <h3>2 · Balada lenta</h3>
+          <div class="setas" aria-label="Para baixo, para baixo, para cima, para baixo, para cima">↓ ↓ <span class="fraco">↑</span> ↓ <span class="fraco">↑</span></div>
+          <p>Para músicas calmas e românticas. Deixe cada descida soar inteira antes da próxima — aqui, menos é mais.</p>
+        </div>
+
+        <div class="batida">
+          <h3>3 · Dedilhado simples (um dedo por vez)</h3>
+          <div class="setas" aria-label="Polegar, indicador, médio, anelar, médio, indicador" style="letter-spacing:0.12em; font-size:1.25rem;">P – I – M – A – M – I</div>
+          <p><b>P</b>olegar toca o bordão (corda grave do acorde), <b>I</b>ndicador, <b>M</b>édio e <b>A</b>nelar tocam as três cordas finas, um de cada vez. O padrão das músicas dedilhadas de igreja e MPB.</p>
+        </div>
+
+        <h3>Como praticar sem perder o tempo</h3>
+        <ol class="passos">
+          <li>Ligue o <strong>metrônomo em 60 BPM</strong> e faça só descidas (↓ ↓ ↓ ↓), uma por clique, até ficar fácil.</li>
+          <li>Entre com a batida básica mantendo o mesmo andamento. Se embolar, volte para 50 BPM — sem vergonha: todo mundo faz isso.</li>
+          <li>Segurando um acorde só (Em serve), troque a batida; só depois junte a troca de acordes.</li>
+          <li>Suba de 5 em 5 BPM quando a batida sair limpa três vezes seguidas.</li>
+        </ol>
+
+        <div class="cta-linha">
+          <a class="btn" href="https://mercadomusical7-svg.github.io/afinador-online-mercado-musical/" target="_blank" rel="noopener">Praticar com o metrônomo grátis</a>
+        </div>
+        <hr class="sep" />
+      </section>
+
+      <!-- ============ FERRAMENTAS ============ -->
+      <section class="guia" id="ferramentas">
+        <div class="guia-cab"><span class="guia-num">Grátis</span><h2>Ferramentas para praticar</h2></div>
+        <p class="guia-intro">As ferramentas que você vai usar todo dia, gratuitas e sem instalar nada — feitas pela <span class="marca">Mercado Musical</span> para acompanhar os guias.</p>
+
+        <div class="ferramentas">
+          <div class="ferramenta">
+            <h3>Afinador online</h3>
+            <p>Afine violão, guitarra, baixo, ukulele e cavaquinho pelo microfone do celular, com presets por instrumento.</p>
+            <a class="btn" href="https://mercadomusical7-svg.github.io/afinador-online-mercado-musical/" target="_blank" rel="noopener">Abrir afinador</a>
+          </div>
+          <div class="ferramenta">
+            <h3>Metrônomo online</h3>
+            <p>Marque o tempo das batidas e dos exercícios de troca de acordes, de 20 a 300 BPM, com tap tempo.</p>
+            <a class="btn" href="https://mercadomusical7-svg.github.io/afinador-online-mercado-musical/" target="_blank" rel="noopener">Abrir metrônomo</a>
+          </div>
+          <div class="ferramenta">
+            <h3>Aulas online grátis</h3>
+            <p>Videoaulas por instrumento e nível, busca de músicas e dicionário de acordes com diagramas.</p>
+            <a class="btn" href="https://www.lojamercadomusical.com.br/aulas-online" target="_blank" rel="noopener">Ver as aulas</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ LOJA ============ -->
+      <div class="loja">
+        <h2>Ainda não tem violão?</h2>
+        <p>Comece por um violão de nylon se os dedos ainda estão sensíveis, ou de aço se você já sabe que quer o som das músicas que ouve. Na loja, você testa os dois lado a lado antes de decidir — e sai com o violão já afinado e regulado pela nossa luthieria.</p>
+        <div class="cta-linha">
+          <a class="btn preto" href="https://www.lojamercadomusical.com.br/cordas/violao/" target="_blank" rel="noopener">Ver violões para iniciantes</a>
+          <a class="btn whats" href="https://wa.me/554132465900?text=Ol%C3%A1!%20Estou%20come%C3%A7ando%20no%20viol%C3%A3o%20e%20quero%20ajuda%20para%20escolher%20um." target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a>
+        </div>
+        <div class="info">
+          <p><strong><span class="marca">Mercado Musical</span></strong> — Shopping Boulevard, Loja 2006, BR-116, Linha Verde, 16303, Xaxim, Curitiba.</p>
+          <p>Segunda a sábado, das 11h às 21h · Domingo, das 14h às 18h · WhatsApp (41) 3246-5900</p>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <span class="marca">Mercado Musical</span>
+      <p>Instrumentos musicais em Curitiba · <a href="https://www.lojamercadomusical.com.br" target="_blank" rel="noopener">lojamercadomusical.com.br</a></p>
+    </footer>
+
+    <script>
+      // ---------- Diagramas de acordes (SVG gerado a partir dos dados) ----------
+      // frets/dedos por corda, da 6ª (Mi grave) à 1ª (Mi agudo). -1 = não toca.
+      var ACORDES = [
+        { nome: "Em", sub: "Mi menor", frets: [0, 2, 2, 0, 0, 0], dedos: [0, 1, 2, 0, 0, 0] },
+        { nome: "Am", sub: "Lá menor", frets: [-1, 0, 2, 2, 1, 0], dedos: [0, 0, 2, 3, 1, 0] },
+        { nome: "C", sub: "Dó maior", frets: [-1, 3, 2, 0, 1, 0], dedos: [0, 3, 2, 0, 1, 0] },
+        { nome: "G", sub: "Sol maior", frets: [3, 2, 0, 0, 0, 3], dedos: [2, 1, 0, 0, 0, 3] },
+        { nome: "D", sub: "Ré maior", frets: [-1, -1, 0, 2, 3, 2], dedos: [0, 0, 0, 1, 3, 2] }
+      ];
+      var SOLTAS = [82.41, 110.00, 146.83, 196.00, 246.94, 329.63]; // Hz, 6ª → 1ª
+
+      function diagramaSVG(ac) {
+        var W = 132, topo = 30, base = 138, esq = 18, dir = 114;
+        var passoX = (dir - esq) / 5, passoY = (base - topo) / 5;
+        var s = '<svg width="' + W + '" height="152" viewBox="0 0 ' + W + ' 152" role="img" aria-label="Diagrama do acorde ' + ac.nome + '">';
+        // marcadores X / O acima da pestana
+        for (var i = 0; i < 6; i++) {
+          var x = esq + i * passoX;
+          if (ac.frets[i] === -1) {
+            s += '<text x="' + x + '" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">✕</text>';
+          } else if (ac.frets[i] === 0) {
+            s += '<circle cx="' + x + '" cy="11" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/>';
+          }
+        }
+        // trastes
+        for (var f = 0; f <= 5; f++) {
+          var y = topo + f * passoY;
+          s += '<line x1="' + esq + '" y1="' + y + '" x2="' + dir + '" y2="' + y + '" stroke="currentColor" stroke-width="' + (f === 0 ? 5 : 1.4) + '" opacity="' + (f === 0 ? 1 : 0.45) + '"/>';
+        }
+        // cordas
+        for (var c = 0; c < 6; c++) {
+          var cx = esq + c * passoX;
+          s += '<line x1="' + cx + '" y1="' + topo + '" x2="' + cx + '" y2="' + base + '" stroke="currentColor" stroke-width="' + (2.4 - c * 0.28) + '" opacity="0.75"/>';
+        }
+        // dedos
+        for (var d = 0; d < 6; d++) {
+          if (ac.frets[d] > 0) {
+            var dx = esq + d * passoX;
+            var dy = topo + (ac.frets[d] - 0.5) * passoY;
+            s += '<circle cx="' + dx + '" cy="' + dy + '" r="9.5" fill="#FED42A" stroke="#141414" stroke-width="1.4"/>';
+            s += '<text x="' + dx + '" y="' + (dy + 4.5) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#141414">' + ac.dedos[d] + '</text>';
+          }
+        }
+        return s + '</svg>';
+      }
+
+      var grade = document.getElementById('acordes-grade');
+      ACORDES.forEach(function (ac, idx) {
+        var card = document.createElement('div');
+        card.className = 'acorde';
+        card.innerHTML = '<div class="ac-nome">' + ac.nome + '<small>' + ac.sub + '</small></div>' +
+          diagramaSVG(ac) +
+          '<button type="button" class="ouvir" data-acorde="' + idx + '" aria-label="Ouvir o acorde ' + ac.nome + '">▶ Ouvir</button>';
+        grade.appendChild(card);
+      });
+
+      // ---------- Ouvir o acorde (Web Audio, sem arquivos) ----------
+      var ctxAudio = null;
+      function tocarAcorde(ac) {
+        if (!window.AudioContext && !window.webkitAudioContext) return;
+        if (!ctxAudio) ctxAudio = new (window.AudioContext || window.webkitAudioContext)();
+        if (ctxAudio.state === 'suspended') ctxAudio.resume();
+        var agora = ctxAudio.currentTime;
+        ac.frets.forEach(function (casa, i) {
+          if (casa < 0) return;
+          var freq = SOLTAS[i] * Math.pow(2, casa / 12);
+          var t = agora + i * 0.07;
+          var osc = ctxAudio.createOscillator();
+          var osc2 = ctxAudio.createOscillator();
+          var ganho = ctxAudio.createGain();
+          osc.type = 'triangle'; osc.frequency.value = freq;
+          osc2.type = 'sine'; osc2.frequency.value = freq * 2;
+          var g2 = ctxAudio.createGain(); g2.gain.value = 0.25;
+          ganho.gain.setValueAtTime(0.0001, t);
+          ganho.gain.exponentialRampToValueAtTime(0.22, t + 0.015);
+          ganho.gain.exponentialRampToValueAtTime(0.0001, t + 1.4);
+          osc.connect(ganho); osc2.connect(g2); g2.connect(ganho);
+          ganho.connect(ctxAudio.destination);
+          osc.start(t); osc2.start(t);
+          osc.stop(t + 1.5); osc2.stop(t + 1.5);
+        });
+      }
+      grade.addEventListener('click', function (ev) {
+        var btn = ev.target.closest ? ev.target.closest('[data-acorde]') : null;
+        if (!btn) return;
+        tocarAcorde(ACORDES[Number(btn.getAttribute('data-acorde'))]);
+      });
+    </script>
+  </body>
+</html>
