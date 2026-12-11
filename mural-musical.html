@@ -1241,7 +1241,20 @@
       // instrumento, descricao, whats, insta, data, novo (opcional),
       // bairro (opcional, ex.: "Xaxim, Curitiba") e cep (opcional,
       // "81730-000" — usado na busca "Perto de mim").
-      var posts = [];
+      var posts = [
+        {
+          nome: "Atitude Musical",
+          procura: "aulas",
+          instrumento: "Violão",
+          descricao: "Somos uma escola de música com 6 anos de experiência, focada no desenvolvimento dos nossos alunos além da música. Av. Winston Churchill, 1570.",
+          whats: "5541998411584",
+          insta: "atitude.musical",
+          data: "2026-12-11",
+          novo: true,
+          bairro: "Capão Raso, Curitiba",
+          cep: "81130-000"
+        }
+      ];
 
       var filtroAtual = "todos";
       var buscaAtual = "";
@@ -1807,7 +1820,7 @@
           "Bairro / cidade: " + bairro + "\n" +
           "CEP: " + (cep8.length === 8 ? mascaraCep(cep8) : "—");
         window.open(
-          "https://web.whatsapp.com/send?phone=554132465900&text=" + encodeURIComponent(mensagem),
+          "https://wa.me/554132465900?text=" + encodeURIComponent(mensagem),
           "_blank",
           "noopener"
         );
