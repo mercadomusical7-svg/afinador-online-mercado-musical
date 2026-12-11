@@ -227,6 +227,16 @@
         font-family: "Barlow Semi Condensed", "Barlow", sans-serif;
         font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 700; letter-spacing: .01em;
         text-shadow: 0 1px 3px rgba(0,0,0,.45);
+        cursor: pointer;
+      }
+      /* Logo clicável: volta para o início (home) do portal. */
+      .logo-home {
+        flex: 0 0 auto; background: none; border: 0; padding: 0; cursor: pointer;
+        border-radius: 12px; line-height: 0;
+      }
+      .logo-home img {
+        display: block; width: clamp(46px, 12vw, 60px); height: auto; aspect-ratio: 1;
+        border-radius: 12px; box-shadow: 0 3px 10px rgba(0,0,0,.4);
       }
       .btn-anunciar-quadro {
         background: rgba(253, 246, 223, .14); color: #fdf6df;
@@ -492,7 +502,8 @@
       <div class="moldura">
         <div class="cortica">
           <div class="quadro-cabecalho">
-            <h1 class="quadro-titulo" id="quadro-titulo">Serviços do Bairro — Campo de Santana</h1>
+            <button type="button" class="logo-home" id="logo-home" aria-label="Serviços do Bairro — voltar para o início" title="Voltar para o início"><img src="logo-servicos-do-bairro.png" alt="Logo Serviços do Bairro" width="60" height="60" /></button>
+            <h1 class="quadro-titulo" id="quadro-titulo" title="Voltar para o início">Serviços do Bairro — Campo de Santana</h1>
             <button class="btn btn-anunciar-quadro" type="button" data-abrir-form>Anunciar meu serviço — é grátis</button>
           </div>
           <p class="quadro-contagem" id="quadro-contagem"></p>
@@ -543,14 +554,14 @@
           <div class="busca-lojas" id="busca-lojas" hidden>
             <p class="busca-lojas-titulo">Encontre lojas de material de construção perto de você</p>
             <div class="busca-lojas-linha">
-              <label class="sr-only" for="campo-cep-lojas">Seu CEP</label>
-              <input id="campo-cep-lojas" type="text" inputmode="numeric" placeholder="Digite seu CEP — ex.: 81480-000" autocomplete="off" maxlength="9" />
+              <label class="sr-only" for="campo-cep-lojas">Seu CEP ou nome da loja</label>
+              <input id="campo-cep-lojas" type="text" placeholder="Digite seu CEP ou o nome da loja — ex.: 81480-000 ou TCA" autocomplete="off" />
               <button class="btn btn-buscar-lojas" type="button" id="btn-buscar-lojas">Buscar lojas</button>
             </div>
             <p class="erro-cep-lojas" id="erro-cep-lojas" role="alert"></p>
             <div class="mapa-lojas" id="mapa-lojas" hidden>
               <iframe id="iframe-mapa-lojas" title="Mapa com lojas de material de construção perto do seu CEP" width="100%" height="520" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-              <p class="mapa-lojas-dica">Toque num marcador no mapa para ver endereço, telefone e horário da loja.</p>
+              <p class="mapa-lojas-dica">O mapa abre pertinho do seu CEP, num raio de uns 2 km. Toque num marcador para ver endereço, telefone e horário da loja — e afaste o mapa se quiser explorar mais longe.</p>
               <a class="btn btn-google" id="link-maps-lojas" href="#" target="_blank" rel="noopener">Abrir no Google Maps</a>
             </div>
           </div>
@@ -575,7 +586,7 @@
         </ol>
       </section>
 
-      <footer>Serviços do Bairro · Começando pelo Campo de Santana — em breve em mais bairros de Curitiba.</footer>
+      <footer><p style="margin:0 0 14px"><a href="https://wa.me/554132465900?text=Ol%C3%A1!%20Vim%20pelo%20portal%20Servi%C3%A7os%20do%20Bairro%20e%20quero%20falar%20com%20a%20administra%C3%A7%C3%A3o." target="_blank" rel="noopener" style="display:inline-block;padding:.55rem 1.1rem;border-radius:999px;background:#25D366;color:#fff;font-weight:700;text-decoration:none">Falar com a administração</a></p>© 2026 Serviços do Bairro — Todos os direitos reservados.<br><span style="font-size:.85em;opacity:.85">É proibida a reprodução ou cópia deste portal, do seu nome, layout e conteúdo, sem autorização prévia.<br>Curitiba, Paraná</span></footer>
     </div>
 
     <!-- Formulário de anúncio -->
@@ -747,7 +758,11 @@
       var identidade = null;
       var pendenteAvalChave = null;
 
-      function mediaAval(p) { return p.n ? p.s / p.n : 0; }
+      /* Média exibida com "empurrão" inicial (Diego, 2026-12-11): todo
+         profissional começa com 5 estrelas, como se já tivesse 5 avaliações
+         de 5. As avaliações reais vão puxando a média aos poucos: uma
+         avaliação de 1 estrela leva para 4,3, não despenca de uma vez. */
+      function mediaAval(p) { return (25 + (p.s || 0)) / (5 + (p.n || 0)); }
       function estrelasHTML(m) {
         var cheias = Math.round(m);
         var h = '<span class="estrelas" aria-hidden="true">';
@@ -860,7 +875,7 @@
         var passos = document.querySelector(".faixa-como-passos");
         if (!passos) return;
         if (estado.aba === "lojas") {
-          passos.innerHTML = "<li><strong>1.</strong> Digite seu CEP</li><li><strong>2.</strong> Veja as lojas de material de construção mais próximas no mapa</li><li><strong>3.</strong> Toque na loja para ver endereço e telefone no Google</li>";
+          passos.innerHTML = "<li><strong>1.</strong> Digite seu CEP ou o nome da loja</li><li><strong>2.</strong> Veja as lojas de material de construção mais próximas no mapa</li><li><strong>3.</strong> Toque na loja para ver endereço e telefone no Google</li>";
         } else {
           passos.innerHTML = "<li><strong>1.</strong> O profissional anuncia de graça</li><li><strong>2.</strong> Você chama direto no WhatsApp</li><li><strong>3.</strong> Depois do serviço, peça a confirmação e avalie com estrelas</li>";
         }
@@ -887,6 +902,23 @@
       }
       abaProf.addEventListener("click", function () { trocarAba("profissionais"); });
       abaLojas.addEventListener("click", function () { trocarAba("lojas"); });
+      /* Logo e título clicáveis: voltam para a home do portal (aba
+         Profissionais, sem filtros nem busca, topo da página). */
+      function voltarHome() {
+        estado.bairro = "Todos";
+        if (estado.aba !== "profissionais") trocarAba("profissionais");
+        estado.categoria = "Todas";
+        estado.busca = "";
+        elBusca.value = "";
+        estado.ordenar = "melhor";
+        mostrados = POR_PAGINA;
+        montarSeletores();
+        montarOrdenar();
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      document.getElementById("logo-home").addEventListener("click", voltarHome);
+      elTitulo.addEventListener("click", voltarHome);
       filtroBairro.addEventListener("change", function () { estado.bairro = filtroBairro.value; mostrados = POR_PAGINA; render(); });
       filtroCategoria.addEventListener("change", function () { estado.categoria = filtroCategoria.value; mostrados = POR_PAGINA; render(); });
 
@@ -1202,7 +1234,7 @@
         var m = mediaAval(p);
         var avalHTML = p.n > 0
           ? estrelasHTML(m) + "<span>" + m.toFixed(1).replace(".", ",") + " · " + p.n + (p.n === 1 ? " avaliação" : " avaliações") + "</span>"
-          : estrelasHTML(0) + "<span>Sem avaliações ainda</span>";
+          : estrelasHTML(5) + "<span>Novo no portal</span>";
         note.innerHTML =
           (opcoes.destaque ? '<span class="destaque-tag">★ Melhor avaliado</span>' : "") +
           '<p class="servico"></p><h3></h3>' +
@@ -1317,7 +1349,7 @@
          é usada na aba Lojas — só o painel de busca e o mapa. */
       function renderLojas() {
         elTitulo.textContent = "Lojas do bairro";
-        elContagem.textContent = "Digite seu CEP para ver as lojas de material de construção mais próximas no mapa.";
+        elContagem.textContent = "Digite seu CEP ou o nome da loja para ver as lojas de material de construção no mapa.";
         elGrade.innerHTML = "";
         elVerMais.hidden = true;
       }
@@ -1339,10 +1371,19 @@
         if (d.length > 5) return d.slice(0, 5) + "-" + d.slice(5);
         return d;
       }
-      function buscarLojasPorCep() {
-        var digitos = elCepLojas.value.replace(/\D/g, "");
-        if (digitos.length !== 8) {
-          elErroCepLojas.textContent = "Digite um CEP válido (8 dígitos).";
+      /* Busca de lojas por CEP ou nome (Diego, 2026-12-11): o mesmo campo
+         aceita CEP (8 dígitos) ou nome da loja (ex.: "TCA"). Por CEP, o mapa
+         abre aproximado (zoom 15, raio de uns 2 km) e centrado no CEP —
+         as coordenadas vêm do Nominatim (gratuito, sem chave); se ele não
+         responder, fica a busca pelo texto do CEP já com o zoom. Por nome,
+         busca a loja direto, um pouco mais aproximado (zoom 16). */
+      var buscaLojasSeq = 0;
+      function buscarLojas() {
+        var valor = elCepLojas.value.trim();
+        var digitos = valor.replace(/\D/g, "");
+        var soCep = /^[\d\s-]+$/.test(valor) && digitos.length === 8;
+        if (!soCep && valor.length < 2) {
+          elErroCepLojas.textContent = "Digite um CEP válido (8 dígitos) ou o nome da loja.";
           elErroCepLojas.classList.add("visivel");
           elMapaLojas.hidden = true;
           elCepLojas.focus();
@@ -1350,21 +1391,41 @@
         }
         elErroCepLojas.classList.remove("visivel");
         elErroCepLojas.textContent = "";
-        var cepFormatado = digitos.slice(0, 5) + "-" + digitos.slice(5);
-        var termo = "material de construção " + cepFormatado + " Curitiba";
-        elIframeMapa.src = "https://www.google.com/maps?q=" + encodeURIComponent(termo) + "&output=embed";
-        elLinkMaps.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(termo);
-        elMapaLojas.hidden = false;
+        var seq = ++buscaLojasSeq;
+        if (soCep) {
+          var cepFormatado = digitos.slice(0, 5) + "-" + digitos.slice(5);
+          var termoCep = "material de construção " + cepFormatado + " Curitiba";
+          elIframeMapa.src = "https://www.google.com/maps?q=" + encodeURIComponent(termoCep) + "&z=15&output=embed";
+          elLinkMaps.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(termoCep);
+          elMapaLojas.hidden = false;
+          fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&postalcode=" + encodeURIComponent(cepFormatado))
+            .then(function (r) { return r.json(); })
+            .then(function (dados) {
+              if (seq !== buscaLojasSeq || !dados || !dados[0]) return;
+              elIframeMapa.src = "https://www.google.com/maps?q=" + encodeURIComponent(termoCep) +
+                "&ll=" + dados[0].lat + "," + dados[0].lon + "&z=15&output=embed";
+            })
+            .catch(function () { /* sem coordenadas, fica o mapa pelo texto do CEP */ });
+        } else {
+          var termoNome = valor + " material de construção Curitiba";
+          elIframeMapa.src = "https://www.google.com/maps?q=" + encodeURIComponent(termoNome) + "&z=16&output=embed";
+          elLinkMaps.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(termoNome);
+          elMapaLojas.hidden = false;
+        }
       }
       elCepLojas.addEventListener("input", function () {
-        elCepLojas.value = formatarCepLojas(elCepLojas.value);
+        /* Máscara de CEP só enquanto a pessoa digita números; se digitar
+           letras (nome da loja), deixa o texto como está. */
+        if (/^[\d\s-]*$/.test(elCepLojas.value)) {
+          elCepLojas.value = formatarCepLojas(elCepLojas.value);
+        }
         elErroCepLojas.classList.remove("visivel");
         elErroCepLojas.textContent = "";
       });
       elCepLojas.addEventListener("keydown", function (e) {
-        if (e.key === "Enter") { e.preventDefault(); buscarLojasPorCep(); }
+        if (e.key === "Enter") { e.preventDefault(); buscarLojas(); }
       });
-      elBtnBuscarLojas.addEventListener("click", buscarLojasPorCep);
+      elBtnBuscarLojas.addEventListener("click", buscarLojas);
 
       function render() {
         renderPatrocinadores();
