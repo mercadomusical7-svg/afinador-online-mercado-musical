@@ -375,6 +375,7 @@
         padding:12px 16px;
         display:flex;
         align-items:center;
+        flex-wrap:wrap;
         gap:10px;
       }
       .select-wrap{
@@ -460,6 +461,75 @@
         display:none;
       }
       .search-clear.show{display:block}
+      .cep-wrap{
+        flex:1 1 100%;
+        display:flex;
+        gap:8px;
+        align-items:stretch;
+      }
+      .cep-input-wrap{position:relative; flex:1; min-width:0}
+      .cep-input-wrap > svg{
+        position:absolute; left:13px; top:50%; transform:translateY(-50%);
+        pointer-events:none; color:var(--muted);
+      }
+      .cep-input-wrap input{
+        width:100%;
+        background:var(--surface);
+        color:var(--text);
+        border:1px solid var(--field-line);
+        border-radius:12px;
+        padding:0 14px 0 38px;
+        height:44px;
+        min-height:44px;
+        font-size:.95rem;
+        font-weight:500;
+      }
+      .cep-input-wrap input::placeholder{color:var(--muted); font-weight:500}
+      .cep-input-wrap input:focus{
+        outline:3px solid var(--yellow);
+        outline-offset:1px;
+        border-color:var(--muted);
+      }
+      .btn-cep{
+        flex:none;
+        background:var(--yellow);
+        color:#111;
+        border:2px solid #111;
+        border-radius:12px;
+        padding:0 18px;
+        min-height:44px;
+        font-size:.92rem;
+        font-weight:800;
+        cursor:pointer;
+        white-space:nowrap;
+      }
+      .btn-cep:disabled{opacity:.55; cursor:wait}
+      .btn-cep-limpar{
+        flex:none;
+        display:none;
+        background:var(--surface);
+        color:var(--text);
+        border:1px solid var(--field-line);
+        border-radius:12px;
+        padding:0 14px;
+        min-height:44px;
+        font-size:.9rem;
+        font-weight:700;
+        cursor:pointer;
+        white-space:nowrap;
+      }
+      .btn-cep-limpar.show{display:block}
+      .cep-status{
+        max-width:680px;
+        margin:0 auto;
+        padding:0 16px;
+        font-size:.85rem;
+        font-weight:600;
+        color:var(--muted);
+        display:none;
+      }
+      .cep-status.show{display:block; padding-bottom:10px}
+      .cep-status.erro{color:#B3261E}
       @media (max-width:559px){
         .filters-bar{
           flex-direction:column;
@@ -720,6 +790,27 @@
         border-radius:999px;
         padding:5px 12px;
         letter-spacing:.01em;
+        white-space:nowrap;
+      }
+      .post-local{
+        margin-top:8px;
+        display:flex;
+        align-items:center;
+        gap:6px;
+        flex-wrap:wrap;
+        font-size:.88rem;
+        font-weight:700;
+        color:var(--ink-soft);
+      }
+      .post-local svg{flex:none}
+      .badge-dist{
+        font-size:.76rem;
+        font-weight:800;
+        background:rgba(255,255,255,.65);
+        color:var(--ink);
+        border:1.5px solid var(--ink);
+        border-radius:999px;
+        padding:3px 10px;
         white-space:nowrap;
       }
       .post-desc{
@@ -988,7 +1079,16 @@
           <input id="searchInput" type="search" placeholder="Buscar: baixista, estúdio, aulas…" autocomplete="off" aria-label="Buscar anúncios no mural" />
           <button class="search-clear" id="searchClear" type="button" aria-label="Limpar busca">✕</button>
         </div>
+        <div class="cep-wrap">
+          <div class="cep-input-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg>
+            <input id="cepInput" type="text" placeholder="Seu CEP — ex.: 81730-000" autocomplete="postal-code" inputmode="numeric" maxlength="9" aria-label="Seu CEP para ordenar anúncios por distância" />
+          </div>
+          <button class="btn-cep" id="cepBtn" type="button">Perto de mim</button>
+          <button class="btn-cep-limpar" id="cepClear" type="button">Limpar</button>
+        </div>
       </div>
+      <div class="cep-status" id="cepStatus" role="status" aria-live="polite"></div>
     </div>
 
     <main class="feed" id="feed">
@@ -1060,6 +1160,17 @@
           </div>
 
           <div class="field">
+            <label for="fBairro">Bairro / cidade</label>
+            <input id="fBairro" type="text" placeholder="Ex.: Xaxim, Curitiba" autocomplete="off" maxlength="60" required />
+          </div>
+
+          <div class="field">
+            <label for="fCep">CEP <span class="opt">(opcional)</span></label>
+            <input id="fCep" type="text" placeholder="Ex.: 81730-000" autocomplete="postal-code" inputmode="numeric" maxlength="9" />
+            <div class="hint">Com o CEP, seu anúncio aparece primeiro pra quem buscar perto de você no mural.</div>
+          </div>
+
+          <div class="field">
             <label for="fDesc">Descrição curta</label>
             <textarea id="fDesc" placeholder="Ex.: Toco há 5 anos, curto rock e MPB. Procuro banda pra ensaiar 1x por semana em Curitiba." maxlength="140" required></textarea>
             <div class="hint charcount"><span id="charCount">0</span>/140</div>
@@ -1126,10 +1237,17 @@
           .replace(/^-+|-+$/g, "");
       }
 
+      // Anúncios aprovados pela loja. Campos: nome, procura (categoria),
+      // instrumento, descricao, whats, insta, data, novo (opcional),
+      // bairro (opcional, ex.: "Xaxim, Curitiba") e cep (opcional,
+      // "81730-000" — usado na busca "Perto de mim").
       var posts = [];
 
       var filtroAtual = "todos";
       var buscaAtual = "";
+      // Busca por CEP ("Perto de mim"): quando ativa, ordena por distância.
+      var cepVisitante = null; // { cep: "81730000", lat, lon }
+      var cacheCep = {};       // cep (8 dígitos) -> { lat, lon } ou null
       var postsEl = document.getElementById("posts");
       var emptyEl = document.getElementById("emptyState");
       var feedMeta = document.getElementById("feedMeta");
@@ -1222,18 +1340,38 @@
         // Procura no que a pessoa quer, na descrição, no instrumento e na categoria
         var texto = normalizarTexto(
           rotuloCategoria(p.procura) + " " + p.procura + " " +
-          p.descricao + " " + p.instrumento
+          p.descricao + " " + p.instrumento + " " + (p.bairro || "")
         );
         var palavras = normalizarTexto(buscaAtual).split(/\s+/).filter(Boolean);
         return palavras.every(function(palavra){ return texto.indexOf(palavra) !== -1; });
       }
 
+      var pinSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg>';
+
+      function formatarDistancia(km){
+        if (km < 1) return "a " + Math.max(50, Math.round(km * 1000 / 50) * 50) + " m de você";
+        return "a " + km.toFixed(1).replace(".", ",") + " km de você";
+      }
+
       function render(){
         postsEl.innerHTML = "";
         var visiveis = 0;
-        posts.forEach(function(p){
-          if (filtroAtual !== "todos" && p.procura !== filtroAtual) return;
-          if (!combinaBusca(p)) return;
+        var lista = posts.filter(function(p){
+          if (filtroAtual !== "todos" && p.procura !== filtroAtual) return false;
+          return combinaBusca(p);
+        });
+        if (cepVisitante) {
+          // Mais perto primeiro; sem CEP/coordenada vai pro fim,
+          // mantendo a ordem original entre os empatados.
+          lista = lista.map(function(p, i){ return { p: p, i: i }; })
+            .sort(function(a, b){
+              var da = (typeof a.p._dist === "number") ? a.p._dist : Infinity;
+              var db = (typeof b.p._dist === "number") ? b.p._dist : Infinity;
+              return (da - db) || (a.i - b.i);
+            })
+            .map(function(x){ return x.p; });
+        }
+        lista.forEach(function(p){
           visiveis++;
 
           var article = document.createElement("article");
@@ -1246,6 +1384,18 @@
           if (p.insta) {
             instaBtn = '<a class="btn-contact btn-ig" href="https://instagram.com/' + esc(encodeURIComponent(p.insta)) + '" target="_blank" rel="noopener">' + igSvg + ' Instagram</a>';
           }
+          var localHtml = "";
+          if (p.bairro || cepVisitante) {
+            var distHtml = "";
+            if (cepVisitante) {
+              distHtml = (typeof p._dist === "number")
+                ? '<span class="badge-dist">' + esc(formatarDistancia(p._dist)) + '</span>'
+                : '<span class="badge-dist">distância não informada</span>';
+            }
+            localHtml = '<div class="post-local">' + pinSvg +
+              (p.bairro ? '<span>' + esc(p.bairro) + '</span>' : '') + distHtml + '</div>';
+          }
+
           var actions =
             '<div class="post-actions">' +
               '<a class="btn-contact btn-wa" href="https://wa.me/' + esc(p.whats) + '" target="_blank" rel="noopener">' + waSvg + ' WhatsApp</a>' +
@@ -1262,6 +1412,7 @@
             '</div>' +
             '<h3 class="post-looking">' + esc(rotuloCategoria(p.procura)) +
               '<span class="badge-inst">' + esc(p.instrumento) + '</span></h3>' +
+            localHtml +
             '<p class="post-desc">' + esc(p.descricao) + '</p>' +
             actions;
 
@@ -1424,6 +1575,144 @@
         searchInput.focus();
       });
 
+      // ---------- Busca por CEP ("Perto de mim") ----------
+      function mascaraCep(valor){
+        var d = String(valor || "").replace(/\D/g, "").slice(0, 8);
+        return d.length > 5 ? d.slice(0, 5) + "-" + d.slice(5) : d;
+      }
+      function cepDigitos(valor){ return String(valor || "").replace(/\D/g, ""); }
+
+      var cepInput = document.getElementById("cepInput");
+      var cepBtn = document.getElementById("cepBtn");
+      var cepClear = document.getElementById("cepClear");
+      var cepStatus = document.getElementById("cepStatus");
+
+      cepInput.addEventListener("input", function(){
+        cepInput.value = mascaraCep(cepInput.value);
+      });
+      cepInput.addEventListener("keydown", function(e){
+        if (e.key === "Enter") { e.preventDefault(); buscarPorCep(); }
+      });
+      cepBtn.addEventListener("click", buscarPorCep);
+      cepClear.addEventListener("click", function(){
+        cepVisitante = null;
+        posts.forEach(function(p){ delete p._dist; });
+        cepInput.value = "";
+        cepClear.classList.remove("show");
+        mostrarStatusCep("");
+        render();
+      });
+
+      function mostrarStatusCep(texto, erro){
+        cepStatus.textContent = texto || "";
+        cepStatus.classList.toggle("show", !!texto);
+        cepStatus.classList.toggle("erro", !!erro);
+      }
+
+      function distanciaKm(lat1, lon1, lat2, lon2){
+        var R = 6371, rad = Math.PI / 180;
+        var dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
+        var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(lat1 * rad) * Math.cos(lat2 * rad) *
+          Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        return 2 * R * Math.asin(Math.sqrt(a));
+      }
+
+      // Geocodifica um CEP no Nominatim (OpenStreetMap). Devolve
+      // { lat, lon } ou null (não encontrado / falha de rede).
+      // Resultado fica em cache na memória pra não repetir consulta.
+      function geocodificarCep(cep8){
+        if (Object.prototype.hasOwnProperty.call(cacheCep, cep8)) {
+          return Promise.resolve(cacheCep[cep8]);
+        }
+        var url = "https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&postalcode=" + encodeURIComponent(cep8);
+        return fetch(url, { headers: { "Accept": "application/json" } })
+          .then(function(r){ return r.ok ? r.json() : null; })
+          .then(function(dados){
+            var coord = null;
+            if (dados && dados.length) {
+              var lat = parseFloat(dados[0].lat), lon = parseFloat(dados[0].lon);
+              if (isFinite(lat) && isFinite(lon)) coord = { lat: lat, lon: lon };
+            }
+            cacheCep[cep8] = coord;
+            return coord;
+          })
+          .catch(function(){ return null; });
+      }
+
+      function esperar(ms){ return new Promise(function(res){ setTimeout(res, ms); }); }
+
+      function buscarPorCep(){
+        var cep8 = cepDigitos(cepInput.value);
+        if (cep8.length !== 8) {
+          mostrarStatusCep("Digita um CEP válido, com 8 dígitos — ex.: 81730-000.", true);
+          cepInput.focus();
+          return;
+        }
+        cepBtn.disabled = true;
+        cepBtn.textContent = "Buscando…";
+        mostrarStatusCep("Buscando anúncios perto do CEP " + mascaraCep(cep8) + "…");
+
+        geocodificarCep(cep8).then(function(coordVisitante){
+          if (!coordVisitante) {
+            cepBtn.disabled = false;
+            cepBtn.textContent = "Perto de mim";
+            mostrarStatusCep("Não encontrei esse CEP. Confere os números e tenta de novo.", true);
+            return null;
+          }
+          // CEPs únicos dos anúncios, consultados um por vez com pausa
+          // (o Nominatim pede no máximo 1 consulta por segundo).
+          var cepsAnuncios = [];
+          posts.forEach(function(p){
+            var c = cepDigitos(p.cep);
+            if (c.length === 8 && cepsAnuncios.indexOf(c) === -1) cepsAnuncios.push(c);
+          });
+          var cadeia = Promise.resolve();
+          cepsAnuncios.forEach(function(c, idx){
+            cadeia = cadeia.then(function(){
+              var jaTem = Object.prototype.hasOwnProperty.call(cacheCep, c);
+              return geocodificarCep(c).then(function(){
+                if (!jaTem && idx < cepsAnuncios.length - 1) return esperar(1100);
+              });
+            });
+          });
+          return cadeia.then(function(){ return coordVisitante; });
+        }).then(function(coordVisitante){
+          if (!coordVisitante) return;
+          cepVisitante = { cep: cep8, lat: coordVisitante.lat, lon: coordVisitante.lon };
+          var comDistancia = 0;
+          posts.forEach(function(p){
+            var c = cepDigitos(p.cep);
+            var coord = (c.length === 8) ? cacheCep[c] : null;
+            if (coord) {
+              p._dist = distanciaKm(cepVisitante.lat, cepVisitante.lon, coord.lat, coord.lon);
+              comDistancia++;
+            } else {
+              delete p._dist;
+            }
+          });
+          cepBtn.disabled = false;
+          cepBtn.textContent = "Perto de mim";
+          cepClear.classList.add("show");
+          if (comDistancia > 0) {
+            mostrarStatusCep("Mostrando primeiro os anúncios mais perto do CEP " + mascaraCep(cep8) + ".");
+          } else {
+            mostrarStatusCep("Ainda não há anúncios com CEP no mural pra ordenar por distância.");
+          }
+          render();
+        }).catch(function(){
+          cepBtn.disabled = false;
+          cepBtn.textContent = "Perto de mim";
+          mostrarStatusCep("Não consegui buscar agora. Tenta de novo em instantes.", true);
+        });
+      }
+
+      // Máscara do CEP no formulário de anúncio
+      var fCepEl = document.getElementById("fCep");
+      fCepEl.addEventListener("input", function(){
+        fCepEl.value = mascaraCep(fCepEl.value);
+      });
+
       // Modal
       var overlay = document.getElementById("overlay");
       var form = document.getElementById("adForm");
@@ -1471,6 +1760,9 @@
         var nome = document.getElementById("fNome").value.trim();
         var whatsRaw = document.getElementById("fWhats").value.trim();
         var insta = document.getElementById("fInsta").value.trim().replace(/^@+/, "");
+        var bairro = document.getElementById("fBairro").value.trim();
+        var cepRaw = document.getElementById("fCep").value.trim();
+        var cep8 = cepDigitos(cepRaw);
         var desc = descEl.value.trim();
 
         var whatsDigits = whatsRaw.replace(/\D/g, "");
@@ -1478,7 +1770,7 @@
 
         // Bloqueio automático: nome, instrumento ou descrição com palavrão,
         // palavra obscena ou discurso de ódio não são enviados.
-        if (contemPalavraProibida(nome) || contemPalavraProibida(instrumento) || contemPalavraProibida(desc)) {
+        if (contemPalavraProibida(nome) || contemPalavraProibida(instrumento) || contemPalavraProibida(desc) || contemPalavraProibida(bairro) || contemPalavraProibida(cepRaw)) {
           errorBox.textContent = "Seu anúncio contém uma palavra não permitida (palavrão, palavra obscena ou discurso de ódio) e foi bloqueado automaticamente. Revisa o texto e tenta de novo.";
           errorBox.classList.add("show");
           errorBox.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -1490,6 +1782,8 @@
         if (!instrumento) erros.push("escolha o instrumento");
         if (nome.length < 2) erros.push("coloca seu nome");
         if (whatsDigits.length < 12) erros.push("confere o WhatsApp (DDD + número)");
+        if (bairro.length < 2) erros.push("coloca seu bairro / cidade");
+        if (cepRaw && cep8.length !== 8) erros.push("confere o CEP (8 dígitos) ou deixa em branco");
         if (desc.length < 10) erros.push("escreve uma descrição curtinha (mín. 10 caracteres)");
 
         if (erros.length) {
@@ -1509,7 +1803,9 @@
           "O que procura: " + instrumento + "\n" +
           "Descrição: " + desc + "\n" +
           "WhatsApp: " + whatsRaw + "\n" +
-          "Instagram: " + (insta ? "@" + insta : "—");
+          "Instagram: " + (insta ? "@" + insta : "—") + "\n" +
+          "Bairro / cidade: " + bairro + "\n" +
+          "CEP: " + (cep8.length === 8 ? mascaraCep(cep8) : "—");
         window.open(
           "https://web.whatsapp.com/send?phone=554132465900&text=" + encodeURIComponent(mensagem),
           "_blank",
