@@ -94,7 +94,7 @@
         left:50%;
         width:74px;
         height:22px;
-        transform:translateX(-50%) rotate(-2deg);
+        transform:translateX(-50%);
         background:linear-gradient(180deg, rgba(255,250,205,.9), rgba(243,233,175,.78));
         box-shadow:0 1px 2px rgba(59,38,14,.25);
       }
@@ -138,7 +138,7 @@
         left:50%;
         width:92px;
         height:24px;
-        transform:translateX(-50%) rotate(-2deg);
+        transform:translateX(-50%);
         background:linear-gradient(180deg, rgba(255,250,205,.9), rgba(243,233,175,.78));
         box-shadow:0 1px 2px rgba(59,38,14,.25);
       }
@@ -652,7 +652,8 @@
         display:grid;
         grid-template-columns:repeat(auto-fill, minmax(228px, 1fr));
         gap:24px 20px;
-        align-items:start;
+        align-items:stretch;
+        grid-auto-rows:1fr;
       }
       .board .empty{
         background:rgba(255,253,244,.55);
@@ -663,6 +664,9 @@
       .board .empty .empty-title{color:#2B2118}
       .post{
         position:relative;
+        display:flex;
+        flex-direction:column;
+        height:100%;
         background:var(--paper, #FFD93B);
         color:var(--ink);
         border:none;
@@ -671,11 +675,11 @@
         box-shadow:0 10px 18px rgba(59,38,14,.35);
         transition:transform .18s ease, box-shadow .18s ease;
       }
-      #posts .post:nth-child(4n+1){--paper:#FFD93B; transform:rotate(-1.1deg)}
-      #posts .post:nth-child(4n+2){--paper:#FF9F45; transform:rotate(1deg)}
-      #posts .post:nth-child(4n+3){--paper:#D6C48A; transform:rotate(-.6deg)}
-      #posts .post:nth-child(4n){--paper:#92A8C4; transform:rotate(1.2deg)}
-      #posts .post:hover{transform:rotate(0deg); box-shadow:0 14px 24px rgba(59,38,14,.4)}
+      #posts .post:nth-child(4n+1){--paper:#FFD93B}
+      #posts .post:nth-child(4n+2){--paper:#FF9F45}
+      #posts .post:nth-child(4n+3){--paper:#D6C48A}
+      #posts .post:nth-child(4n){--paper:#92A8C4}
+      #posts .post:hover{ box-shadow:0 14px 24px rgba(59,38,14,.4)}
       .post::before{
         content:"";
         position:absolute;
@@ -690,6 +694,7 @@
       .post-cta{
         position:relative;
         min-height:170px;
+        height:100%;
         border:2.5px dashed rgba(43,30,12,.5);
         background:rgba(255,253,244,.45);
         border-radius:3px;
@@ -702,7 +707,7 @@
         padding:20px 16px;
         cursor:pointer;
         text-align:center;
-        transform:rotate(.8deg);
+        
         transition:transform .18s ease, background .18s ease;
       }
       .post-cta:hover{transform:rotate(0deg); background:rgba(255,253,244,.7)}
@@ -835,7 +840,8 @@
       .post-actions{
         display:flex;
         gap:10px;
-        margin-top:16px;
+        margin-top:auto;
+        padding-top:16px;
         flex-wrap:wrap;
       }
       .btn-contact{
