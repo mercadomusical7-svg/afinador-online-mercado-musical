@@ -241,13 +241,16 @@
         display: block; width: clamp(46px, 12vw, 60px); height: auto; aspect-ratio: 1;
         border-radius: 12px; box-shadow: 0 3px 10px rgba(0,0,0,.4);
       }
+      .quadro-cabecalho { display:flex; justify-content:center; }
       .btn-anunciar-quadro {
-        background: rgba(253, 246, 223, .14); color: #fdf6df;
-        border: 1px solid rgba(253, 246, 223, .55);
-        font-size: .9rem; padding: 7px 14px; min-height: 2.5rem;
-        text-shadow: 0 1px 2px rgba(0,0,0,.35);
+        background: #16a34a; color: #fff; border: 3px solid #fff;
+        font-size: 1.35rem; font-weight: 800; padding: 16px 34px; min-height: 3.6rem;
+        border-radius: 999px; box-shadow: 0 6px 18px rgba(0,0,0,.45);
+        text-transform: uppercase; letter-spacing: .02em; margin: 6px auto 14px;
+        animation: pulso-anunciar 1.6s ease-in-out infinite;
       }
-      .btn-anunciar-quadro:hover { background: rgba(253, 246, 223, .28); }
+      .btn-anunciar-quadro:hover { background: #15803d; }
+      @keyframes pulso-anunciar { 0%,100%{transform:scale(1)} 50%{transform:scale(1.045)} }
       .quadro-contagem { color: #efe3c2; margin: 0 0 10px; font-size: .98rem; text-shadow: 0 1px 2px rgba(0,0,0,.4); }
 
       /* ---------- Patrocinadores (carrossel — um post-it duplo por vez) ---------- */
@@ -507,9 +510,9 @@
         <div class="cortica">
           <div class="quadro-cabecalho">
             <h1 class="quadro-titulo sr-only" id="quadro-titulo" title="Voltar para o início">Serviços do Bairro — Campo de Santana</h1>
-            <button class="btn btn-anunciar-quadro" type="button" data-abrir-form>Anunciar meu serviço — é grátis</button>
+            <button class="btn btn-anunciar-quadro" type="button" data-abrir-form>📣 Anunciar meu serviço — é grátis!</button>
           </div>
-          <p class="quadro-contagem" id="quadro-contagem"></p>
+          <p class="quadro-contagem" id="quadro-contagem" style="display:none"></p>
 
           <div class="carrossel" id="carrossel" aria-roledescription="carrossel" aria-label="Empresas patrocinadoras do bairro">
             <button class="car-seta" type="button" id="car-ant" aria-label="Ver patrocinador anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
