@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Serviços do Bairro — Super App (prévia v4)</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;font-family:Barlow,system-ui,sans-serif}
+body{background:#e9e2d6;color:#26303a}
+.wrap{max-width:430px;margin:0 auto;background:#f6f1e7;min-height:100vh}
+.banner{position:sticky;top:0;z-index:5;display:block;width:100%}
+.banner img{width:100%;display:block}
+main{padding:12px 14px 18px}
+
+/* Patrocinados: carrossel no topo, 1 por vez */
+.patro{position:relative;border-radius:18px;overflow:hidden;margin-bottom:12px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.trilho{display:flex;transition:transform .55s ease}
+.slide{min-width:100%;padding:18px 44px 30px;color:#fff;text-align:center;position:relative}
+.slide .tag{position:absolute;top:10px;left:12px;background:rgba(0,0,0,.28);color:#fff;font-size:.64rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:99px}
+.slide .ico{font-size:2.6rem;display:block;margin-top:10px}
+.slide b{font-size:1.45rem;font-weight:900;display:block;line-height:1.1;margin-top:4px}
+.slide p{font-size:.92rem;opacity:.95;margin:4px 0 10px}
+.slide .cta{display:inline-block;background:#fff;color:#26303a;font-weight:900;font-size:.88rem;padding:8px 18px;border-radius:99px;text-decoration:none}
+.s1{background:linear-gradient(135deg,#c0392b,#922b21)}
+.s2{background:linear-gradient(135deg,#0a345c,#14508c)}
+.s3{background:linear-gradient(135deg,#e67e22,#ca6f1e)}
+.s4{background:linear-gradient(135deg,#1d7a6e,#145a51)}
+.seta{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.85);color:#26303a;font-size:1rem;font-weight:900;cursor:pointer;line-height:1}
+.seta.ant{left:8px}.seta.prox{right:8px}
+.pontos{position:absolute;bottom:10px;left:0;right:0;display:flex;gap:6px;justify-content:center;z-index:2}
+.pontos i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer}
+.pontos i.ativo{background:#fff;width:22px;border-radius:99px}
+
+.cep{display:flex;gap:8px;margin-bottom:12px}
+.cep input{flex:1;min-width:0;padding:13px 14px;border:2px solid #0a345c;border-radius:14px;font-size:1rem;font-weight:700;background:#fff}
+.cep button{background:#1d9e4b;color:#fff;border:0;border-radius:14px;padding:0 16px;font-weight:900;font-size:.95rem;white-space:nowrap}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.big{border:0;border-radius:18px;padding:18px 10px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.big .ico{font-size:2rem;display:block}
+.big b{font-size:1.12rem;display:block;margin-top:4px}
+.big span{font-size:.8rem;opacity:.92}
+.b1{background:#0a345c}.b2{background:#8B5A2B}.b3{background:#c0392b}.b4{background:#1d7a6e}
+h2{font-size:1.05rem;font-weight:900;color:#0a345c;margin:4px 0 8px}
+/* Ofertas do dia: carrossel, 1 por vez */
+.ofertas{position:relative;border-radius:18px;overflow:hidden;margin-bottom:16px;box-shadow:0 3px 0 rgba(0,0,0,.15);background:#fff}
+.oferta{min-width:100%;padding:16px 46px 34px;position:relative;text-align:center;border-top:6px solid #c0392b}
+.oferta .selo{position:absolute;top:10px;right:12px;background:#c0392b;color:#fff;font-size:.68rem;font-weight:900;padding:3px 8px;border-radius:99px}
+.oferta .ico{font-size:2.4rem;display:block}
+.oferta b{display:block;font-size:1.25rem;font-weight:900;margin:2px 0}
+.oferta .de{text-decoration:line-through;color:#999;font-size:.9rem}
+.oferta .por{color:#1d9e4b;font-weight:900;font-size:1.5rem}
+.oferta small{color:#777;display:block;margin:2px 0 8px;font-weight:700}
+.oferta .cta{display:inline-block;background:#1d9e4b;color:#fff;font-weight:900;font-size:.88rem;padding:8px 18px;border-radius:99px;text-decoration:none}
+.ofertas .seta{background:rgba(10,52,92,.10);color:#0a345c}
+.ofertas .pontos i{background:rgba(10,52,92,.22)}
+.ofertas .pontos i.ativo{background:#c0392b}
+.anunciar{display:block;width:100%;background:#1d9e4b;color:#fff;border:0;border-radius:99px;padding:15px;font-size:1.1rem;font-weight:900;animation:pulsa 1.6s infinite}
+@keyframes pulsa{50%{transform:scale(1.03)}}
+footer{text-align:center;color:#8a7d68;font-size:.78rem;padding:14px}
+</style></head><body><div class="wrap">
+<a class="banner"><img src="banner-servicos-do-bairro-v5-baixo.png" alt="Serviços do Bairro — Profissionais e lojas perto de você"></a>
+<main>
+
+<!-- Patrocinados no topo: carrossel, 1 por vez -->
+<section class="patro" id="patro" aria-label="Patrocinadores">
+<div class="trilho" id="trilho">
+<div class="slide s1"><span class="tag">Patrocinado</span><span class="ico">🥩</span><b>Açougue do Bairro</b><p>Patinho fresquinho toda sexta — peça pelo WhatsApp</p><a class="cta" href="#">💬 Chamar no WhatsApp</a></div>
+<div class="slide s2"><span class="tag">Patrocinado</span><span class="ico">🧱</span><b>Construção &amp; Cia</b><p>Cimento, areia e entrega rápida no bairro</p><a class="cta" href="#">💬 Chamar no WhatsApp</a></div>
+<div class="slide s3"><span class="tag">Patrocinado</span><span class="ico">🏪</span><b>SUA LOJA AQUI</b><p>Anuncie no topo do portal e apareça pra todo o bairro</p><a class="cta" href="#">Quero anunciar</a></div>
+<div class="slide s4"><span class="tag">Patrocinado</span><span class="ico">💊</span><b>Farmácia Vida</b><p>Entrega grátis no bairro em compras acima de R$ 50</p><a class="cta" href="#">💬 Chamar no WhatsApp</a></div>
+</div>
+<button class="seta ant" id="ant" aria-label="Anterior">‹</button>
+<button class="seta prox" id="prox" aria-label="Próximo">›</button>
+<div class="pontos" id="pontos"></div>
+</section>
+
+<div class="cep"><input placeholder="Seu CEP"><button>📍 Perto de mim</button></div>
+
+<div class="grid4">
+<button class="big b1"><span class="ico">🛠️</span><b>Profissionais</b><span>perto de você</span></button>
+<button class="big b2"><span class="ico">🏪</span><b>Comércio</b><span>lojas do bairro</span></button>
+<button class="big b3"><span class="ico">🏷️</span><b>Ofertas</b><span>de hoje, 24h</span></button>
+<button class="big b4"><span class="ico">💼</span><b>Vagas</b><span>emprego perto</span></button>
+</div>
+
+<h2>🔥 Ofertas de hoje</h2>
+<!-- Ofertas do dia: carrossel, 1 por vez -->
+<section class="ofertas" id="ofertas" aria-label="Ofertas de hoje">
+<div class="trilho" id="trilhoOfertas">
+<div class="oferta"><span class="selo">⏰ acaba em 5h</span><span class="ico">🥩</span><b>Patinho kg</b><span class="de">R$ 42,90</span> <span class="por">R$ 32,90</span><small>Açougue do Bairro · 800m</small><a class="cta" href="#">💬 Pedir no WhatsApp</a></div>
+<div class="oferta"><span class="selo">⏰ acaba em 9h</span><span class="ico">🧱</span><b>Cimento 50kg</b><span class="de">R$ 39,90</span> <span class="por">R$ 34,90</span><small>Construção &amp; Cia · 1,2km</small><a class="cta" href="#">💬 Pedir no WhatsApp</a></div>
+<div class="oferta"><span class="selo">⏰ acaba em 3h</span><span class="ico">🥖</span><b>Pão francês kg</b><span class="de">R$ 18,90</span> <span class="por">R$ 13,90</span><small>Padaria Pão Dourado · 450m</small><a class="cta" href="#">💬 Pedir no WhatsApp</a></div>
+<div class="oferta"><span class="selo">⏰ acaba em 12h</span><span class="ico">🐶</span><b>Ração 10kg</b><span class="de">R$ 119,90</span> <span class="por">R$ 94,90</span><small>Pet do Bairro · 1,5km</small><a class="cta" href="#">💬 Pedir no WhatsApp</a></div>
+</div>
+<button class="seta ant" id="antOfertas" aria-label="Oferta anterior">‹</button>
+<button class="seta prox" id="proxOfertas" aria-label="Próxima oferta">›</button>
+<div class="pontos" id="pontosOfertas"></div>
+</section>
+
+<button class="anunciar">📣 Anunciar é grátis!</button>
+</main>
+<footer>© Serviços do Bairro · Curitiba, Paraná<br>prévia — dados de exemplo</footer>
+</div>
+<script>
+function carrossel(caixaId,trilhoId,antId,proxId,pontosId,intervalo){
+const caixa=document.getElementById(caixaId),trilho=document.getElementById(trilhoId),
+total=trilho.children.length,pontos=document.getElementById(pontosId);
+let atual=0,timer;
+for(let i=0;i<total;i++){const p=document.createElement('i');p.onclick=()=>{ir(i);reiniciar()};pontos.appendChild(p)}
+function ir(i){atual=(i+total)%total;trilho.style.transform='translateX(-'+(atual*100)+'%)';
+[...pontos.children].forEach((p,j)=>p.classList.toggle('ativo',j===atual))}
+function reiniciar(){clearInterval(timer);timer=setInterval(()=>ir(atual+1),intervalo)}
+document.getElementById(antId).onclick=()=>{ir(atual-1);reiniciar()};
+document.getElementById(proxId).onclick=()=>{ir(atual+1);reiniciar()};
+let x0=null;
+caixa.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+caixa.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;
+if(Math.abs(dx)>40){ir(atual+(dx<0?1:-1));reiniciar()}x0=null},{passive:true});
+ir(0);reiniciar();
+}
+carrossel('patro','trilho','ant','prox','pontos',4000);
+carrossel('ofertas','trilhoOfertas','antOfertas','proxOfertas','pontosOfertas',4500);
+</script></body></html>
