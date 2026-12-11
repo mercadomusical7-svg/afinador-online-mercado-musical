@@ -141,6 +141,53 @@
         text-shadow: 0 1px 2px rgba(0,0,0,.4);
       }
       .nota-proximidade[hidden] { display: none; }
+
+      /* ---------- Abas: Profissionais | Lojas (retas, sem inclinação) ---------- */
+      .abas { display: flex; gap: 10px; margin: 4px 0 0; }
+      .abas button {
+        flex: 1 1 0; font: inherit; font-weight: 800; cursor: pointer;
+        border: 1.5px solid rgba(253,246,223,.55); border-radius: 999px;
+        background: rgba(253,246,223,.12); color: #fdf6df;
+        padding: 10px 14px; min-height: 2.75rem;
+        text-shadow: 0 1px 2px rgba(0,0,0,.35);
+      }
+      .abas button[aria-selected="true"] {
+        background: #fdf6df; color: var(--paper-ink); border-color: #fdf6df; text-shadow: none;
+      }
+      .btn-google { background: #2f3e50; color: #fff; }
+      .btn-google:hover { background: #3a4d64; }
+
+      /* ---------- Busca de lojas por CEP (mapa do Google embutido) ---------- */
+      .busca-lojas {
+        background: #fdf6df; color: var(--paper-ink);
+        border-radius: 16px; padding: 24px;
+        box-shadow: 0 4px 14px rgba(40,24,4,.28), inset 0 1px 0 rgba(255,255,255,.7);
+        margin: 28px 0 32px;
+      }
+      .busca-lojas[hidden] { display: none; }
+      .busca-lojas-titulo { margin: 0 0 14px; font-size: 1.05rem; font-weight: 700; }
+      .busca-lojas-linha { display: flex; gap: 12px; flex-wrap: wrap; }
+      .busca-lojas-linha input {
+        flex: 1 1 220px; font: inherit; font-size: 1rem; line-height: 1.3;
+        min-height: 3.375rem; padding: 14px 18px; border-radius: 12px;
+        border: 1.5px solid #d8d0ba; background: #fff; color: var(--paper-ink);
+      }
+      .busca-lojas-linha input:focus { outline: 2px solid #2f3e50; outline-offset: 1px; border-color: #2f3e50; }
+      .btn-buscar-lojas { background: #2f3e50; color: #fff; padding: 10px 22px; }
+      .btn-buscar-lojas:hover { background: #3a4d64; }
+      .erro-cep-lojas {
+        display: none; background: #fbe3dd; border: 1.5px solid #b3402a; color: #7c2413;
+        border-radius: 6px; padding: 10px 12px; font-size: .93rem; font-weight: 600; margin: 14px 0 0;
+      }
+      .erro-cep-lojas.visivel { display: block; }
+      .mapa-lojas { margin-top: 20px; }
+      .mapa-lojas[hidden] { display: none; }
+      .mapa-lojas iframe { display: block; width: 100%; height: 520px; border: 0; border-radius: 12px; background: #e8e2d2; }
+      .mapa-lojas-dica { margin: 12px 0; font-size: .95rem; color: #57503f; }
+      @media (max-width: 560px) {
+        .busca-lojas { padding: 18px; margin: 22px 0 26px; }
+        .mapa-lojas iframe { height: 420px; }
+      }
       @media (max-width: 860px) {
         .filtros-linha { grid-template-columns: 1fr 1fr; gap: 18px; }
       }
@@ -459,6 +506,11 @@
           </div>
           <div class="car-bolinhas" id="car-bolinhas" role="group" aria-label="Patrocinadores"></div>
 
+          <div class="abas" role="tablist" aria-label="O que você procura">
+            <button type="button" role="tab" id="aba-profissionais" aria-selected="true">Profissionais</button>
+            <button type="button" role="tab" id="aba-lojas" aria-selected="false">Lojas</button>
+          </div>
+
           <div class="barra-filtros" role="search" aria-label="Buscar e filtrar profissionais">
             <div class="filtro-busca">
               <label class="sr-only" for="campo-busca">Buscar profissional ou serviço</label>
@@ -488,6 +540,21 @@
             </div>
           </div>
 
+          <div class="busca-lojas" id="busca-lojas" hidden>
+            <p class="busca-lojas-titulo">Encontre lojas de material de construção perto de você</p>
+            <div class="busca-lojas-linha">
+              <label class="sr-only" for="campo-cep-lojas">Seu CEP</label>
+              <input id="campo-cep-lojas" type="text" inputmode="numeric" placeholder="Digite seu CEP — ex.: 81480-000" autocomplete="off" maxlength="9" />
+              <button class="btn btn-buscar-lojas" type="button" id="btn-buscar-lojas">Buscar lojas</button>
+            </div>
+            <p class="erro-cep-lojas" id="erro-cep-lojas" role="alert"></p>
+            <div class="mapa-lojas" id="mapa-lojas" hidden>
+              <iframe id="iframe-mapa-lojas" title="Mapa com lojas de material de construção perto do seu CEP" width="100%" height="520" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+              <p class="mapa-lojas-dica">Toque num marcador no mapa para ver endereço, telefone e horário da loja.</p>
+              <a class="btn btn-google" id="link-maps-lojas" href="#" target="_blank" rel="noopener">Abrir no Google Maps</a>
+            </div>
+          </div>
+
           <p class="nota-proximidade" id="nota-proximidade" hidden>Ordenado do mais perto para o mais longe (distância aproximada pelo CEP).</p>
 
           <div class="grade" id="grade"></div>
@@ -504,7 +571,7 @@
         <ol class="faixa-como-passos">
           <li><strong>1.</strong> O profissional anuncia de graça</li>
           <li><strong>2.</strong> Você chama direto no WhatsApp</li>
-          <li><strong>3.</strong> Depois do serviço, avalia com estrelas</li>
+          <li><strong>3.</strong> Depois do serviço, peça a confirmação e avalie com estrelas</li>
         </ol>
       </section>
 
@@ -562,7 +629,7 @@
         <button class="btn-fechar-x" type="button" id="fechar-modal-id" aria-label="Fechar identificação">×</button>
         <form id="form-id">
           <h2 id="id-titulo">Identifique-se para avaliar</h2>
-          <p class="sub">Sem senha: seu nome e seu WhatsApp são a sua identificação. Vale <strong>uma avaliação por pessoa</strong> para cada profissional — depois de avaliar, não dá para avaliar o mesmo profissional de novo.</p>
+          <p class="sub">Sem senha: seu nome e seu WhatsApp são a sua identificação. Vale <strong>uma avaliação por pessoa</strong> para cada profissional — depois de avaliar, não dá para avaliar o mesmo profissional de novo. Só pode avaliar quem contratou o profissional: depois de se identificar, vamos pedir a confirmação dele no WhatsApp antes de liberar as estrelas.</p>
           <p class="aviso-aprovacao"><strong>Sua avaliação é anônima</strong> — o profissional só vê as estrelas, não quem avaliou. Seu nome e WhatsApp servem só para garantir uma avaliação por pessoa.</p>
           <label>Seu nome
             <input name="nome" type="text" required placeholder="Ex.: Maria Silva" autocomplete="name" />
@@ -575,6 +642,37 @@
             <button class="btn btn-enviar" type="submit">Continuar para avaliar</button>
           </div>
         </form>
+      </div>
+    </div>
+
+    <!-- Pedido de confirmação enviado — aguardando o profissional -->
+    <div class="modal-fundo" id="modal-aguardar-fundo" role="dialog" aria-modal="true" aria-labelledby="aguardar-titulo">
+      <div class="modal">
+        <button class="btn-fechar-x" type="button" id="fechar-modal-aguardar" aria-label="Fechar">×</button>
+        <h2 id="aguardar-titulo">Confirmação pedida!</h2>
+        <p class="sub" id="aguardar-texto">Pedimos a confirmação ao profissional. Assim que ele confirmar no WhatsApp, você poderá avaliar aqui.</p>
+        <label>Link de confirmação
+          <input id="aguardar-link" type="text" readonly />
+        </label>
+        <div class="acoes">
+          <button class="btn btn-wa" type="button" id="aguardar-enviar-wa">Enviar ao profissional no WhatsApp</button>
+          <button class="btn btn-anunciar" type="button" id="aguardar-copiar">Copiar link</button>
+        </div>
+        <p class="dica" style="margin-top:14px;">Depois que ele confirmar, toque em "Avaliar" de novo no cartão dele para dar as estrelas.</p>
+      </div>
+    </div>
+
+    <!-- Confirmação do profissional (aberta pelo link ?confirmar=TOKEN) -->
+    <div class="modal-fundo" id="modal-confirmar-fundo" role="dialog" aria-modal="true" aria-labelledby="confirmar-titulo">
+      <div class="modal">
+        <button class="btn-fechar-x" type="button" id="fechar-modal-confirmar" aria-label="Fechar">×</button>
+        <h2 id="confirmar-titulo">Confirmar avaliação</h2>
+        <p class="sub" id="confirmar-texto">Carregando o pedido de confirmação…</p>
+        <p class="erro-form" id="erro-confirmar" role="alert"></p>
+        <div class="acoes" id="confirmar-acoes" style="display:none">
+          <button class="btn btn-enviar" type="button" id="confirmar-sim">Sim, confirmo</button>
+          <button class="btn btn-anunciar" type="button" id="confirmar-nao">Não, não conheço</button>
+        </div>
       </div>
     </div>
 
@@ -598,8 +696,8 @@
       }
 
       /* Listas de reserva: usadas só se o backend devolver bairros/categorias vazios. */
-      var CATEGORIAS = ["Pintor", "Encanador", "Eletricista", "Faz tudo", "Marido de aluguel", "Pedreiro", "Marceneiro", "Diarista"];
-      var BAIRROS = ["Campo de Santana", "Tatuquara", "Xaxim", "Capão Raso", "Pinheirinho"];
+      var CATEGORIAS = ["Pintor", "Encanador", "Eletricista", "Faz tudo", "Marido de aluguel", "Pedreiro", "Marceneiro", "Diarista", "Frete"];
+      var BAIRROS = ["Campo de Santana", "Tatuquara", "Caximba"];
 
       var CORES = ["#e6dcc8", "#b9d2a8", "#a9c6de", "#f2c894", "#d9d4c5", "#a8d5cf", "#b9c9d6", "#c3cf9f"];
 
@@ -607,6 +705,10 @@
          s = soma das estrelas recebidas · n = número de avaliações · whats = só dígitos. */
       var PROFISSIONAIS = [];
       var PATROCINADORES = [];
+      /* A aba Lojas NÃO usa lista fixa nem a planilha (decisão do Diego,
+         2026-12-10 20:49): o morador digita o CEP e o portal mostra as lojas
+         de material de construção mais próximas num mapa do Google embutido
+         (embed gratuito, sem API paga — ver buscarLojasPorCep). */
 
       /* Situação do carregamento dos dados: "carregando", "ok" ou "erro". */
       var situacao = "carregando";
@@ -636,6 +738,11 @@
       /* Avaliações feitas nesta visita: WhatsApp do profissional (só dígitos) -> { whats, estrelas }.
          Uma avaliação por WhatsApp para cada profissional, sem poder mudar depois. */
       var avaliacoesFeitas = {};
+      /* Confirmação da avaliação (v1.2): pedidos de confirmação desta visita —
+         WhatsApp do profissional (só dígitos) -> { token, link, nome }. */
+      var pedidosConfirmacao = {};
+      var aguardarAlvo = null;
+      var avaliacaoEmAndamento = {};
       /* Identificação de quem avalia: nome + WhatsApp (sem senha — o WhatsApp é a identidade). */
       var identidade = null;
       var pendenteAvalChave = null;
@@ -654,7 +761,7 @@
         return d;
       }
 
-      var estado = { bairro: "Todos", categoria: "Todas", busca: "", ordenar: "melhor", cepVisitante: "" };
+      var estado = { aba: "profissionais", bairro: "Todos", categoria: "Todas", busca: "", ordenar: "melhor", cepVisitante: "" };
       /* Paginação do quadro: mostra 12 post-its por vez; "Ver mais" carrega mais 12. */
       var POR_PAGINA = 12;
       var mostrados = POR_PAGINA;
@@ -676,6 +783,10 @@
       var elOrdenar = document.getElementById("sel-ordenar");
       var elVerMais = document.getElementById("ver-mais");
       var elVerMaisInfo = document.getElementById("ver-mais-info");
+      var abaProf = document.getElementById("aba-profissionais");
+      var abaLojas = document.getElementById("aba-lojas");
+      var barraFiltros = document.querySelector(".barra-filtros");
+      var rotuloBusca = document.querySelector('label[for="campo-busca"]');
       document.getElementById("btn-ver-mais").addEventListener("click", function () {
         mostrados += POR_PAGINA;
         render();
@@ -709,8 +820,8 @@
         } else if (digitos.length === 0) {
           estado.cepVisitante = "";
           if (estado.ordenar === "proximos") {
-            estado.ordenar = "melhor";
-            elOrdenar.value = "melhor";
+            estado.ordenar = estado.aba === "lojas" ? "nome" : "melhor";
+            elOrdenar.value = estado.ordenar;
           }
           mostrados = POR_PAGINA;
           render();
@@ -726,11 +837,56 @@
           return '<option value="' + b + '">' + (b === "Todos" ? "Todos os bairros" : b) + "</option>";
         }).join("");
         filtroBairro.value = estado.bairro;
-        filtroCategoria.innerHTML = ["Todas"].concat(CATEGORIAS).map(function (c) {
+        /* A lista de categorias é a dos serviços dos profissionais — a aba
+           Lojas não usa esses filtros (ela tem a própria busca por CEP). */
+        var cats = CATEGORIAS;
+        if (estado.categoria !== "Todas" && cats.indexOf(estado.categoria) === -1) estado.categoria = "Todas";
+        filtroCategoria.innerHTML = ["Todas"].concat(cats).map(function (c) {
           return '<option value="' + c + '">' + (c === "Todas" ? "Todas as categorias" : c) + "</option>";
         }).join("");
         filtroCategoria.value = estado.categoria;
       }
+      /* Opções de ordenação (só dos profissionais — a aba Lojas não usa
+         ordenação: o resultado é o mapa do Google pelo CEP). */
+      function montarOrdenar() {
+        elOrdenar.innerHTML = '<option value="melhor">Melhor avaliados</option><option value="nome">Nome</option><option value="proximos">Mais próximos</option>';
+        var validas = ["melhor", "nome", "proximos"];
+        if (validas.indexOf(estado.ordenar) === -1) {
+          estado.ordenar = estado.cepVisitante.length === 8 ? "proximos" : "melhor";
+        }
+        elOrdenar.value = estado.ordenar;
+      }
+      function atualizarFaixaComo() {
+        var passos = document.querySelector(".faixa-como-passos");
+        if (!passos) return;
+        if (estado.aba === "lojas") {
+          passos.innerHTML = "<li><strong>1.</strong> Digite seu CEP</li><li><strong>2.</strong> Veja as lojas de material de construção mais próximas no mapa</li><li><strong>3.</strong> Toque na loja para ver endereço e telefone no Google</li>";
+        } else {
+          passos.innerHTML = "<li><strong>1.</strong> O profissional anuncia de graça</li><li><strong>2.</strong> Você chama direto no WhatsApp</li><li><strong>3.</strong> Depois do serviço, peça a confirmação e avalie com estrelas</li>";
+        }
+      }
+      function trocarAba(aba) {
+        if (estado.aba === aba) return;
+        estado.aba = aba;
+        estado.categoria = "Todas";
+        estado.busca = "";
+        elBusca.value = "";
+        mostrados = POR_PAGINA;
+        estado.ordenar = aba === "lojas" ? "nome" : (estado.cepVisitante.length === 8 ? "proximos" : "melhor");
+        abaProf.setAttribute("aria-selected", aba === "profissionais" ? "true" : "false");
+        abaLojas.setAttribute("aria-selected", aba === "lojas" ? "true" : "false");
+        /* A aba Lojas não usa a barra de busca e filtros dos profissionais:
+           ela some e aparece a busca de lojas por CEP com o mapa do Google. */
+        if (barraFiltros) barraFiltros.style.display = aba === "lojas" ? "none" : "";
+        var painelBuscaLojas = document.getElementById("busca-lojas");
+        if (painelBuscaLojas) painelBuscaLojas.hidden = aba !== "lojas";
+        montarSeletores();
+        montarOrdenar();
+        atualizarFaixaComo();
+        render();
+      }
+      abaProf.addEventListener("click", function () { trocarAba("profissionais"); });
+      abaLojas.addEventListener("click", function () { trocarAba("lojas"); });
       filtroBairro.addEventListener("change", function () { estado.bairro = filtroBairro.value; mostrados = POR_PAGINA; render(); });
       filtroCategoria.addEventListener("change", function () { estado.categoria = filtroCategoria.value; mostrados = POR_PAGINA; render(); });
 
@@ -875,6 +1031,169 @@
         }
       }
 
+      /* ---------- Avaliação com confirmação do profissional (v1.2) ----------
+         Só avalia quem contratou: o cliente pede a confirmação, o profissional
+         confirma no WhatsApp pelo link único, e só depois as estrelas são
+         liberadas. Pedido pendente -> modal "aguardar" com o link e o botão
+         de WhatsApp; pedido aprovado -> abre o seletor de estrelas direto. */
+      function portalUrlBase() {
+        try { return window.location.origin + window.location.pathname; }
+        catch (e) { return ""; }
+      }
+      function iniciarAvaliacao(chave) {
+        if (avaliacaoEmAndamento[chave]) return;
+        avaliacaoEmAndamento[chave] = true;
+        fetch(BACKEND_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({ action: "solicitarAvaliacao", profissionalWhats: chave, clienteNome: identidade.nome, clienteWhats: identidade.whats, portalUrl: portalUrlBase() })
+        }).then(function (r) { return r.json(); })
+          .then(function (d) {
+            avaliacaoEmAndamento[chave] = false;
+            if (d && d.ok && d.aprovado) {
+              abrirPicker(chave);
+              return;
+            }
+            if (d && d.ok && d.link) {
+              pedidosConfirmacao[chave] = { token: d.token, link: d.link, nome: d.profissionalNome };
+              abrirModalAguardar(chave, d);
+              return;
+            }
+            if (d && d.jaAvaliou) {
+              avaliacoesFeitas[chave] = { whats: identidade.whats };
+              mostrarToast("Você já avaliou este profissional.");
+              render();
+              return;
+            }
+            mostrarToast(d && d.erro ? d.erro : "Não consegui pedir a confirmação agora. Tente de novo em instantes.");
+          })
+          .catch(function () {
+            avaliacaoEmAndamento[chave] = false;
+            mostrarToast("Não consegui pedir a confirmação agora. Tente de novo em instantes.");
+          });
+      }
+
+      var fundoAguardar = document.getElementById("modal-aguardar-fundo");
+      var aguardarLink = document.getElementById("aguardar-link");
+      var aguardarTexto = document.getElementById("aguardar-texto");
+      var aguardarEnviarWa = document.getElementById("aguardar-enviar-wa");
+      function abrirModalAguardar(chave, d) {
+        aguardarAlvo = chave;
+        aguardarTexto.textContent = "Pedimos a confirmação a " + (d.profissionalNome || "o profissional") + ". Assim que ele confirmar no WhatsApp, você poderá avaliar aqui.";
+        aguardarLink.value = d.link || "";
+        aguardarEnviarWa.innerHTML = iconeWhats() + " Enviar ao profissional no WhatsApp";
+        fundoAguardar.classList.add("aberto");
+        document.body.style.overflow = "hidden";
+      }
+      function fecharModalAguardar() {
+        fundoAguardar.classList.remove("aberto");
+        document.body.style.overflow = "";
+        aguardarAlvo = null;
+      }
+      document.getElementById("fechar-modal-aguardar").addEventListener("click", fecharModalAguardar);
+      fundoAguardar.addEventListener("click", function (e) { if (e.target === fundoAguardar) fecharModalAguardar(); });
+      document.getElementById("aguardar-copiar").addEventListener("click", function () {
+        var link = aguardarLink.value;
+        if (!link) return;
+        function copiado() { mostrarToast("Link copiado!"); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(link).then(copiado, function () {
+            aguardarLink.select();
+            try { document.execCommand("copy"); } catch (e) {}
+            copiado();
+          });
+        } else {
+          aguardarLink.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          copiado();
+        }
+      });
+      aguardarEnviarWa.addEventListener("click", function () {
+        if (!aguardarAlvo) return;
+        var pedido = pedidosConfirmacao[aguardarAlvo];
+        if (!pedido || !pedido.link) return;
+        var digitos = String(aguardarAlvo).replace(/\D/g, "");
+        if (digitos.length === 10 || digitos.length === 11) digitos = "55" + digitos;
+        var texto = "Olá, " + (pedido.nome || "tudo bem") + "! Sou " + identidade.nome + ", contratei você pelo Serviços do Bairro e quero deixar uma avaliação. Pode confirmar que eu contratei você? Toque aqui: " + pedido.link;
+        window.open("https://wa.me/" + digitos + "?text=" + encodeURIComponent(texto), "_blank");
+      });
+
+      /* ---------- Confirmação do profissional (?confirmar=TOKEN) ----------
+         O profissional abre o link que o cliente mandou no WhatsApp e vê
+         quem quer avaliá-lo. "Sim, confirmo" libera as estrelas para o
+         cliente; "Não" só fecha (o pedido continua pendente). */
+      var fundoConfirmar = document.getElementById("modal-confirmar-fundo");
+      var confirmarTexto = document.getElementById("confirmar-texto");
+      var confirmarAcoes = document.getElementById("confirmar-acoes");
+      var confirmarSim = document.getElementById("confirmar-sim");
+      var confirmarNao = document.getElementById("confirmar-nao");
+      var erroConfirmar = document.getElementById("erro-confirmar");
+      var confirmarToken = null;
+      function fecharModalConfirmar() {
+        fundoConfirmar.classList.remove("aberto");
+        document.body.style.overflow = "";
+      }
+      document.getElementById("fechar-modal-confirmar").addEventListener("click", fecharModalConfirmar);
+      fundoConfirmar.addEventListener("click", function (e) { if (e.target === fundoConfirmar) fecharModalConfirmar(); });
+      confirmarSim.addEventListener("click", function () {
+        if (!confirmarToken || confirmarSim.disabled) return;
+        confirmarSim.disabled = true;
+        confirmarSim.textContent = "Confirmando…";
+        fetch(BACKEND_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({ action: "confirmarAvaliacao", token: confirmarToken })
+        }).then(function (r) { return r.json(); })
+          .then(function (d) {
+            confirmarSim.disabled = false;
+            confirmarSim.textContent = "Sim, confirmo";
+            if (d && d.ok) {
+              confirmarAcoes.style.display = "none";
+              confirmarTexto.textContent = "Obrigado! " + (d.clienteNome || "O cliente") + " já pode avaliar você no portal.";
+              mostrarToast("Confirmação registrada. Obrigado!");
+            } else {
+              erroConfirmar.textContent = (d && d.erro) ? d.erro : "Não consegui confirmar agora. Tente de novo em instantes.";
+              erroConfirmar.classList.add("visivel");
+            }
+          })
+          .catch(function () {
+            confirmarSim.disabled = false;
+            confirmarSim.textContent = "Sim, confirmo";
+            erroConfirmar.textContent = "Não consegui confirmar agora. Tente de novo em instantes.";
+            erroConfirmar.classList.add("visivel");
+          });
+      });
+      confirmarNao.addEventListener("click", function () {
+        fecharModalConfirmar();
+        mostrarToast("Tudo bem — sem a sua confirmação, essa avaliação não entra no portal.");
+      });
+      function verificarLinkConfirmacao() {
+        var params = null;
+        try { params = new URLSearchParams(window.location.search); } catch (e) { return; }
+        var token = params.get("confirmar");
+        if (!token) return;
+        confirmarToken = token;
+        fundoConfirmar.classList.add("aberto");
+        document.body.style.overflow = "hidden";
+        fetch(BACKEND_URL + "?action=buscarPedido&token=" + encodeURIComponent(token))
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            if (d && d.ok) {
+              if (d.status === "Aprovado") {
+                confirmarTexto.textContent = "Você já confirmou " + (d.clienteNome || "esse cliente") + " — ele já pode avaliar você no portal.";
+              } else {
+                confirmarTexto.textContent = (d.clienteNome || "Um cliente") + " quer te avaliar no Serviços do Bairro. Você confirma que ele contratou você?";
+                confirmarAcoes.style.display = "";
+              }
+            } else {
+              confirmarTexto.textContent = "Não encontrei esse pedido de confirmação. Peça ao cliente para enviar o link de novo.";
+            }
+          })
+          .catch(function () {
+            confirmarTexto.textContent = "Não consegui carregar o pedido de confirmação agora. Tente abrir o link de novo em instantes.";
+          });
+      }
+
       function criarPostit(p, idx, opcoes) {
         opcoes = opcoes || {};
         var note = document.createElement("article");
@@ -944,6 +1263,9 @@
                         avaliacoesFeitas[chave] = { whats: identidade.whats };
                         mostrarToast("Você já avaliou este profissional.");
                         render();
+                      } else if (d && d.precisaConfirmacao) {
+                        mostrarToast(d.erro || "Peça a confirmação do profissional antes de avaliar.");
+                        iniciarAvaliacao(chave);
                       } else {
                         mostrarToast(d && d.erro ? d.erro : "Não consegui enviar sua avaliação agora. Tente de novo em instantes.");
                       }
@@ -959,8 +1281,12 @@
             picker.addEventListener("mouseleave", function () { pintarPicker(picker, 0); });
             btnAval.addEventListener("click", function () {
               if (!identidade) { abrirModalId(chave); return; }
-              var aberto = picker.classList.toggle("aberto");
-              btnAval.setAttribute("aria-expanded", aberto ? "true" : "false");
+              if (picker.classList.contains("aberto")) {
+                picker.classList.remove("aberto");
+                btnAval.setAttribute("aria-expanded", "false");
+                return;
+              }
+              iniciarAvaliacao(chave);
             });
             note.appendChild(btnAval);
             note.appendChild(picker);
@@ -983,9 +1309,66 @@
         return note;
       }
 
+      /* ---------- Aba Lojas: busca por CEP com mapa do Google embutido ----------
+         Não há lista fixa de lojas (decisão do Diego, 2026-12-10 20:49): o
+         morador digita o CEP e o portal mostra as lojas de material de
+         construção mais próximas num mapa do Google dentro da própria página
+         (embed gratuito, sem API paga e sem chave). A grade de post-its não
+         é usada na aba Lojas — só o painel de busca e o mapa. */
+      function renderLojas() {
+        elTitulo.textContent = "Lojas do bairro";
+        elContagem.textContent = "Digite seu CEP para ver as lojas de material de construção mais próximas no mapa.";
+        elGrade.innerHTML = "";
+        elVerMais.hidden = true;
+      }
+
+      /* Busca de lojas por CEP: monta a busca do Google Maps com o CEP digitado
+         e exibe o resultado num iframe embutido (embed gratuito
+         https://www.google.com/maps?q=...&output=embed — não usa a API do
+         Google Places nem chave de API). Buscar de novo com outro CEP atualiza
+         o mapa. */
+      var elBuscaLojas = document.getElementById("busca-lojas");
+      var elCepLojas = document.getElementById("campo-cep-lojas");
+      var elBtnBuscarLojas = document.getElementById("btn-buscar-lojas");
+      var elErroCepLojas = document.getElementById("erro-cep-lojas");
+      var elMapaLojas = document.getElementById("mapa-lojas");
+      var elIframeMapa = document.getElementById("iframe-mapa-lojas");
+      var elLinkMaps = document.getElementById("link-maps-lojas");
+      function formatarCepLojas(valor) {
+        var d = String(valor || "").replace(/\D/g, "").slice(0, 8);
+        if (d.length > 5) return d.slice(0, 5) + "-" + d.slice(5);
+        return d;
+      }
+      function buscarLojasPorCep() {
+        var digitos = elCepLojas.value.replace(/\D/g, "");
+        if (digitos.length !== 8) {
+          elErroCepLojas.textContent = "Digite um CEP válido (8 dígitos).";
+          elErroCepLojas.classList.add("visivel");
+          elMapaLojas.hidden = true;
+          elCepLojas.focus();
+          return;
+        }
+        elErroCepLojas.classList.remove("visivel");
+        elErroCepLojas.textContent = "";
+        var cepFormatado = digitos.slice(0, 5) + "-" + digitos.slice(5);
+        var termo = "material de construção " + cepFormatado + " Curitiba";
+        elIframeMapa.src = "https://www.google.com/maps?q=" + encodeURIComponent(termo) + "&output=embed";
+        elLinkMaps.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(termo);
+        elMapaLojas.hidden = false;
+      }
+      elCepLojas.addEventListener("input", function () {
+        elCepLojas.value = formatarCepLojas(elCepLojas.value);
+        elErroCepLojas.classList.remove("visivel");
+        elErroCepLojas.textContent = "";
+      });
+      elCepLojas.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); buscarLojasPorCep(); }
+      });
+      elBtnBuscarLojas.addEventListener("click", buscarLojasPorCep);
+
       function render() {
         renderPatrocinadores();
-        elNotaProx.hidden = !(estado.ordenar === "proximos" && estado.cepVisitante.length === 8);
+        elNotaProx.hidden = !(estado.aba === "profissionais" && estado.ordenar === "proximos" && estado.cepVisitante.length === 8);
         var busca = estado.busca.trim().toLowerCase();
         var lista = PROFISSIONAIS.filter(function (p) {
           if (estado.bairro !== "Todos" && p.bairro !== estado.bairro) return false;
@@ -993,6 +1376,7 @@
           if (busca && (p.nome + " " + p.servico + " " + p.desc).toLowerCase().indexOf(busca) === -1) return false;
           return true;
         });
+        if (estado.aba === "lojas") { renderLojas(); return; }
         elTitulo.textContent = estado.bairro === "Todos" ? "Serviços do Bairro — Todos os bairros" : "Serviços do Bairro — " + estado.bairro;
         if (situacao !== "ok") {
           elContagem.textContent = "";
@@ -1143,7 +1527,7 @@
       document.getElementById("fechar-modal").addEventListener("click", fecharModal);
       document.getElementById("previa-fechar").addEventListener("click", fecharModal);
       fundo.addEventListener("click", function (e) { if (e.target === fundo) fecharModal(); });
-      document.addEventListener("keydown", function (e) { if (e.key === "Escape") { fecharModal(); fecharModalId(); } });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") { fecharModal(); fecharModalId(); fecharModalAguardar(); fecharModalConfirmar(); } });
 
       /* ---------- Identificação para avaliar (nome + WhatsApp) ---------- */
       var fundoId = document.getElementById("modal-id-fundo");
@@ -1190,8 +1574,8 @@
         identidade = { nome: nome, whats: whats };
         var alvo = pendenteAvalChave;
         fecharModalId();
-        mostrarToast("Olá, " + nome.split(" ")[0] + "! Agora é só tocar nas estrelas para dar a sua nota.");
-        if (alvo !== null && alvo !== undefined) abrirPicker(alvo);
+        mostrarToast("Olá, " + nome.split(" ")[0] + "! Vou pedir a confirmação do profissional para liberar a sua avaliação.");
+        if (alvo !== null && alvo !== undefined) iniciarAvaliacao(alvo);
       });
 
       /* ---------- Filtro automático de palavras proibidas ---------- */
@@ -1303,7 +1687,10 @@
 
       montarSeletores();
       montarOpcoesFormulario();
+      montarOrdenar();
+      atualizarFaixaComo();
       carregarDados();
+      verificarLinkConfirmacao();
     </script>
   <script>
 /* Mercado Musical — altura automática do iframe/embed (mm-resize) v2.
