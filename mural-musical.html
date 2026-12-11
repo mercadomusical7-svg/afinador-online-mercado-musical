@@ -1552,18 +1552,14 @@
         var acoes = '<a class="btn-contact btn-wa" href="' + esc(linkWhatsAnuncio(p)) + '" target="_blank" rel="noopener">' + waSvg + ' WhatsApp</a>';
         if (p.insta) acoes += '<a class="btn-contact btn-ig" href="https://instagram.com/' + esc(encodeURIComponent(p.insta)) + '" target="_blank" rel="noopener">' + igSvg + ' Instagram</a>';
         document.getElementById("paginaAcoes").innerHTML = acoes;
-        document.getElementById("feed").style.display = "none";
-        var filtros = document.querySelector(".filters-wrap");
-        if (filtros) filtros.style.display = "none";
         var detalhe = document.getElementById("anuncioDetalhe");
+        var feed = document.getElementById("feed");
+        feed.parentNode.insertBefore(detalhe, feed);
         detalhe.classList.add("aberto");
         detalhe.scrollIntoView({block:"start"});
       }
       document.getElementById("voltarMural").addEventListener("click", function(){
         document.getElementById("anuncioDetalhe").classList.remove("aberto");
-        document.getElementById("feed").style.display = "";
-        var filtros = document.querySelector(".filters-wrap");
-        if (filtros) filtros.style.display = "";
         document.getElementById("feed").scrollIntoView({block:"start"});
       });
 
