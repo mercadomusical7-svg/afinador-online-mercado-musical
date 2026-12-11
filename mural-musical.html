@@ -1119,7 +1119,7 @@
           <h2>Mural</h2>
           <span id="feedMeta"></span>
         </div>
-        <div class="approval-note"><strong>Postagem direta:</strong> seu anúncio aparece na hora — um por WhatsApp, sem palavrão nem discurso de ódio.</div>
+        <div class="approval-note"><strong>Postagem direta:</strong> seu anúncio aparece na hora — um por WhatsApp, sem palavrão nem discurso de ódio. <a href="https://wa.me/554132465900?text=Oi!%20Quero%20apagar%20ou%20editar%20meu%20an%C3%BAncio%20no%20Mural%20Musical." target="_blank" rel="noopener">Quer apagar ou editar seu anúncio? Chama a loja no WhatsApp.</a></div>
         <div id="posts"></div>
         <div class="empty" id="emptyState"></div>
       </div>
@@ -1546,6 +1546,8 @@
         if (e.target === this) fecharDetalhe();
       });
 
+      var editando = null;
+      function meuCodigo(p){ try { return localStorage.getItem("mm_mural_" + String(p.whats||"").replace(/\D/g,"")) || ""; } catch(e){ return ""; } }
       function abrirPaginaAnuncio(p){
         document.getElementById("paginaNome").textContent = p.nome;
         document.getElementById("paginaMeta").textContent =
@@ -1955,14 +1957,16 @@
         // uma vez por WhatsApp (dedupe no backend).
         if (BACKEND_URL) {
           fetch(BACKEND_URL, { method: "POST", headers: { "Content-Type": "text/plain" },
-            body: JSON.stringify({ acao: "publicar", nome: nome, procura: procura,
+            body: JSON.stringify({ acao: editando ? "editar" : "publicar", codigo: editando || "", nome: nome, procura: procura,
               instrumento: instrumento, descricao: desc, whats: whatsDigits,
               insta: insta, bairro: bairro, cep: cepRaw }) })
           .then(function(r){ return r.json(); })
           .then(function(j){
             if (j && j.ok) {
+              if (j.codigo) { try { localStorage.setItem("mm_mural_" + whatsDigits, j.codigo); } catch(e){} }
+              editando = null;
               form.reset(); document.getElementById("charCount").textContent = "0";
-              fecharForm(); mostrarToast("Anúncio publicado no mural! 🎉");
+              fecharForm(); mostrarToast(j.codigo ? "Anúncio publicado no mural! 🎉" : "Anúncio atualizado! ✅");
               carregarBackend();
             } else if (j && j.erro === "ja_publicou") {
               errorBox.textContent = "Esse WhatsApp já tem um anúncio no mural — é um por número. Pra alterar, chama a loja no (41) 3246-5900.";
