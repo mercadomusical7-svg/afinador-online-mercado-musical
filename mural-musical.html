@@ -825,6 +825,13 @@
         -webkit-box-orient:vertical;
         overflow:hidden;
       }
+      .btn-ler-mais{
+        margin-top:8px; padding:6px 0; background:none; border:none;
+        font:inherit; font-weight:800; font-size:.92rem; color:var(--ink);
+        text-decoration:underline; cursor:pointer;
+      }
+      .detalhe-desc{font-size:1.05rem; line-height:1.6; white-space:pre-wrap; margin:12px 0 4px}
+      .detalhe-meta{font-weight:700; color:var(--muted); margin-top:6px}
       .post-actions{
         display:flex;
         gap:10px;
@@ -1186,6 +1193,20 @@
     </div>
 
     <!-- Configuração -->
+    <div class="overlay" id="detalheOverlay" role="dialog" aria-modal="true" aria-labelledby="detalheNome">
+      <div class="sheet">
+        <div class="sheet-head">
+          <div>
+            <h2 id="detalheNome"></h2>
+            <p class="detalhe-meta" id="detalheMeta"></p>
+          </div>
+          <button type="button" class="btn-close" id="detalheFechar" aria-label="Fechar">×</button>
+        </div>
+        <p class="detalhe-desc" id="detalheDesc"></p>
+        <div class="post-actions" id="detalheAcoes"></div>
+      </div>
+    </div>
+
     <div class="overlay" id="configOverlay" role="dialog" aria-modal="true" aria-labelledby="configTitle">
       <div class="sheet">
         <div class="sheet-head">
@@ -1427,7 +1448,13 @@
               '<span class="badge-inst">' + esc(p.instrumento) + '</span></h3>' +
             localHtml +
             '<p class="post-desc">' + esc(p.descricao) + '</p>' +
+            (p.descricao && p.descricao.length > 110 ? '<button type="button" class="btn-ler-mais">Ler anúncio inteiro</button>' : '') +
             actions;
+
+          var lerBtn = article.querySelector(".btn-ler-mais");
+          if (lerBtn) lerBtn.addEventListener("click", function(){ abrirDetalhe(p); });
+          var descEl = article.querySelector(".post-desc");
+          if (descEl) descEl.addEventListener("click", function(){ abrirDetalhe(p); });
 
           postsEl.appendChild(article);
         });
@@ -1455,6 +1482,26 @@
         }
         renderFilterOptions();
       }
+
+      function abrirDetalhe(p){
+        document.getElementById("detalheNome").textContent = p.nome;
+        document.getElementById("detalheMeta").textContent =
+          rotuloCategoria(p.procura) + " — " + p.instrumento + (p.bairro ? " · " + p.bairro : "");
+        document.getElementById("detalheDesc").textContent = p.descricao || "";
+        var acoes = '<a class="btn-contact btn-wa" href="https://wa.me/' + esc(p.whats) + '" target="_blank" rel="noopener">' + waSvg + ' WhatsApp</a>';
+        if (p.insta) acoes += '<a class="btn-contact btn-ig" href="https://instagram.com/' + esc(encodeURIComponent(p.insta)) + '" target="_blank" rel="noopener">' + igSvg + ' Instagram</a>';
+        document.getElementById("detalheAcoes").innerHTML = acoes;
+        document.getElementById("detalheOverlay").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function fecharDetalhe(){
+        document.getElementById("detalheOverlay").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      document.getElementById("detalheFechar").addEventListener("click", fecharDetalhe);
+      document.getElementById("detalheOverlay").addEventListener("click", function(e){
+        if (e.target === this) fecharDetalhe();
+      });
 
       function renderEmptyState(){
         emptyEl.innerHTML = "";
