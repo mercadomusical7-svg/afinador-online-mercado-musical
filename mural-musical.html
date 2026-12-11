@@ -1086,7 +1086,7 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
           Quero anunciar
         </button>
-        <div class="micro">Sem login e sem senha — é só preencher e enviar. O anúncio só aparece depois da aprovação da loja.</div>
+        <div class="micro">Sem login e sem senha — é só preencher e enviar. Um anúncio por WhatsApp.</div>
       </div>
     </header>
 
@@ -1962,7 +1962,7 @@
           .then(function(j){
             if (j && j.ok) {
               form.reset(); document.getElementById("charCount").textContent = "0";
-              fecharForm(); mostrarToast((procura === "aulas" || procura === "estudio") ? "Anúncio publicado no mural! 🎉" : "Anúncio enviado! Ele aparece no mural depois da aprovação da loja. ✅");
+              fecharForm(); mostrarToast("Anúncio publicado no mural! 🎉");
               carregarBackend();
             } else if (j && j.erro === "ja_publicou") {
               errorBox.textContent = "Esse WhatsApp já tem um anúncio no mural — é um por número. Pra alterar, chama a loja no (41) 3246-5900.";
