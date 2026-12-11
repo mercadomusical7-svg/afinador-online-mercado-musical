@@ -1119,7 +1119,7 @@
           <h2>Mural</h2>
           <span id="feedMeta"></span>
         </div>
-        <div class="approval-note"><strong>Postagem direta:</strong> seu anúncio aparece na hora — um por WhatsApp, sem palavrão nem discurso de ódio. <a href="https://wa.me/554132465900?text=Oi!%20Quero%20apagar%20ou%20editar%20meu%20an%C3%BAncio%20no%20Mural%20Musical." target="_blank" rel="noopener">Quer apagar ou editar seu anúncio? Chama a loja no WhatsApp.</a></div>
+        <div class="approval-note"><a href="https://wa.me/554132465900?text=Oi!%20Quero%20apagar%20ou%20editar%20meu%20an%C3%BAncio%20no%20Mural%20Musical." target="_blank" rel="noopener">Precisa apagar ou editar seu anúncio? Chama a loja no WhatsApp</a></div>
         <div id="posts"></div>
         <div class="empty" id="emptyState"></div>
       </div>
@@ -1143,7 +1143,7 @@
         <div class="sheet-head">
           <div>
             <h2 id="sheetTitle">Anunciar no mural</h2>
-            <p>Preenche aí embaixo e envia. Seu anúncio aparece no mural na hora.</p>
+            <p>Preenche aí embaixo e envia.</p>
           </div>
           <button class="btn-close" id="closeForm" type="button" aria-label="Fechar formulário">✕</button>
         </div>
@@ -1208,11 +1208,11 @@
             <div class="hint charcount"><span id="charCount">0</span>/140</div>
           </div>
 
-          <p class="form-note">Anúncio só em texto, sem foto. Ao enviar, abre o WhatsApp com a mensagem pronta pra loja — o anúncio só aparece no mural depois que a loja aprovar.</p>
+          <p class="form-note">Anúncio só em texto, sem foto.</p>
 
           <p class="form-block-note"><strong>Aviso:</strong> anúncios com palavrões, palavras obscenas ou discurso de ódio são bloqueados automaticamente e não são enviados. Se o texto tiver alguma palavra não permitida, o envio é interrompido e você precisa revisar o que escreveu.</p>
 
-          <button class="btn-postar" type="submit">Enviar pra aprovação</button>
+          <button class="btn-postar" type="submit">Publicar anúncio</button>
         </form>
       </div>
     </div>
@@ -1253,8 +1253,6 @@
         </div>
         <div class="config-msg" id="configMsg"></div>
 
-        <h3 class="config-h">Aprovação dos anúncios</h3>
-        <p class="config-p">Todo mundo posta direto, um anúncio por WhatsApp.</p>
       </div>
     </div>
 
@@ -1953,8 +1951,8 @@
           return;
         }
 
-        // Escola (aulas) e estúdio postam DIRETO (Diego, 2026-12-11),
-        // uma vez por WhatsApp (dedupe no backend).
+        // Todas as categorias postam direto no backend (Diego, 2026-12-11),
+        // uma vez por WhatsApp (dedupe no backend), sem abrir o WhatsApp.
         if (BACKEND_URL) {
           fetch(BACKEND_URL, { method: "POST", headers: { "Content-Type": "text/plain" },
             body: JSON.stringify({ acao: editando ? "editar" : "publicar", codigo: editando || "", nome: nome, procura: procura,
@@ -1982,9 +1980,8 @@
           return;
         }
 
-        // Demais categorias: anúncio vai pra loja pelo WhatsApp: abre o WhatsApp Web com a
-        // mensagem pronta pro número da loja. Ele NÃO entra no mural na hora —
-        // só aparece aqui depois que a loja aprovar.
+        // Fallback apenas se BACKEND_URL estiver vazio (não é o fluxo atual):
+        // abre o WhatsApp com a mensagem pronta pro número da loja.
         var mensagem =
           "*Novo anúncio para o Mural Musical*\n\n" +
           "Nome: " + nome + "\n" +
