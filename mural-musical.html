@@ -1310,6 +1310,12 @@
           .replace(/'/g, "&#39;");
       }
 
+      function linkWhatsAnuncio(p){
+        var texto = "Oi! Vim pelo Mural Musical da Loja Mercado Musical e vi o anúncio de vocês (" +
+          rotuloCategoria(p.procura) + " — " + p.instrumento + "). Pode me passar mais informações?";
+        return "https://wa.me/" + p.whats + "?text=" + encodeURIComponent(texto);
+      }
+
       function inicial(nome){
         var limpo = String(nome || "?").trim();
         return limpo ? limpo.charAt(0).toUpperCase() : "?";
@@ -1444,7 +1450,7 @@
 
           var actions =
             '<div class="post-actions">' +
-              '<a class="btn-contact btn-wa" href="https://wa.me/' + esc(p.whats) + '" target="_blank" rel="noopener">' + waSvg + ' WhatsApp</a>' +
+              '<a class="btn-contact btn-wa" href="' + esc(linkWhatsAnuncio(p)) + '" target="_blank" rel="noopener">' + waSvg + ' WhatsApp</a>' +
               instaBtn +
             '</div>';
 
@@ -1500,7 +1506,7 @@
         document.getElementById("detalheMeta").textContent =
           rotuloCategoria(p.procura) + " — " + p.instrumento + (p.bairro ? " · " + p.bairro : "");
         document.getElementById("detalheDesc").textContent = p.descricao || "";
-        var acoes = '<a class="btn-contact btn-wa" href="https://wa.me/' + esc(p.whats) + '" target="_blank" rel="noopener">' + waSvg + ' WhatsApp</a>';
+        var acoes = '<a class="btn-contact btn-wa" href="' + esc(linkWhatsAnuncio(p)) + '" target="_blank" rel="noopener">' + waSvg + ' WhatsApp</a>';
         if (p.insta) acoes += '<a class="btn-contact btn-ig" href="https://instagram.com/' + esc(encodeURIComponent(p.insta)) + '" target="_blank" rel="noopener">' + igSvg + ' Instagram</a>';
         document.getElementById("detalheAcoes").innerHTML = acoes;
         document.getElementById("detalheOverlay").classList.add("open");
