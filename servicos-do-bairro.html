@@ -14,7 +14,7 @@
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
 
       .banner-topo{position:sticky; top:0; z-index:40; display:block; width:calc(100% + 32px); margin:-20px -16px 16px; padding:0; background:#0a345c; border:none; cursor:pointer}
-      .logo-home.banner-topo img{width:100% !important; max-width:100%; height:auto !important; aspect-ratio:auto !important; object-fit:contain; display:block; border-radius:0; box-shadow:none}
+      .logo-home.banner-topo img{width:100% !important; max-width:100%; height:auto !important; max-height:150px; aspect-ratio:auto !important; object-fit:cover; object-position:center; display:block; border-radius:0; box-shadow:none}
     </style>
     <style>
       :root {
@@ -244,7 +244,7 @@
       .quadro-cabecalho { display:flex; justify-content:center; }
       .btn-anunciar-quadro {
         background: #16a34a; color: #fff; border: 3px solid #fff;
-        font-size: 1.35rem; font-weight: 800; padding: 16px 34px; min-height: 3.6rem;
+        font-size: 1.15rem; font-weight: 800; padding: 12px 28px; min-height: 3rem;
         border-radius: 999px; box-shadow: 0 6px 18px rgba(0,0,0,.45);
         text-transform: uppercase; letter-spacing: .02em; margin: 6px auto 14px;
         animation: pulso-anunciar 1.6s ease-in-out infinite;
@@ -510,7 +510,7 @@
         <div class="cortica">
           <div class="quadro-cabecalho">
             <h1 class="quadro-titulo sr-only" id="quadro-titulo" title="Voltar para o início">Serviços do Bairro — Campo de Santana</h1>
-            <button class="btn btn-anunciar-quadro" type="button" data-abrir-form>📣 Anunciar meu serviço — é grátis!</button>
+            <button class="btn btn-anunciar-quadro" type="button" data-abrir-form>📣 Anunciar é grátis!</button>
           </div>
           <p class="quadro-contagem" id="quadro-contagem" style="display:none"></p>
 
