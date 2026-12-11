@@ -1119,7 +1119,7 @@
           <h2>Mural</h2>
           <span id="feedMeta"></span>
         </div>
-        <div class="approval-note"><strong>Aprovação da loja:</strong> anúncio novo não aparece na hora — cada um é conferido pela loja antes de entrar no mural.</div>
+        <div class="approval-note"><strong>Postagem direta:</strong> seu anúncio aparece na hora — um por WhatsApp, sem palavrão nem discurso de ódio.</div>
         <div id="posts"></div>
         <div class="empty" id="emptyState"></div>
       </div>
@@ -1143,7 +1143,7 @@
         <div class="sheet-head">
           <div>
             <h2 id="sheetTitle">Anunciar no mural</h2>
-            <p>Preenche aí embaixo e envia. Seu anúncio vai pra aprovação da loja e só aparece no mural depois de aprovado.</p>
+            <p>Preenche aí embaixo e envia. Seu anúncio aparece no mural na hora.</p>
           </div>
           <button class="btn-close" id="closeForm" type="button" aria-label="Fechar formulário">✕</button>
         </div>
@@ -1254,11 +1254,11 @@
         <div class="config-msg" id="configMsg"></div>
 
         <h3 class="config-h">Aprovação dos anúncios</h3>
-        <p class="config-p">Todo anúncio novo passa pela aprovação da loja antes de aparecer no mural.</p>
+        <p class="config-p">Todo mundo posta direto, um anúncio por WhatsApp.</p>
       </div>
     </div>
 
-    <div class="toast" id="toast">Anúncio enviado para aprovação da loja! Ele aparece no mural depois de aprovado.</div>
+    <div class="toast" id="toast">Anúncio publicado no mural! 🎉</div>
 
     <script>
       var categorias = [
@@ -1510,7 +1510,7 @@
         cta.innerHTML =
           '<span class="cta-plus" aria-hidden="true">+</span>' +
           '<span class="cta-title">Cole seu anúncio aqui</span>' +
-          '<span class="cta-sub">É grátis: preenche o cadastro e, depois da aprovação da loja, seu recado entra no mural.</span>';
+          '<span class="cta-sub">É grátis: preenche o cadastro e seu recado entra no mural na hora.</span>';
         cta.addEventListener("click", abrirForm);
         postsEl.appendChild(cta);
 
