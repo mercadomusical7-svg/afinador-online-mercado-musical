@@ -59,6 +59,13 @@ footer{text-align:center;color:#8a7d68;font-size:.78rem;padding:14px}
 .voltar{background:#0a345c;color:#fff;border:0;border-radius:99px;padding:10px 18px;font-weight:900;cursor:pointer;margin-bottom:12px}
 .secao h2{font-size:1.35rem;margin-bottom:4px}.secao .sub{color:#777;font-weight:700;margin-bottom:12px}
 .posts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* Profissionais: carrossel de post-its, 4 por vez (2x2) */
+.prof-carrossel{position:relative;overflow:hidden;border-radius:18px;background:#e9dcc3;padding:14px 0 34px;box-shadow:inset 0 0 0 3px #d9c49a}
+.prof-pagina{min-width:100%;padding:4px 40px}
+.prof-carrossel .seta{background:rgba(10,52,92,.12);color:#0a345c}
+.prof-carrossel .pontos{bottom:10px}
+.prof-carrossel .pontos i{background:rgba(10,52,92,.25)}
+.prof-carrossel .pontos i.ativo{background:#0a345c}
 .post{background:#fff3a6;border-radius:6px;padding:22px 12px 14px;text-align:center;position:relative;box-shadow:0 3px 6px rgba(0,0,0,.15)}
 .post:before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:#f4c542;box-shadow:inset -2px -2px 3px rgba(0,0,0,.25)}
 .post .serv{font-size:1.15rem;font-weight:900;text-transform:uppercase;color:#26303a}
@@ -69,7 +76,7 @@ footer{text-align:center;color:#8a7d68;font-size:.78rem;padding:14px}
 .card b{font-size:1.1rem}.card .meta{color:#777;font-weight:700;font-size:.85rem}
 .card .preco{color:#1d9e4b;font-weight:900;font-size:1.3rem}.card .de{text-decoration:line-through;color:#999}
 .selo2{background:#c0392b;color:#fff;border-radius:99px;padding:2px 8px;font-size:.68rem;font-weight:900}
-@media(max-width:380px){.posts{grid-template-columns:1fr}}
+@media(max-width:380px){.prof-pagina{padding:4px 34px}.post .serv{font-size:.98rem}.post{padding:20px 8px 12px}}
 @media(min-width:700px){body{background:#e9e0cf}.wrap{max-width:760px;box-shadow:0 0 32px rgba(0,0,0,.18)}}
 </style></head><body><div class="wrap">
 <a class="banner" href="#" onclick="voltarHome();return false" title="Voltar pra home"><img src="banner-servicos-do-bairro.png" alt="Serviços do Bairro — Profissionais e lojas perto de você"></a>
@@ -113,12 +120,17 @@ footer{text-align:center;color:#8a7d68;font-size:.78rem;padding:14px}
 
 <button class="anunciar">📣 Anunciar é grátis!</button></div>
 
-<section class="secao oculto" id="aba-profissionais"><button class="voltar" onclick="voltarHome()">‹ Voltar</button><h2>🛠️ Profissionais</h2><p class="sub">Perto de você, pelo seu CEP</p><div class="posts">
-<div class="post"><div class="serv">Eletricista</div><b>João Silva</b><div class="stars">★★★★★</div><p>Instalações e reparos · Xaxim</p><a class="wa" href="#">💬 WhatsApp</a></div>
-<div class="post"><div class="serv">Encanador</div><b>Maria Souza</b><div class="stars">★★★★★</div><p>Vazamentos e desentupimento</p><a class="wa" href="#">💬 WhatsApp</a></div>
-<div class="post"><div class="serv">Diarista</div><b>Ana Paula</b><div class="stars">★★★★★</div><p>Limpeza residencial · Boqueirão</p><a class="wa" href="#">💬 WhatsApp</a></div>
-<div class="post"><div class="serv">Pintor</div><b>Carlos Lima</b><div class="stars">★★★★★</div><p>Pintura interna e externa</p><a class="wa" href="#">💬 WhatsApp</a></div>
-</div></section>
+<section class="secao oculto" id="aba-profissionais"><button class="voltar" onclick="voltarHome()">‹ Voltar</button><h2>🛠️ Profissionais</h2><p class="sub">Perto de você, pelo seu CEP — arrasta pro lado, 4 por vez</p>
+<section class="prof-carrossel" id="profissionais" aria-label="Profissionais, 4 por vez">
+<div class="trilho" id="trilhoProfissionais">
+<div class="prof-pagina"><div class="posts"><div class="post"><div class="serv">Eletricista</div><b>João Silva</b><div class="stars">★★★★★</div><p>Instalações e reparos · Xaxim</p><a class="wa" href="#">💬 WhatsApp</a></div><div class="post"><div class="serv">Encanador</div><b>Maria Souza</b><div class="stars">★★★★★</div><p>Vazamentos e desentupimento</p><a class="wa" href="#">💬 WhatsApp</a></div><div class="post"><div class="serv">Diarista</div><b>Ana Paula</b><div class="stars">★★★★★</div><p>Limpeza residencial · Boqueirão</p><a class="wa" href="#">💬 WhatsApp</a></div><div class="post"><div class="serv">Pintor</div><b>Carlos Lima</b><div class="stars">★★★★★</div><p>Pintura interna e externa</p><a class="wa" href="#">💬 WhatsApp</a></div></div></div>
+<div class="prof-pagina"><div class="posts"><div class="post"><div class="serv">Marceneiro</div><b>Roberto Alves</b><div class="stars">★★★★★</div><p>Móveis sob medida</p><a class="wa" href="#">💬 WhatsApp</a></div><div class="post"><div class="serv">Pedreiro</div><b>José Santos</b><div class="stars">★★★★★</div><p>Reformas e reparos</p><a class="wa" href="#">💬 WhatsApp</a></div><div class="post"><div class="serv">Manicure</div><b>Fernanda Costa</b><div class="stars">★★★★★</div><p>Unhas em casa · Xaxim</p><a class="wa" href="#">💬 WhatsApp</a></div><div class="post"><div class="serv">Barbearia</div><b>Barbearia do Zé</b><div class="stars">★★★★★</div><p>Corte e barba · Boqueirão</p><a class="wa" href="#">💬 WhatsApp</a></div></div></div>
+<div class="prof-pagina"><div class="posts"><div class="post"><div class="serv">Frete</div><b>Marcos Fretes</b><div class="stars">★★★★★</div><p>Mudanças e entregas</p><a class="wa" href="#">💬 WhatsApp</a></div><div class="post"><div class="serv">Faz Tudo</div><b>Paulo Mendes</b><div class="stars">★★★★★</div><p>Pequenos reparos em casa</p><a class="wa" href="#">💬 WhatsApp</a></div><div class="post"><div class="serv">Jardineiro</div><b>Luiz Ferreira</b><div class="stars">★★★★★</div><p>Jardins e poda</p><a class="wa" href="#">💬 WhatsApp</a></div><div class="post"><div class="serv">Costureira</div><b>Dona Rita</b><div class="stars">★★★★★</div><p>Ajustes e consertos</p><a class="wa" href="#">💬 WhatsApp</a></div></div></div>
+</div>
+<button class="seta ant" id="antProfissionais" aria-label="Profissionais anteriores">‹</button>
+<button class="seta prox" id="proxProfissionais" aria-label="Próximos profissionais">›</button>
+<div class="pontos" id="pontosProfissionais"></div>
+</section></section>
 
 <section class="secao oculto" id="aba-comercio"><button class="voltar" onclick="voltarHome()">‹ Voltar</button><h2>🏪 Comércio do bairro</h2><p class="sub">Lojas perto de você</p>
 <div class="card"><b>🥩 Açougue do Bairro</b><div class="meta">Açougue · 800m · Xaxim</div><p>Carnes frescas todo dia</p><a class="wa" href="#">💬 WhatsApp</a></div>
@@ -167,4 +179,5 @@ function voltarHome(){document.querySelectorAll('.secao').forEach(x=>x.classList
 document.getElementById('tela-home').classList.remove('oculto');window.scrollTo({top:0,behavior:'smooth'})}
 carrossel('patro','trilho','ant','prox','pontos',4000);
 carrossel('ofertas','trilhoOfertas','antOfertas','proxOfertas','pontosOfertas',4500);
+carrossel('profissionais','trilhoProfissionais','antProfissionais','proxProfissionais','pontosProfissionais',5000);
 </script></body></html>
