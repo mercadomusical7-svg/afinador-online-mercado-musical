@@ -13,8 +13,8 @@
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
 
-      .banner-topo{flex:1 1 100%; width:100%; padding:0; background:none; border:none; cursor:pointer}
-      .logo-home.banner-topo img{width:100% !important; max-width:100%; height:auto !important; display:block; border-radius:14px}
+      .banner-topo{position:sticky; top:0; z-index:40; display:block; width:calc(100% + 32px); margin:-20px -16px 16px; padding:0; background:#0a345c; border:none; cursor:pointer}
+      .logo-home.banner-topo img{width:100% !important; max-width:100%; height:auto !important; display:block; border-radius:0}
     </style>
     <style>
       :root {
@@ -502,10 +502,10 @@
   </head>
   <body>
     <div class="wrap">
+      <button type="button" class="logo-home banner-topo" id="logo-home" aria-label="Serviços do Bairro — voltar para o início" title="Voltar para o início"><img src="banner-servicos-do-bairro.png" alt="Serviços do Bairro — Profissionais e lojas perto de você" /></button>
       <div class="moldura">
         <div class="cortica">
           <div class="quadro-cabecalho">
-            <button type="button" class="logo-home banner-topo" id="logo-home" aria-label="Serviços do Bairro — voltar para o início" title="Voltar para o início"><img src="banner-servicos-do-bairro.png" alt="Serviços do Bairro — Profissionais e lojas perto de você" /></button>
             <h1 class="quadro-titulo sr-only" id="quadro-titulo" title="Voltar para o início">Serviços do Bairro — Campo de Santana</h1>
             <button class="btn btn-anunciar-quadro" type="button" data-abrir-form>Anunciar meu serviço — é grátis</button>
           </div>
