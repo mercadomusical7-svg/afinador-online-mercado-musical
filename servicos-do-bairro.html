@@ -12,6 +12,9 @@
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      .banner-topo{flex:1 1 100%; padding:0; background:none; border:none; cursor:pointer}
+      .banner-topo img{width:100%; height:auto; display:block; border-radius:14px}
     </style>
     <style>
       :root {
@@ -502,8 +505,8 @@
       <div class="moldura">
         <div class="cortica">
           <div class="quadro-cabecalho">
-            <button type="button" class="logo-home" id="logo-home" aria-label="Serviços do Bairro — voltar para o início" title="Voltar para o início"><img src="logo-servicos-do-bairro.png" alt="Logo Serviços do Bairro" width="60" height="60" /></button>
-            <h1 class="quadro-titulo" id="quadro-titulo" title="Voltar para o início">Serviços do Bairro — Campo de Santana</h1>
+            <button type="button" class="logo-home banner-topo" id="logo-home" aria-label="Serviços do Bairro — voltar para o início" title="Voltar para o início"><img src="banner-servicos-do-bairro.png" alt="Serviços do Bairro — Profissionais e lojas perto de você" /></button>
+            <h1 class="quadro-titulo sr-only" id="quadro-titulo" title="Voltar para o início">Serviços do Bairro — Campo de Santana</h1>
             <button class="btn btn-anunciar-quadro" type="button" data-abrir-form>Anunciar meu serviço — é grátis</button>
           </div>
           <p class="quadro-contagem" id="quadro-contagem"></p>
