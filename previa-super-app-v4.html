@@ -54,9 +54,25 @@ h2{font-size:1.05rem;font-weight:900;color:#0a345c;margin:4px 0 8px}
 .anunciar{display:block;width:100%;background:#1d9e4b;color:#fff;border:0;border-radius:99px;padding:15px;font-size:1.1rem;font-weight:900;animation:pulsa 1.6s infinite}
 @keyframes pulsa{50%{transform:scale(1.03)}}
 footer{text-align:center;color:#8a7d68;font-size:.78rem;padding:14px}
+
+.oculto{display:none!important}
+.voltar{background:#0a345c;color:#fff;border:0;border-radius:99px;padding:10px 18px;font-weight:900;cursor:pointer;margin-bottom:12px}
+.secao h2{font-size:1.35rem;margin-bottom:4px}.secao .sub{color:#777;font-weight:700;margin-bottom:12px}
+.posts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.post{background:#fff3a6;border-radius:6px;padding:22px 12px 14px;text-align:center;position:relative;box-shadow:0 3px 6px rgba(0,0,0,.15)}
+.post:before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:#f4c542;box-shadow:inset -2px -2px 3px rgba(0,0,0,.25)}
+.post .serv{font-size:1.15rem;font-weight:900;text-transform:uppercase;color:#26303a}
+.post b{display:block;margin:4px 0}.post .stars{color:#e6a817;font-size:1.1rem;letter-spacing:2px}
+.post p,.card p{font-size:.88rem;color:#555;margin:4px 0 10px}
+.wa{display:inline-block;background:#1d9e4b;color:#fff;text-decoration:none;font-weight:900;padding:8px 14px;border-radius:99px;font-size:.86rem}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:10px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.card b{font-size:1.1rem}.card .meta{color:#777;font-weight:700;font-size:.85rem}
+.card .preco{color:#1d9e4b;font-weight:900;font-size:1.3rem}.card .de{text-decoration:line-through;color:#999}
+.selo2{background:#c0392b;color:#fff;border-radius:99px;padding:2px 8px;font-size:.68rem;font-weight:900}
+@media(max-width:380px){.posts{grid-template-columns:1fr}}
 @media(min-width:700px){body{background:#e9e0cf}.wrap{max-width:760px;box-shadow:0 0 32px rgba(0,0,0,.18)}}
 </style></head><body><div class="wrap">
-<a class="banner"><img src="banner-servicos-do-bairro.png" alt="Serviços do Bairro — Profissionais e lojas perto de você"></a>
+<a class="banner" href="#" onclick="voltarHome();return false" title="Voltar pra home"><img src="banner-servicos-do-bairro.png" alt="Serviços do Bairro — Profissionais e lojas perto de você"></a>
 <main>
 
 <!-- Patrocinados no topo: carrossel, 1 por vez -->
@@ -74,11 +90,11 @@ footer{text-align:center;color:#8a7d68;font-size:.78rem;padding:14px}
 
 <div class="cep"><input placeholder="Seu CEP"><button>📍 Perto de mim</button></div>
 
-<div class="grid4">
-<button class="big b1"><span class="ico">🛠️</span><b>Profissionais</b><span>perto de você</span></button>
-<button class="big b2"><span class="ico">🏪</span><b>Comércio</b><span>lojas do bairro</span></button>
-<button class="big b3"><span class="ico">🏷️</span><b>Ofertas</b><span>de hoje, 24h</span></button>
-<button class="big b4"><span class="ico">💼</span><b>Vagas</b><span>emprego perto</span></button>
+<div id="tela-home"><div class="grid4">
+<button class="big b1" onclick="abrirAba('profissionais')"><span class="ico">🛠️</span><b>Profissionais</b><span>perto de você</span></button>
+<button class="big b2" onclick="abrirAba('comercio')"><span class="ico">🏪</span><b>Comércio</b><span>lojas do bairro</span></button>
+<button class="big b3" onclick="abrirAba('ofertas-aba')"><span class="ico">🏷️</span><b>Ofertas</b><span>de hoje, 24h</span></button>
+<button class="big b4" onclick="abrirAba('vagas')"><span class="ico">💼</span><b>Vagas</b><span>emprego perto</span></button>
 </div>
 
 <h2>🔥 Ofertas de hoje</h2>
@@ -95,7 +111,34 @@ footer{text-align:center;color:#8a7d68;font-size:.78rem;padding:14px}
 <div class="pontos" id="pontosOfertas"></div>
 </section>
 
-<button class="anunciar">📣 Anunciar é grátis!</button>
+<button class="anunciar">📣 Anunciar é grátis!</button></div>
+
+<section class="secao oculto" id="aba-profissionais"><button class="voltar" onclick="voltarHome()">‹ Voltar</button><h2>🛠️ Profissionais</h2><p class="sub">Perto de você, pelo seu CEP</p><div class="posts">
+<div class="post"><div class="serv">Eletricista</div><b>João Silva</b><div class="stars">★★★★★</div><p>Instalações e reparos · Xaxim</p><a class="wa" href="#">💬 WhatsApp</a></div>
+<div class="post"><div class="serv">Encanador</div><b>Maria Souza</b><div class="stars">★★★★★</div><p>Vazamentos e desentupimento</p><a class="wa" href="#">💬 WhatsApp</a></div>
+<div class="post"><div class="serv">Diarista</div><b>Ana Paula</b><div class="stars">★★★★★</div><p>Limpeza residencial · Boqueirão</p><a class="wa" href="#">💬 WhatsApp</a></div>
+<div class="post"><div class="serv">Pintor</div><b>Carlos Lima</b><div class="stars">★★★★★</div><p>Pintura interna e externa</p><a class="wa" href="#">💬 WhatsApp</a></div>
+</div></section>
+
+<section class="secao oculto" id="aba-comercio"><button class="voltar" onclick="voltarHome()">‹ Voltar</button><h2>🏪 Comércio do bairro</h2><p class="sub">Lojas perto de você</p>
+<div class="card"><b>🥩 Açougue do Bairro</b><div class="meta">Açougue · 800m · Xaxim</div><p>Carnes frescas todo dia</p><a class="wa" href="#">💬 WhatsApp</a></div>
+<div class="card"><b>🧱 Construção &amp; Cia</b><div class="meta">Material de construção · 1,2km</div><p>Entrega rápida no bairro</p><a class="wa" href="#">💬 WhatsApp</a></div>
+<div class="card"><b>🥖 Padaria Pão Dourado</b><div class="meta">Padaria · 450m</div><p>Pão quentinho de manhã e à tarde</p><a class="wa" href="#">💬 WhatsApp</a></div>
+<div class="card"><b>🐶 Pet do Bairro</b><div class="meta">Pet shop · 1,5km</div><p>Ração, banho e tosa</p><a class="wa" href="#">💬 WhatsApp</a></div>
+</section>
+
+<section class="secao oculto" id="aba-ofertas-aba"><button class="voltar" onclick="voltarHome()">‹ Voltar</button><h2>🏷️ Ofertas de hoje</h2><p class="sub">Valem 24h — aproveita!</p>
+<div class="card"><span class="selo2">⏰ acaba em 5h</span><br><b>🥩 Patinho kg</b><p><span class="de">R$ 42,90</span> <span class="preco">R$ 32,90</span></p><div class="meta">Açougue do Bairro · 800m</div><p></p><a class="wa" href="#">💬 Pedir no WhatsApp</a></div>
+<div class="card"><span class="selo2">⏰ acaba em 9h</span><br><b>🧱 Cimento 50kg</b><p><span class="de">R$ 39,90</span> <span class="preco">R$ 34,90</span></p><div class="meta">Construção &amp; Cia · 1,2km</div><p></p><a class="wa" href="#">💬 Pedir no WhatsApp</a></div>
+<div class="card"><span class="selo2">⏰ acaba em 3h</span><br><b>🥖 Pão francês kg</b><p><span class="de">R$ 18,90</span> <span class="preco">R$ 13,90</span></p><div class="meta">Padaria Pão Dourado · 450m</div><p></p><a class="wa" href="#">💬 Pedir no WhatsApp</a></div>
+<div class="card"><span class="selo2">⏰ acaba em 12h</span><br><b>🐶 Ração 10kg</b><p><span class="de">R$ 119,90</span> <span class="preco">R$ 94,90</span></p><div class="meta">Pet do Bairro · 1,5km</div><p></p><a class="wa" href="#">💬 Pedir no WhatsApp</a></div>
+</section>
+
+<section class="secao oculto" id="aba-vagas"><button class="voltar" onclick="voltarHome()">‹ Voltar</button><h2>💼 Vagas no bairro</h2><p class="sub">Emprego perto de casa</p>
+<div class="card"><b>Atendente de padaria</b><div class="meta">Padaria Pão Dourado · 450m</div><p>Período da manhã, com experiência</p><a class="wa" href="#">💬 WhatsApp</a></div>
+<div class="card"><b>Entregador</b><div class="meta">Construção &amp; Cia · 1,2km</div><p>CNH B, entregas no bairro</p><a class="wa" href="#">💬 WhatsApp</a></div>
+<div class="card"><b>Banho e tosa</b><div class="meta">Pet do Bairro · 1,5km</div><p>Meio período, segunda a sábado</p><a class="wa" href="#">💬 WhatsApp</a></div>
+</section>
 </main>
 <footer>© Serviços do Bairro · Curitiba, Paraná<br>prévia — dados de exemplo</footer>
 </div>
@@ -116,6 +159,12 @@ caixa.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouc
 if(Math.abs(dx)>40){ir(atual+(dx<0?1:-1));reiniciar()}x0=null},{passive:true});
 ir(0);reiniciar();
 }
+
+function abrirAba(nome){document.getElementById('tela-home').classList.add('oculto');
+document.querySelectorAll('.secao').forEach(x=>x.classList.add('oculto'));
+document.getElementById('aba-'+nome).classList.remove('oculto');window.scrollTo({top:0,behavior:'smooth'})}
+function voltarHome(){document.querySelectorAll('.secao').forEach(x=>x.classList.add('oculto'));
+document.getElementById('tela-home').classList.remove('oculto');window.scrollTo({top:0,behavior:'smooth'})}
 carrossel('patro','trilho','ant','prox','pontos',4000);
 carrossel('ofertas','trilhoOfertas','antOfertas','proxOfertas','pontosOfertas',4500);
 </script></body></html>
