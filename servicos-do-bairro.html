@@ -357,6 +357,10 @@
         font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
         padding: 3px 9px; border-radius: 3px; margin-bottom: 6px;
       }
+      .novo-tag { display:inline-block; background:#dbe7f3; color:#173f63; border-radius:999px; padding:4px 10px; font-weight:800; }
+      .aceite-legal { display:flex !important; gap:10px; align-items:flex-start; font-weight:400 !important; line-height:1.4; }
+      .aceite-legal input { width:22px !important; height:22px; flex:0 0 auto; margin-top:1px !important; }
+      footer a { color:inherit; font-weight:700; }
       .aval-linha { display: flex; align-items: center; gap: 7px; margin: 0 0 8px; font-size: .88rem; font-weight: 600; color: rgba(43,38,32,.78); }
       .anon-nota { margin: 0 0 10px; font-size: .8rem; line-height: 1.35; color: rgba(43,38,32,.62); }
       .estrelas { color: #c07f06; font-size: 1.5rem; letter-spacing: 1px; line-height: 1; white-space: nowrap; }
@@ -592,7 +596,7 @@
         </ol>
       </section>
 
-      <footer><p style="margin:0 0 14px"><a href="https://wa.me/554132465900?text=Ol%C3%A1!%20Vim%20pelo%20portal%20Servi%C3%A7os%20do%20Bairro%20e%20quero%20falar%20com%20a%20administra%C3%A7%C3%A3o." target="_blank" rel="noopener" style="display:inline-block;padding:.55rem 1.1rem;border-radius:999px;background:#25D366;color:#fff;font-weight:700;text-decoration:none">Falar com a administração</a></p>© 2026 Serviços do Bairro — Todos os direitos reservados.<br><span style="font-size:.85em;opacity:.85">É proibida a reprodução ou cópia deste portal, do seu nome, layout e conteúdo, sem autorização prévia.<br>Curitiba, Paraná</span></footer>
+      <footer><p style="margin:0 0 14px"><a href="https://wa.me/554132465900?text=Ol%C3%A1!%20Vim%20pelo%20portal%20Servi%C3%A7os%20do%20Bairro%20e%20quero%20falar%20com%20a%20administra%C3%A7%C3%A3o." target="_blank" rel="noopener" style="display:inline-block;padding:.55rem 1.1rem;border-radius:999px;background:#25D366;color:#fff;font-weight:700;text-decoration:none">Falar com a administração</a></p><p><a href="servicos-do-bairro-termos.html">Termos de Uso</a> · <a href="servicos-do-bairro-privacidade.html">Política de Privacidade</a> · <a href="servicos-do-bairro-patrocinador.html">Regras do Patrocinador</a></p><p><a href="https://wa.me/554132465900?text=Ol%C3%A1!%20Quero%20corrigir%20ou%20excluir%20meus%20dados%20do%20portal%20Servi%C3%A7os%20do%20Bairro." target="_blank" rel="noopener">Corrigir ou excluir meus dados</a> · <a href="https://wa.me/554132465900?text=Ol%C3%A1!%20Quero%20denunciar%20um%20an%C3%BAncio%20ou%20avalia%C3%A7%C3%A3o%20do%20portal%20Servi%C3%A7os%20do%20Bairro." target="_blank" rel="noopener">Denunciar anúncio/avaliação</a></p>© 2026 Serviços do Bairro — Todos os direitos reservados.<br><span style="font-size:.85em;opacity:.85">MERCADO MUSICAL INSTRUMENTOS MUSICAIS LTDA · CNPJ 35.078.460/0001-17<br>Shopping Boulevard, Loja 2006, BR-116 Linha Verde, 16303, Xaxim, Curitiba/PR, CEP 81690-300<br>WhatsApp da administração: (41) 3246-5900<br>É proibida a reprodução ou cópia deste portal, do seu nome, layout e conteúdo, sem autorização prévia.</span></footer>
     </div>
 
     <!-- Formulário de anúncio -->
@@ -621,6 +625,14 @@
             <textarea name="desc" maxlength="110" spellcheck="true" lang="pt-BR" placeholder="Ex.: Pintura de casas e apartamentos, orçamento sem compromisso."></textarea>
             <span class="dica">Escreveu alguma palavra errada? O corretor sublinha em vermelho — é só tocar na palavra sublinhada para ver a correção.</span>
           </label>
+          <label>PIN para confirmar avaliações (opcional)
+            <input name="pinAvaliacao" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8" placeholder="4 a 8 números — guarde bem" />
+            <span class="dica">Só você usa esse PIN para confirmar que um cliente contratou você. Não compartilhe.</span>
+          </label>
+          <label style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true">Site
+            <input name="website" type="text" tabindex="-1" autocomplete="off" />
+          </label>
+          <label class="aceite-legal"><input name="aceiteTermos" type="checkbox" required /> <span>Li e aceito os <a href="servicos-do-bairro-termos.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="servicos-do-bairro-privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
           <p class="aviso-aprovacao">Sem espera: seu anúncio entra no quadro <strong>na hora</strong>. Só não vale palavrão ou palavra obscena — o formulário bloqueia automaticamente e avisa qual palavra não pode.</p>
           <p class="dica">Listagem grátis para todos — o único espaço pago do portal é o banner no topo.</p>
           <p class="erro-form" id="erro-form" role="alert"></p>
@@ -654,6 +666,10 @@
           <label>Seu WhatsApp
             <input name="whats" type="tel" required placeholder="Ex.: (41) 99999-0000" autocomplete="tel" />
           </label>
+          <label style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true">Site
+            <input name="website" type="text" tabindex="-1" autocomplete="off" />
+          </label>
+          <label class="aceite-legal"><input name="aceiteTermos" type="checkbox" required /> <span>Li e aceito os <a href="servicos-do-bairro-termos.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="servicos-do-bairro-privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
           <p class="erro-form" id="erro-id" role="alert"></p>
           <div class="acoes">
             <button class="btn btn-enviar" type="submit">Continuar para avaliar</button>
@@ -685,6 +701,9 @@
         <button class="btn-fechar-x" type="button" id="fechar-modal-confirmar" aria-label="Fechar">×</button>
         <h2 id="confirmar-titulo">Confirmar avaliação</h2>
         <p class="sub" id="confirmar-texto">Carregando o pedido de confirmação…</p>
+        <label id="confirmar-pin-campo">Seu PIN de confirmação
+          <input id="confirmar-pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" placeholder="PIN que você cadastrou" />
+        </label>
         <p class="erro-form" id="erro-confirmar" role="alert"></p>
         <div class="acoes" id="confirmar-acoes" style="display:none">
           <button class="btn btn-enviar" type="button" id="confirmar-sim">Sim, confirmo</button>
@@ -701,13 +720,32 @@
 
       /* Rastreamento de cliques (fire-and-forget): registra 1 clique no backend
          e segue a vida — sem esperar resposta e sem mostrar erro nenhum. */
+      var formIniciadoEm = Date.now();
+      var VERSAO_TERMOS = "1.0";
+      var VERSAO_PRIVACIDADE = "1.0";
+      function aceiteLegal() { return { aceiteTermos: true, versaoTermos: VERSAO_TERMOS, versaoPrivacidade: VERSAO_PRIVACIDADE }; }
+      function visitanteId() {
+        try {
+          var id = localStorage.getItem("sb-visitante");
+          if (!id) {
+            id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() :
+              "v" + Date.now().toString(36) + Math.random().toString(36).slice(2);
+            localStorage.setItem("sb-visitante", id);
+          }
+          return id;
+        } catch (e) { return ""; }
+      }
+      function urlHttpsSegura(url) {
+        var u = String(url || "").trim();
+        return /^https:\/\/[^\s]+$/i.test(u) ? u : "";
+      }
       function registrarClique(tipo, identificador) {
         if (!BACKEND_URL) return;
         try {
           fetch(BACKEND_URL, {
             method: "POST",
             headers: { "Content-Type": "text/plain" },
-            body: JSON.stringify({ action: "clique", tipo: tipo, identificador: identificador })
+            body: JSON.stringify({ action: "clique", tipo: tipo, identificador: identificador, visitanteId: visitanteId() })
           }).catch(function () {});
         } catch (e) {}
       }
@@ -764,11 +802,8 @@
       var identidade = null;
       var pendenteAvalChave = null;
 
-      /* Média exibida com "empurrão" inicial (Diego, 2026-12-11): todo
-         profissional começa com 5 estrelas, como se já tivesse 5 avaliações
-         de 5. As avaliações reais vão puxando a média aos poucos: uma
-         avaliação de 1 estrela leva para 4,3, não despenca de uma vez. */
-      function mediaAval(p) { return (25 + (p.s || 0)) / (5 + (p.n || 0)); }
+      /* Média real: sem avaliação, sem nota e sem estrelas fingidas. */
+      function mediaAval(p) { return p.n > 0 ? (p.s || 0) / p.n : null; }
       function estrelasHTML(m) {
         var cheias = Math.round(m);
         var h = '<span class="estrelas" aria-hidden="true">';
@@ -1007,12 +1042,14 @@
           elTrilha.appendChild(slide);
         }
         lista.forEach(function (p, i) {
-          var temBanner = !!(p.banner && String(p.banner).trim());
-          var temLink = !!(p.link && String(p.link).trim());
+          var bannerSeguro = urlHttpsSegura(typeof urlBanner === "function" ? urlBanner(p.banner) : p.banner);
+          var temBanner = !!bannerSeguro;
+          var linkSeguro = urlHttpsSegura(p.link);
+          var temLink = !!linkSeguro;
           var card;
           if (temLink) {
             card = document.createElement("a");
-            card.href = p.link;
+            card.href = linkSeguro;
             card.target = "_blank";
             card.rel = "noopener";
             card.addEventListener("click", function () {
@@ -1024,8 +1061,9 @@
           if (temBanner) {
             card.className = "patroc-card banner";
             var img = document.createElement("img");
-            img.src = p.banner;
+            img.src = bannerSeguro;
             img.alt = p.empresa || "Patrocinador do bairro";
+            var tagPatroc = document.createElement("span"); tagPatroc.className = "patroc-tag"; tagPatroc.textContent = "PATROCINADO"; card.appendChild(tagPatroc);
             card.appendChild(img);
           } else {
             card.className = "patroc-card";
@@ -1084,7 +1122,7 @@
         fetch(BACKEND_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain" },
-          body: JSON.stringify({ action: "solicitarAvaliacao", profissionalWhats: chave, clienteNome: identidade.nome, clienteWhats: identidade.whats, portalUrl: portalUrlBase() })
+          body: JSON.stringify(Object.assign({ action: "solicitarAvaliacao", profissionalWhats: chave, clienteNome: identidade.nome, clienteWhats: identidade.whats, website: identidade.website || "", formStartedAt: identidade.formStartedAt || formIniciadoEm }, aceiteLegal()))
         }).then(function (r) { return r.json(); })
           .then(function (d) {
             avaliacaoEmAndamento[chave] = false;
@@ -1093,7 +1131,7 @@
               return;
             }
             if (d && d.ok && d.link) {
-              pedidosConfirmacao[chave] = { token: d.token, link: d.link, nome: d.profissionalNome };
+              pedidosConfirmacao[chave] = { link: d.link, nome: d.profissionalNome, pinConfigurado: !!d.pinConfigurado };
               abrirModalAguardar(chave, d);
               return;
             }
@@ -1117,7 +1155,7 @@
       var aguardarEnviarWa = document.getElementById("aguardar-enviar-wa");
       function abrirModalAguardar(chave, d) {
         aguardarAlvo = chave;
-        aguardarTexto.textContent = "Pedimos a confirmação a " + (d.profissionalNome || "o profissional") + ". Assim que ele confirmar no WhatsApp, você poderá avaliar aqui.";
+        aguardarTexto.textContent = d.pinConfigurado ? "Envie o link ao profissional. Ele confirma com o PIN dele e você poderá avaliar aqui." : "Pedido registrado. A administração vai conferir com o profissional antes de liberar sua avaliação.";
         aguardarLink.value = d.link || "";
         aguardarEnviarWa.innerHTML = iconeWhats() + " Enviar ao profissional no WhatsApp";
         fundoAguardar.classList.add("aberto");
@@ -1166,6 +1204,8 @@
       var confirmarSim = document.getElementById("confirmar-sim");
       var confirmarNao = document.getElementById("confirmar-nao");
       var erroConfirmar = document.getElementById("erro-confirmar");
+      var confirmarPin = document.getElementById("confirmar-pin");
+      var confirmarPinCampo = document.getElementById("confirmar-pin-campo");
       var confirmarToken = null;
       function fecharModalConfirmar() {
         fundoConfirmar.classList.remove("aberto");
@@ -1175,18 +1215,25 @@
       fundoConfirmar.addEventListener("click", function (e) { if (e.target === fundoConfirmar) fecharModalConfirmar(); });
       confirmarSim.addEventListener("click", function () {
         if (!confirmarToken || confirmarSim.disabled) return;
+        if (!confirmarPin.value.trim()) {
+          erroConfirmar.textContent = "Digite seu PIN de confirmação.";
+          erroConfirmar.classList.add("visivel");
+          confirmarPin.focus();
+          return;
+        }
         confirmarSim.disabled = true;
         confirmarSim.textContent = "Confirmando…";
         fetch(BACKEND_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain" },
-          body: JSON.stringify({ action: "confirmarAvaliacao", token: confirmarToken })
+          body: JSON.stringify({ action: "confirmarAvaliacao", token: confirmarToken, pin: confirmarPin.value.trim() })
         }).then(function (r) { return r.json(); })
           .then(function (d) {
             confirmarSim.disabled = false;
             confirmarSim.textContent = "Sim, confirmo";
             if (d && d.ok) {
               confirmarAcoes.style.display = "none";
+              confirmarPinCampo.style.display = "none";
               confirmarTexto.textContent = "Obrigado! " + (d.clienteNome || "O cliente") + " já pode avaliar você no portal.";
               mostrarToast("Confirmação registrada. Obrigado!");
             } else {
@@ -1213,14 +1260,22 @@
         confirmarToken = token;
         fundoConfirmar.classList.add("aberto");
         document.body.style.overflow = "hidden";
-        fetch(BACKEND_URL + "?action=buscarPedido&token=" + encodeURIComponent(token))
+        fetch(BACKEND_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({ action: "buscarPedido", token: token })
+        })
           .then(function (r) { return r.json(); })
           .then(function (d) {
             if (d && d.ok) {
               if (d.status === "Aprovado") {
-                confirmarTexto.textContent = "Você já confirmou " + (d.clienteNome || "esse cliente") + " — ele já pode avaliar você no portal.";
+                confirmarPinCampo.style.display = "none";
+                confirmarTexto.textContent = "Você já confirmou esse cliente — ele já pode avaliar você no portal.";
+              } else if (!d.pinConfigurado) {
+                confirmarPinCampo.style.display = "none";
+                confirmarTexto.textContent = "Seu PIN de confirmação ainda não foi configurado. Fale com a administração do portal para aprovar manualmente.";
               } else {
-                confirmarTexto.textContent = (d.clienteNome || "Um cliente") + " quer te avaliar no Serviços do Bairro. Você confirma que ele contratou você?";
+                confirmarTexto.textContent = (d.clienteNome || "Um cliente") + " quer te avaliar no Serviços do Bairro. Se ele contratou você, digite seu PIN e confirme.";
                 confirmarAcoes.style.display = "";
               }
             } else {
@@ -1238,7 +1293,7 @@
         note.className = "postit";
         note.style.background = CORES[idx % CORES.length];
         var m = mediaAval(p);
-        var avalHTML = estrelasHTML(p.n > 0 ? m : 5);
+        var avalHTML = p.n > 0 ? estrelasHTML(m) + "<span>" + m.toFixed(1).replace(".", ",") + " · " + p.n + (p.n === 1 ? " avaliação" : " avaliações") + "</span>" : '<span class="novo-tag">Novo no portal</span>';
         note.innerHTML =
           (opcoes.destaque ? '<span class="destaque-tag">★ Melhor avaliado</span>' : "") +
           '<p class="servico"></p><h3></h3>' +
@@ -1282,7 +1337,7 @@
                   fetch(BACKEND_URL, {
                     method: "POST",
                     headers: { "Content-Type": "text/plain" },
-                    body: JSON.stringify({ action: "avaliar", profissionalWhats: chave, avaliadorNome: identidade.nome, avaliadorWhats: identidade.whats, estrelas: valor })
+                    body: JSON.stringify(Object.assign({ action: "avaliar", profissionalWhats: chave, avaliadorNome: identidade.nome, avaliadorWhats: identidade.whats, estrelas: valor, website: identidade.website || "", formStartedAt: identidade.formStartedAt || formIniciadoEm }, aceiteLegal()))
                   }).then(function (r) { return r.json(); })
                     .then(function (d) {
                       picker.dataset.enviando = "";
@@ -1490,11 +1545,15 @@
             var da = distCep(a), db = distCep(b);
             if (da !== db) return da < db ? -1 : 1;
             var mpa = mediaAval(a), mpb = mediaAval(b);
+            if (mpa === null && mpb !== null) return 1;
+            if (mpb === null && mpa !== null) return -1;
             if (mpb !== mpa) return mpb - mpa;
             return a.nome.localeCompare(b.nome, "pt-BR");
           }
           if (estado.ordenar === "nome") return a.nome.localeCompare(b.nome, "pt-BR");
           var ma = mediaAval(a), mb = mediaAval(b);
+          if (ma === null && mb !== null) return 1;
+          if (mb === null && ma !== null) return -1;
           if (mb !== ma) return mb - ma;
           if (b.n !== a.n) return b.n - a.n;
           return a.nome.localeCompare(b.nome, "pt-BR");
@@ -1630,12 +1689,18 @@
           erroId.classList.add("visivel");
           return;
         }
+        if (!formId.elements.aceiteTermos.checked) {
+          erroId.textContent = "Para avaliar, aceite os Termos de Uso e a Política de Privacidade.";
+          erroId.classList.add("visivel");
+          formId.elements.aceiteTermos.focus();
+          return;
+        }
         if (whats.length < 10 || whats.length > 13) {
           erroId.textContent = "Digite um WhatsApp válido, com DDD. Ex.: (41) 99999-0000.";
           erroId.classList.add("visivel");
           return;
         }
-        identidade = { nome: nome, whats: whats };
+        identidade = { nome: nome, whats: whats, website: (dados.get("website") || "").toString(), formStartedAt: formIniciadoEm };
         var alvo = pendenteAvalChave;
         fecharModalId();
         mostrarToast("Olá, " + nome.split(" ")[0] + "! Vou pedir a confirmação do profissional para liberar a sua avaliação.");
@@ -1673,6 +1738,8 @@
         var whatsDigitos = (dados.get("whats") || "").toString().replace(/\D/g, "");
         if ((whatsDigitos.length === 12 || whatsDigitos.length === 13) && whatsDigitos.slice(0, 2) === "55") whatsDigitos = whatsDigitos.slice(2);
         var descDigitada = (dados.get("desc") || "").toString().trim();
+        var pinAvaliacao = (dados.get("pinAvaliacao") || "").toString().trim();
+        var website = (dados.get("website") || "").toString();
 
         function erroCampo(campo, msg) {
           campo.classList.add("campo-invalido");
@@ -1688,6 +1755,11 @@
         }
         if (cepDigitos.length !== 8) {
           erroCampo(form.elements.cep, "Informe um CEP válido, com 8 números. Ex.: 81480-000.");
+          return;
+        }
+        if (!form.elements.aceiteTermos.checked) { erroCampo(form.elements.aceiteTermos, "Para publicar, aceite os Termos de Uso e a Política de Privacidade."); return; }
+        if (pinAvaliacao && !/^\d{4,8}$/.test(pinAvaliacao)) {
+          erroCampo(form.elements.pinAvaliacao, "O PIN precisa ter de 4 a 8 números.");
           return;
         }
 
@@ -1716,7 +1788,7 @@
         fetch(BACKEND_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain" },
-          body: JSON.stringify({ action: "cadastrar", nome: nome, servico: servico, bairro: bairro, cep: cepDigitos, whats: whatsDigitos, desc: desc })
+          body: JSON.stringify(Object.assign({ action: "cadastrar", nome: nome, servico: servico, bairro: bairro, cep: cepDigitos, whats: whatsDigitos, desc: desc, pinAvaliacao: pinAvaliacao, website: website, formStartedAt: formIniciadoEm }, aceiteLegal()))
         }).then(function (r) { return r.json(); })
           .then(function (d) {
             btnEnviar.disabled = false;
