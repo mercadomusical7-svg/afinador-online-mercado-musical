@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Cifra Agora — Mockup</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+      * { box-sizing: border-box; }
+      :root{
+        --bg:#f4f1ea; --panel:#fffdf8; --ink:#1c1710; --muted:#6f6455;
+        --line:#e2d9c8; --accent:#e4571d; --accent-ink:#fff; --accent-soft:#fdeadd;
+        --sheet:#fffdf8; --sheet-ink:#241c12; --chord:#c2410c;
+        --shadow:0 14px 34px rgba(60,38,10,.13);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#14110d; --panel:#1f1a14; --ink:#f3ead9; --muted:#b3a58d;
+          --line:#38301f; --accent:#ff7a33; --accent-ink:#1c1005; --accent-soft:#3a2413;
+          --sheet:#f7efdd; --sheet-ink:#241c12; --chord:#c2410c;
+          --shadow:0 14px 34px rgba(0,0,0,.45);
+        }
+      }
+      html{scroll-behavior:smooth}
+      @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .spin{animation:none} }
+      body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+      .wrap{max-width:760px;margin:0 auto;padding:28px 16px 40px}
+
+      /* ---------- entrada: só colar e tocar ---------- */
+      h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(2.4rem,8vw,3.6rem);line-height:1;margin:0;letter-spacing:-.01em}
+      h1 .agora{color:var(--accent)}
+      .sub{font-size:1.08rem;color:var(--muted);margin:8px 0 20px}
+      .paste{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:var(--shadow)}
+      .row{display:flex;gap:10px}
+      .row input{flex:1;min-width:0;font:inherit;font-size:1.05rem;padding:14px 16px;border-radius:13px;border:2px solid var(--line);background:var(--bg);color:var(--ink);outline:none}
+      .row input:focus{border-color:var(--accent)}
+      .go{flex:none;font:inherit;font-weight:800;font-size:1.05rem;border:0;border-radius:13px;padding:14px 22px;background:var(--accent);color:var(--accent-ink);cursor:pointer;min-height:52px}
+      .go:active{transform:translateY(1px)}
+      .go[disabled]{opacity:.65;cursor:wait}
+      .examples{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+      .examples span{font-size:.9rem;font-weight:700;color:var(--muted)}
+      .chip{font:inherit;font-weight:700;font-size:.92rem;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:9px 15px;cursor:pointer;min-height:40px}
+      .chip:hover,.chip.on{border-color:var(--accent);background:var(--accent-soft)}
+
+      /* ---------- cifra ---------- */
+      .result{margin-top:26px}
+      .toolbar{position:sticky;top:8px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px 10px;box-shadow:var(--shadow)}
+      .transpose{display:flex;align-items:center;gap:8px}
+      .tbtn{font:inherit;font-weight:800;font-size:1.15rem;line-height:1;width:46px;height:46px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;cursor:pointer}
+      .tbtn:active{background:var(--accent-soft);border-color:var(--accent)}
+      .tom{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1.15rem;min-width:64px;text-align:center}
+      .tom small{display:block;font-family:"Public Sans",sans-serif;font-weight:600;font-size:.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+      .wa{font-weight:800;font-size:.95rem;text-decoration:none;background:#1faa55;color:#fff;border-radius:12px;padding:13px 16px;min-height:46px;display:inline-flex;align-items:center;justify-content:center}
+      @media (max-width:520px){ .go{padding:14px 16px} }
+
+      /* ---------- compartilhar: cifra + link no WhatsApp ---------- */
+      .share{background:var(--panel);border:1px solid var(--line);border-radius:20px;margin-top:14px;padding:20px 22px;box-shadow:var(--shadow)}
+      @media (max-width:520px){ .share{padding:18px 16px} }
+      .share h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.35rem;margin:0 0 6px}
+      .share p{color:var(--muted);margin:0 0 14px;line-height:1.5}
+      .share .linkline{font-size:.92rem;font-weight:600;margin:0 0 12px;word-break:break-all}
+      .share .linkline .none{color:var(--muted);font-weight:500}
+      .share-preview{font-family:"IBM Plex Mono",monospace;font-size:.88rem;line-height:1.55;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;white-space:pre-wrap;word-break:break-word;margin:0 0 14px}
+      .share .wa{width:100%;font-size:1.05rem;padding:16px;min-height:54px;border-radius:14px}
+
+      .sheet{background:var(--sheet);color:var(--sheet-ink);border-radius:20px;margin-top:14px;padding:24px 22px 16px;box-shadow:var(--shadow)}
+      @media (max-width:520px){ .sheet{padding:20px 16px 12px} }
+      .song-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+      .song-head h2{font-family:"Bricolage Grotesque",sans-serif;font-size:1.85rem;margin:0;line-height:1.05}
+      .song-head .artist{color:#7a6a4f;font-weight:600}
+      .meta{color:#7a6a4f;font-size:.92rem;font-weight:600;margin-top:6px}
+      .meta .est{color:var(--chord)}
+
+      /* ---------- dicionário de acordes, dentro da cifra ---------- */
+      .dict{display:flex;gap:16px;align-items:center;background:#f3e8cf;border-radius:16px;padding:14px 16px;margin:16px 0 4px}
+      .dict .drawing{text-align:center;flex:none;min-width:88px}
+      .dict .drawing .name{font-family:"IBM Plex Mono",monospace;font-weight:700;color:var(--chord);font-size:1.25rem;line-height:1.1}
+      .dict .drawing .fingering{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:#7a6a4f;margin-top:2px}
+      .dict .side{min-width:0}
+      .dict .label{font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:#8a764f;margin-bottom:9px}
+      .dict .chords{display:flex;flex-wrap:wrap;gap:7px}
+      .dchip{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:.95rem;border:1.5px solid #d8c9a8;background:#fffdf8;color:var(--chord);border-radius:10px;padding:8px 12px;cursor:pointer;min-height:40px}
+      .dchip.on{background:var(--chord);border-color:var(--chord);color:#fff}
+      .dict .hint{font-size:.85rem;color:#7a6a4f;margin-top:9px}
+
+      .section{margin:20px 0 4px;font-weight:800;font-size:.82rem;letter-spacing:.07em;text-transform:uppercase;color:#8a764f}
+      .line{font-family:"IBM Plex Mono",monospace;font-size:1.02rem;line-height:1.55;margin:0 0 14px;white-space:pre-wrap;word-break:break-word}
+      .line .c{font:inherit;color:var(--chord);font-weight:700;background:none;border:0;padding:0 1px;margin:0 -1px;cursor:pointer;border-radius:5px;min-height:0}
+      .line .c:hover,.line .c:focus-visible{background:#f3e8cf;outline:none}
+      .line .c.sel{background:var(--chord);color:#fff}
+
+      .loja{margin-top:24px;text-align:center;color:var(--muted);font-size:.9rem;line-height:1.55}
+      .loja b{color:var(--ink)}
+      .loja a{color:var(--accent);font-weight:700;text-decoration:none}
+      .mocknote{margin-top:6px;font-size:.78rem;color:var(--muted);text-align:center}
+      .spin{display:inline-block;width:16px;height:16px;border-radius:50%;border:3px solid rgba(255,255,255,.45);border-top-color:#fff;animation:sp .7s linear infinite;vertical-align:-3px;margin-right:8px}
+      @keyframes sp{to{transform:rotate(360deg)}}
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>Cifra <span class="agora">Agora</span></h1>
+      <p class="sub">Cola o link da música e gera a cifra na hora.</p>
+
+      <form class="paste" id="pasteForm">
+        <div class="row">
+          <input id="link" type="text" autocomplete="off" aria-label="Link ou nome da música"
+                 placeholder="Link do YouTube/Spotify ou nome da música" />
+          <button class="go" id="goBtn" type="submit">Gerar cifra</button>
+        </div>
+      </form>
+
+      <div class="examples">
+        <span>Testa com:</span>
+        <span id="chips" style="display:contents"></span>
+      </div>
+
+      <section class="result" id="result" aria-live="polite">
+        <div class="toolbar" role="toolbar" aria-label="Tom da cifra">
+          <div class="transpose">
+            <button class="tbtn" id="down" type="button" aria-label="Descer meio tom">−</button>
+            <div class="tom"><small>Tom</small><span id="tomAtual">E</span></div>
+            <button class="tbtn" id="up" type="button" aria-label="Subir meio tom">+</button>
+          </div>
+          <a class="wa" id="waSave" href="#" target="_blank" rel="noopener">Compartilhar</a>
+        </div>
+
+        <article class="sheet" id="sheet">
+          <div class="song-head">
+            <h2 id="songTitle"></h2>
+            <span class="artist" id="songArtist"></span>
+          </div>
+          <div class="meta" id="meta"></div>
+
+          <div class="dict" aria-label="Dicionário de acordes">
+            <div class="drawing">
+              <div class="name" id="dictName">E</div>
+              <div id="dictDrawing"></div>
+              <div class="fingering" id="dictFingering"></div>
+            </div>
+            <div class="side">
+              <div class="label">Acordes desta música</div>
+              <div class="chords" id="dictChords"></div>
+              <div class="hint">Toca num acorde — aqui ou na cifra — pra ver o desenho.</div>
+            </div>
+          </div>
+
+          <div id="cifra"></div>
+        </article>
+
+        <div class="share" aria-label="Compartilhar no WhatsApp">
+          <h3>Compartilhar no WhatsApp</h3>
+          <p>Manda a cifra no tom que está na tela, junto com o link da música que você colou.</p>
+          <p class="linkline" id="shareLink"></p>
+          <div class="share-preview" id="sharePreview" aria-label="Prévia da mensagem"></div>
+          <a class="wa" id="waShare" href="#" target="_blank" rel="noopener">Compartilhar cifra + link</a>
+        </div>
+      </section>
+
+      <p class="loja"><b>Loja Mercado Musical Curitiba</b> · Shopping Boulevard, Loja 2006 — Xaxim<br />
+        Seg a sáb, 11h às 21h · Dom, 14h às 18h · <a href="https://wa.me/554132465900?text=Oi!%20Vim%20pelo%20Cifra%20Agora%20do%20portal" target="_blank" rel="noopener">(41) 3246-5900</a></p>
+      <p class="mocknote">Mockup para avaliação — as cifras são exemplos de como a tela ficaria.</p>
+    </main>
+
+    <script>
+      var SONGS = [
+        {
+          id:"evidencias", title:"Evidências", artist:"Chitãozinho & Xororó", key:"E", bpm:72, capo:2, capoPlay:"D",
+          match:["evidencia","chitao","xororo"],
+          parts:[
+            ["Intro","E  A  E  B7"],
+            ["Verso","E                 A\nQuando eu digo que deixei de te amar…\nE                    B7\nÉ porque eu te amo…"],
+            ["Pré-refrão","C#m               A\nE nessa loucura de dizer que não te quero…\nE                    B7\nVou negando as aparências…"],
+            ["Refrão","E                    A\nEvidências do amor…\nE                    B7          E\nNão dá pra viver sem você…"]
+          ]
+        },
+        {
+          id:"tempo", title:"Tempo Perdido", artist:"Legião Urbana", key:"G", bpm:118, capo:0, capoPlay:"G",
+          match:["tempo perdido","legiao","renato russo"],
+          parts:[
+            ["Intro","G  D  Em  C"],
+            ["Verso","G                    D\nTodos os dias quando acordo…\nEm                   C\nNão tenho mais o tempo que passou…"],
+            ["Refrão","G                    D\nMas tenho muito tempo…\nEm                   C\nTemos todo o tempo do mundo…"]
+          ]
+        },
+        {
+          id:"trem", title:"Trem Bala", artist:"Ana Vilela", key:"G", bpm:92, capo:0, capoPlay:"G",
+          match:["trem bala","ana vilela"],
+          parts:[
+            ["Intro","G  D  Em  C"],
+            ["Verso","G                    D\nNão é sobre ter todas as pessoas do mundo pra si…\nEm                   C\nÉ sobre saber que em algum lugar alguém zela por ti…"],
+            ["Refrão","G                    D\nSegura teu filho no colo…\nEm                   C\nSorria e abrace seus pais enquanto estão aqui…"]
+          ]
+        }
+      ];
+
+      var NOTES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+      var FLAT = {Db:"C#",Eb:"D#",Gb:"F#",Ab:"G#",Bb:"A#"};
+      var state = { song: SONGS[0], shift: 0, estimated: false, selected: "E", sourceLink: "" };
+
+      function norm(s){ return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+      function shiftNote(n, semis){
+        var base = FLAT[n] || n;
+        var i = NOTES.indexOf(base);
+        if(i < 0) return n;
+        return NOTES[(i + semis % 12 + 12) % 12];
+      }
+      function transposeChord(ch, semis){
+        var m = ch.match(/^([A-G](?:#|b)?)([^\/]*)(\/([A-G](?:#|b)?))?$/);
+        if(!m) return ch;
+        var out = shiftNote(m[1], semis) + (m[2] || "");
+        if(m[4]) out += "/" + shiftNote(m[4], semis);
+        return out;
+      }
+      var CHORD_RE = /\b([A-G](?:#|b)?(?:m|maj|min|dim|aug|sus|add)?[0-9]*(?:M|maj7|7M)?(?:\([0-9#b]+\))?(?:\/[A-G](?:#|b)?)?)\b/g;
+      function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+      function renderLine(line){
+        return esc(line).replace(CHORD_RE, function(ch){
+          var t = transposeChord(ch, state.shift);
+          return '<button type="button" class="c' + (t === state.selected ? " sel" : "") +
+                 '" data-chord="' + t + '" aria-label="Ver desenho do acorde ' + t + '">' + t + '</button>';
+        });
+      }
+      function chordsUsed(){
+        var seen = {}, list = [];
+        state.song.parts.forEach(function(p){
+          (p[1].match(CHORD_RE) || []).forEach(function(ch){
+            var t = transposeChord(ch, state.shift);
+            if(!seen[t]){ seen[t] = 1; list.push(t); }
+          });
+        });
+        return list;
+      }
+
+      /* ---------- dicionário: desenho de qualquer acorde ----------
+         cordas da 6ª pra 1ª; -1 = não toca, 0 = solta.
+         Posições abertas conhecidas + pestana forma de E ou de A,
+         escolhendo a mais perto da pestana do violão. */
+      var OPEN = {
+        "C":[0,3,2,0,1,0],"D":[-1,-1,0,2,3,2],"E":[0,2,2,1,0,0],"G":[3,2,0,0,0,3],"A":[-1,0,2,2,2,0],
+        "Am":[-1,0,2,2,1,0],"Em":[0,2,2,0,0,0],"Dm":[-1,-1,0,2,3,1],
+        "B7":[-1,2,1,2,0,2],"A7":[-1,0,2,0,2,0],"E7":[0,2,0,1,0,0],"D7":[-1,-1,0,2,1,2],"G7":[3,2,0,0,0,1]
+      };
+      var SHAPES = { /* [forma de E, forma de A] em função da casa da tônica */
+        "":     [function(r){return [r,r+2,r+2,r+1,r,r];},      function(r){return [-1,r,r+2,r+2,r+2,r];}],
+        "m":    [function(r){return [r,r+2,r+2,r,r,r];},        function(r){return [-1,r,r+2,r+2,r+1,r];}],
+        "7":    [function(r){return [r,r+2,r,r+1,r,r];},        function(r){return [-1,r,r+2,r,r+2,r];}],
+        "m7":   [function(r){return [r,r+2,r,r,r,r];},          function(r){return [-1,r,r+2,r,r+1,r];}],
+        "maj7": [function(r){return [r,r+2,r+1,r+1,r,r];},      function(r){return [-1,r,r+2,r+1,r+2,r];}],
+        "sus4": [function(r){return [r,r+2,r+2,r+2,r,r];},      function(r){return [-1,r,r+2,r+2,r+3,r];}],
+        "sus2": [function(r){return [r,r+2,r+2,r+4,r,r];},      function(r){return [-1,r,r+2,r+2,r,r];}],
+        "6":    [function(r){return [r,r+2,r+2,r+1,r+2,r];},    function(r){return [-1,r,r+2,r+2,r+2,r+2];}]
+      };
+      function fingering(chord){
+        var base = chord.split("/")[0];
+        if(OPEN[base]) return OPEN[base];
+        var m = base.match(/^([A-G](?:#|b)?)(.*)$/);
+        if(!m) return null;
+        var suffix = m[2] === "7M" ? "maj7" : m[2];
+        if(!SHAPES[suffix]) suffix = /^m(?!aj)/.test(suffix) ? "m" : "";
+        var idx = NOTES.indexOf(FLAT[m[1]] || m[1]);
+        var eFret = (idx - 4 + 12) % 12;  /* tônica na 6ª corda */
+        var aFret = (idx - 9 + 12) % 12;  /* tônica na 5ª corda */
+        return eFret <= aFret ? SHAPES[suffix][0](eFret) : SHAPES[suffix][1](aFret);
+      }
+      function diagram(chord){
+        var f = fingering(chord);
+        if(!f) return "";
+        var fretted = f.filter(function(x){ return x > 0; });
+        var base = Math.max.apply(null, fretted) <= 4 ? 1 : Math.min.apply(null, fretted);
+        var W=76,H=92,padX=11,padY=18,sw=(W-2*padX)/5,fh=(H-padY-10)/4;
+        var s = '<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Desenho do acorde '+chord+'">';
+        for(var i=0;i<6;i++){
+          var x = padX + i*sw;
+          s += '<line x1="'+x+'" y1="'+padY+'" x2="'+x+'" y2="'+(padY+4*fh)+'" stroke="#b7a37c" stroke-width="1.2"/>';
+          if(f[i] === -1) s += '<text x="'+x+'" y="'+(padY-5)+'" font-size="11" text-anchor="middle" fill="#8a764f">×</text>';
+          if(f[i] === 0) s += '<circle cx="'+x+'" cy="'+(padY-9)+'" r="3.6" fill="none" stroke="#8a764f" stroke-width="1.2"/>';
+        }
+        for(var r=0;r<=4;r++){
+          var y = padY + r*fh;
+          s += '<line x1="'+padX+'" y1="'+y+'" x2="'+(W-padX)+'" y2="'+y+'" stroke="#b7a37c" stroke-width="'+(r===0&&base===1?4:1.2)+'"/>';
+        }
+        if(base > 1) s += '<text x="'+(W-1)+'" y="'+(padY+fh-3)+'" font-size="10" text-anchor="end" fill="#8a764f">'+base+'ª</text>';
+        f.forEach(function(v,i){
+          if(v > 0){
+            s += '<circle cx="'+(padX+i*sw)+'" cy="'+(padY+(v-base)*fh+fh/2)+'" r="6.4" fill="#c2410c"/>';
+          }
+        });
+        return s + "</svg>";
+      }
+
+      var $ = function(id){ return document.getElementById(id); };
+
+      function render(){
+        var song = state.song;
+        var tom = shiftNote(song.key, state.shift);
+        $("tomAtual").textContent = tom;
+        $("songTitle").textContent = song.title;
+        $("songArtist").textContent = song.artist;
+
+        var capoTxt = song.capo > 0
+          ? "Capotraste na casa " + song.capo + " (toca em " + shiftNote(song.capoPlay, state.shift) + ")"
+          : "Sem capotraste";
+        $("meta").innerHTML = "Tom original: " + song.key + " · " + capoTxt + " · " + song.bpm + " bpm" +
+          (state.estimated ? ' · <span class="est">cifra estimada, confere aí</span>' : "");
+
+        /* dicionário */
+        $("dictName").textContent = state.selected;
+        $("dictDrawing").innerHTML = diagram(state.selected);
+        var f = fingering(state.selected);
+        $("dictFingering").textContent = f
+          ? f.map(function(x){ return x < 0 ? "×" : x; }).join(" ") : "";
+        $("dictChords").innerHTML = chordsUsed().map(function(ch){
+          return '<button type="button" class="dchip' + (ch === state.selected ? " on" : "") +
+                 '" data-chord="' + ch + '" aria-pressed="' + (ch === state.selected) + '">' + ch + "</button>";
+        }).join("");
+
+        $("cifra").innerHTML = song.parts.map(function(p){
+          return '<div class="section">' + p[0] + '</div>' +
+            p[1].split("\n\n").map(function(block){
+              return '<p class="line">' + block.split("\n").map(renderLine).join("\n") + '</p>';
+            }).join("");
+        }).join("");
+
+        /* compartilhar: cifra no tom atual + link da música colado */
+        var plain = song.title + " — " + song.artist + "\nTom: " + tom + "\n" +
+          (state.sourceLink ? "Link da música: " + state.sourceLink + "\n" : "") + "\n" +
+          song.parts.map(function(p){
+            return p[0].toUpperCase() + "\n" + p[1].replace(CHORD_RE, function(ch){
+              return transposeChord(ch, state.shift);
+            });
+          }).join("\n\n") + "\n\n— Cifra Agora · Loja Mercado Musical\nGostou? Siga o Instagram @lojamercadomusical";
+        var waHref = "https://wa.me/?text=" + encodeURIComponent(plain);
+        $("waSave").href = waHref;
+        $("waShare").href = waHref;
+        $("shareLink").innerHTML = state.sourceLink
+          ? "Link que vai junto: " + esc(state.sourceLink)
+          : '<span class="none">Sem link por enquanto — cola um link do YouTube ou Spotify lá em cima que ele vai junto na mensagem.</span>';
+        var previewLines = plain.split("\n");
+        $("sharePreview").textContent = previewLines.length > 9
+          ? previewLines.slice(0, 7).join("\n") + "\n… (cifra completa)\n\n" +
+            previewLines.slice(-2).join("\n")
+          : plain;
+
+        document.querySelectorAll(".chip").forEach(function(c){
+          c.classList.toggle("on", c.dataset.id === song.id && !state.estimated);
+        });
+      }
+
+      function deliver(song, estimated){
+        var btn = $("goBtn");
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spin"></span>Buscando…';
+        setTimeout(function(){
+          state.song = song; state.shift = 0; state.estimated = !!estimated;
+          state.selected = chordsUsed()[0];
+          render();
+          btn.disabled = false; btn.textContent = "Gerar cifra";
+          $("result").scrollIntoView({behavior:"smooth", block:"start"});
+        }, 800);
+      }
+
+      $("chips").innerHTML = SONGS.map(function(s){
+        return '<button type="button" class="chip" data-id="'+s.id+'">'+s.title+'</button>';
+      }).join("");
+      document.querySelectorAll(".chip").forEach(function(c){
+        c.addEventListener("click", function(){
+          var song = SONGS.filter(function(s){ return s.id === c.dataset.id; })[0];
+          $("link").value = song.title + " — " + song.artist;
+          state.sourceLink = "";
+          deliver(song, false);
+        });
+      });
+
+      $("pasteForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        var raw = $("link").value.trim();
+        var q = norm(raw);
+        if(!q){ $("link").focus(); return; }
+        var urlMatch = raw.match(/https?:\/\/\S+/i);
+        state.sourceLink = urlMatch ? urlMatch[0] : "";
+        var found = SONGS.filter(function(s){
+          return s.match.some(function(m){ return q.indexOf(m) >= 0; }) || q.indexOf(norm(s.title)) >= 0;
+        })[0];
+        if(found) deliver(found, false);
+        else deliver(SONGS[0], true); /* fora da base: mostra como estimada */
+      });
+
+      function changeShift(delta){
+        state.shift = (state.shift + delta + 12) % 12;
+        state.selected = transposeChord(state.selected, delta);
+        render();
+      }
+      $("up").addEventListener("click", function(){ changeShift(1); });
+      $("down").addEventListener("click", function(){ changeShift(-1); });
+
+      /* tocar num acorde, na cifra ou no dicionário, mostra o desenho */
+      document.addEventListener("click", function(e){
+        var b = e.target.closest("[data-chord]");
+        if(!b) return;
+        state.selected = b.dataset.chord;
+        render();
+      });
+
+      render();
+    </script>
+  </body>
+</html>
