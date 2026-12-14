@@ -48,6 +48,27 @@
       .chip{font:inherit;font-weight:700;font-size:.92rem;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:9px 15px;cursor:pointer;min-height:40px}
       .chip:hover,.chip.on{border-color:var(--accent);background:var(--accent-soft)}
 
+      /* ---------- abas: Cifra Agora | Cifras Fáceis ---------- */
+      [hidden]{display:none!important}
+      .tabs{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px;margin:0 0 16px;box-shadow:var(--shadow)}
+      .tab{flex:1;font:inherit;font-weight:800;font-size:1rem;border:0;border-radius:11px;padding:13px 10px;background:transparent;color:var(--muted);cursor:pointer;min-height:50px}
+      .tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+      .tab:not([aria-selected="true"]):hover{color:var(--ink);background:var(--accent-soft)}
+
+      /* ---------- cifras fáceis ---------- */
+      .easy-search{width:100%;font:inherit;font-size:1.02rem;padding:14px 16px;border-radius:13px;border:2px solid var(--line);background:var(--panel);color:var(--ink);outline:none;box-shadow:var(--shadow)}
+      .easy-search:focus{border-color:var(--accent)}
+      .easy-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+      @media (max-width:560px){ .easy-list{grid-template-columns:1fr} }
+      .easy-card{text-align:left;font:inherit;background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;color:var(--ink)}
+      .easy-card:hover,.easy-card.on{border-color:var(--accent);background:var(--accent-soft)}
+      .easy-card .t{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.18rem;line-height:1.15}
+      .easy-card .a{color:var(--muted);font-weight:600;font-size:.92rem;margin-top:2px}
+      .easy-card .chords{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+      .easy-card .ch{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:.88rem;color:var(--chord);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 9px}
+      .easy-card .meta2{color:var(--muted);font-size:.88rem;font-weight:700;margin-top:11px}
+      .easy-empty{color:var(--muted);font-weight:600;text-align:center;padding:22px 10px 8px}
+
       /* ---------- cifra ---------- */
       .result{margin-top:26px}
       .toolbar{position:sticky;top:8px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px 10px;box-shadow:var(--shadow)}
@@ -106,19 +127,34 @@
   <body>
     <main class="wrap">
       <h1>Cifra <span class="agora">Agora</span></h1>
-      <p class="sub">Cola o link da música e gera a cifra na hora.</p>
+      <p class="sub" id="sub">Cola o link da música e gera a cifra na hora.</p>
 
-      <form class="paste" id="pasteForm">
-        <div class="row">
-          <input id="link" type="text" autocomplete="off" aria-label="Link ou nome da música"
-                 placeholder="Link do YouTube/Spotify ou nome da música" />
-          <button class="go" id="goBtn" type="submit">Gerar cifra</button>
+      <div class="tabs" role="tablist" aria-label="Cifra Agora ou Cifras Fáceis">
+        <button class="tab" id="tabAgora" type="button" role="tab" aria-selected="true" aria-controls="panelAgora">Cifra Agora</button>
+        <button class="tab" id="tabFaceis" type="button" role="tab" aria-selected="false" aria-controls="panelFaceis">Cifras Fáceis</button>
+      </div>
+
+      <div id="panelAgora" role="tabpanel" aria-labelledby="tabAgora">
+        <form class="paste" id="pasteForm">
+          <div class="row">
+            <input id="link" type="text" autocomplete="off" aria-label="Link ou nome da música"
+                   placeholder="Link do YouTube/Spotify ou nome da música" />
+            <button class="go" id="goBtn" type="submit">Gerar cifra</button>
+          </div>
+        </form>
+
+        <div class="examples">
+          <span>Testa com:</span>
+          <span id="chips" style="display:contents"></span>
         </div>
-      </form>
+      </div>
 
-      <div class="examples">
-        <span>Testa com:</span>
-        <span id="chips" style="display:contents"></span>
+      <div id="panelFaceis" role="tabpanel" aria-labelledby="tabFaceis" hidden>
+        <input class="easy-search" id="easySearch" type="search" autocomplete="off"
+               aria-label="Buscar nas cifras fáceis"
+               placeholder="Buscar música ou artista" />
+        <div class="easy-list" id="easyList"></div>
+        <p class="easy-empty" id="easyEmpty" hidden>Nenhuma cifra fácil com esse nome — tenta outro.</p>
       </div>
 
       <section class="result" id="result" aria-live="polite">
@@ -196,6 +232,48 @@
             ["Intro","G  D  Em  C"],
             ["Verso","G                    D\nNão é sobre ter todas as pessoas do mundo pra si…\nEm                   C\nÉ sobre saber que em algum lugar alguém zela por ti…"],
             ["Refrão","G                    D\nSegura teu filho no colo…\nEm                   C\nSorria e abrace seus pais enquanto estão aqui…"]
+          ]
+        }
+      ];
+
+      /* aba Cifras Fáceis: poucos acordes, todos abertos, sem pestana */
+      var EASY = [
+        SONGS[1], /* Tempo Perdido */
+        SONGS[2], /* Trem Bala */
+        {
+          id:"asa", title:"Asa Branca", artist:"Luiz Gonzaga", key:"G", bpm:116, capo:0, capoPlay:"G",
+          match:["asa branca","luiz gonzaga"],
+          parts:[
+            ["Intro","G  C  D7  G"],
+            ["Verso","G                    C\nQuando olhei a terra ardendo…\nD7                   G\nQual fogueira de São João…"],
+            ["Refrão","G                    C\nEu perguntei a Deus do céu, ai…\nD7                   G\nPor que tamanha judiação…"]
+          ]
+        },
+        {
+          id:"lovemedo", title:"Love Me Do", artist:"The Beatles", key:"G", bpm:148, capo:0, capoPlay:"G",
+          match:["love me do","beatles"],
+          parts:[
+            ["Intro","G  C  G  C"],
+            ["Verso","G                    C\nLove, love me do…\nG                    C\nYou know I love you…"],
+            ["Ponte","D                    G\nSomeone to love…\nD                    G\nSomebody new…"]
+          ]
+        },
+        {
+          id:"knockin", title:"Knockin' on Heaven's Door", artist:"Bob Dylan", key:"G", bpm:68, capo:0, capoPlay:"G",
+          match:["knockin","heaven","bob dylan"],
+          parts:[
+            ["Intro","G  D  Am  Am\nG  D  C  C"],
+            ["Verso","G                    D            Am\nMama, take this badge off of me…\nG                    D            C\nI can't use it anymore…"],
+            ["Refrão","G                    D            Am\nKnock, knock, knockin' on heaven's door…"]
+          ]
+        },
+        {
+          id:"perfect", title:"Perfect", artist:"Ed Sheeran", key:"G#", bpm:95, capo:1, capoPlay:"G",
+          match:["perfect","ed sheeran"],
+          parts:[
+            ["Intro","G  Em  C  D"],
+            ["Verso","G                    Em\nI found a love for me…\nC                    D\nDarling, just dive right in…"],
+            ["Refrão","G                    Em\nBaby, I'm dancing in the dark…\nC                    D\nWith you between my arms…"]
           ]
         }
       ];
@@ -361,6 +439,7 @@
           state.song = song; state.shift = 0; state.estimated = !!estimated;
           state.selected = chordsUsed()[0];
           render();
+          renderEasy();
           btn.disabled = false; btn.textContent = "Gerar cifra";
           $("result").scrollIntoView({behavior:"smooth", block:"start"});
         }, 800);
@@ -408,7 +487,62 @@
         render();
       });
 
+      /* ---------- abas + cifras fáceis ---------- */
+      function chordsOf(song){
+        var seen = {}, list = [];
+        song.parts.forEach(function(p){
+          (p[1].match(CHORD_RE) || []).forEach(function(ch){
+            if(!seen[ch]){ seen[ch] = 1; list.push(ch); }
+          });
+        });
+        return list;
+      }
+      function renderEasy(){
+        var q = norm($("easySearch").value.trim());
+        var found = EASY.filter(function(s){
+          return !q || norm(s.title + " " + s.artist).indexOf(q) >= 0;
+        });
+        $("easyList").innerHTML = found.map(function(s){
+          var chs = chordsOf(s);
+          var semPestana = chs.every(function(ch){ return !!OPEN[ch.split("/")[0]]; });
+          return '<button type="button" class="easy-card' + (state.song.id === s.id ? " on" : "") +
+            '" data-easy="' + s.id + '" aria-label="Abrir a cifra de ' + esc(s.title) + '">' +
+            '<div class="t">' + esc(s.title) + '</div>' +
+            '<div class="a">' + esc(s.artist) + '</div>' +
+            '<div class="chords">' + chs.map(function(ch){
+              return '<span class="ch">' + ch + '</span>';
+            }).join("") + '</div>' +
+            '<div class="meta2">' + chs.length + ' acordes' +
+            (semPestana ? ' · sem pestana' : '') + ' · tocar agora →</div></button>';
+        }).join("");
+        $("easyEmpty").hidden = found.length > 0;
+      }
+      $("easySearch").addEventListener("input", renderEasy);
+      $("easyList").addEventListener("click", function(e){
+        var card = e.target.closest("[data-easy]");
+        if(!card) return;
+        var song = EASY.filter(function(s){ return s.id === card.dataset.easy; })[0];
+        $("link").value = song.title + " — " + song.artist;
+        state.sourceLink = "";
+        deliver(song, false);
+        renderEasy();
+      });
+
+      function showTab(faceis){
+        $("tabAgora").setAttribute("aria-selected", String(!faceis));
+        $("tabFaceis").setAttribute("aria-selected", String(faceis));
+        $("panelAgora").hidden = faceis;
+        $("panelFaceis").hidden = !faceis;
+        $("sub").textContent = faceis
+          ? "Músicas com poucos acordes, sem pestana, pra tocar hoje."
+          : "Cola o link da música e gera a cifra na hora.";
+        if(faceis) renderEasy();
+      }
+      $("tabAgora").addEventListener("click", function(){ showTab(false); });
+      $("tabFaceis").addEventListener("click", function(){ showTab(true); });
+
       render();
+      renderEasy();
     </script>
   </body>
 </html>
