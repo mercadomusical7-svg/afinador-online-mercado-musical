@@ -530,6 +530,10 @@
       }
       .cep-status.show{display:block; padding-bottom:10px}
       .cep-status.erro{color:#B3261E}
+      @media (min-width:760px){
+        #posts{grid-template-columns:repeat(3, minmax(0,1fr)); gap:18px 16px}
+        .post{padding:15px 14px 12px}
+      }
       @media (max-width:559px){
         .filters-bar{
           flex-direction:column;
@@ -587,7 +591,7 @@
       .approval-note strong{font-weight:800; color:#171207}
       /* ---------- Feed / quadro de cortiça ---------- */
       .feed{
-        max-width:680px;
+        max-width:1240px;
         margin:0 auto;
         padding:12px 16px 48px;
       }
@@ -602,7 +606,7 @@
         background-size:24px 24px, 31px 31px;
         background-position:0 0, 9px 13px;
         box-shadow:inset 0 2px 16px rgba(59,38,14,.22), inset 0 0 0 2px rgba(0,0,0,.06), var(--shadow);
-        padding:28px 18px 24px;
+        padding:24px 14px 20px;
         display:flex;
         flex-direction:column;
         gap:22px;
@@ -650,10 +654,10 @@
       }
       #posts{
         display:grid;
-        grid-template-columns:repeat(auto-fill, minmax(228px, 1fr));
-        gap:24px 20px;
+        grid-template-columns:repeat(auto-fill, minmax(158px, 1fr));
+        gap:18px 14px;
         align-items:stretch;
-        grid-auto-rows:1fr;
+        grid-auto-rows:auto;
       }
       .board .empty{
         background:rgba(255,253,244,.55);
@@ -671,7 +675,7 @@
         color:var(--ink);
         border:none;
         border-radius:3px;
-        padding:22px 18px 18px;
+        padding:16px 12px 12px;
         box-shadow:0 10px 18px rgba(59,38,14,.35);
         transition:transform .18s ease, box-shadow .18s ease;
       }
@@ -683,17 +687,17 @@
       .post::before{
         content:"";
         position:absolute;
-        top:-11px;
+        top:-8px;
         left:50%;
-        width:92px;
-        height:24px;
+        width:58px;
+        height:17px;
         transform:translateX(-50%) rotate(-2deg);
         background:linear-gradient(180deg, rgba(255,250,205,.9), rgba(243,233,175,.78));
         box-shadow:0 1px 2px rgba(59,38,14,.25);
       }
       .post-cta{
         position:relative;
-        min-height:170px;
+        min-height:132px;
         height:100%;
         border:2.5px dashed rgba(43,30,12,.5);
         background:rgba(255,253,244,.45);
@@ -735,8 +739,8 @@
       }
       .avatar{
         flex:none;
-        width:52px;
-        height:52px;
+        width:36px;
+        height:36px;
         border-radius:50%;
         background:#FFFDF4;
         color:#241A0E;
@@ -744,7 +748,7 @@
         display:flex;
         align-items:center;
         justify-content:center;
-        font-size:1.35rem;
+        font-size:1rem;
         font-weight:900;
       }
       .post-id{flex:1; min-width:0}
@@ -756,7 +760,7 @@
       }
       .post-name{
         font-weight:800;
-        font-size:1rem;
+        font-size:.86rem;
         line-height:1.2;
       }
       .badge-novo{
@@ -771,14 +775,14 @@
         padding:3px 8px;
       }
       .post-date{
-        font-size:.82rem;
+        font-size:.72rem;
         color:var(--ink-soft);
         font-weight:600;
         margin-top:2px;
       }
       .post-looking{
-        margin:14px 0 0;
-        font-size:1.28rem;
+        margin:9px 0 0;
+        font-size:.98rem;
         font-weight:900;
         letter-spacing:-.01em;
         line-height:1.15;
@@ -788,22 +792,22 @@
         flex-wrap:wrap;
       }
       .badge-inst{
-        font-size:.78rem;
+        font-size:.68rem;
         font-weight:800;
         background:#241A0E;
         color:var(--yellow);
         border-radius:999px;
-        padding:5px 12px;
+        padding:3px 8px;
         letter-spacing:.01em;
         white-space:nowrap;
       }
       .post-local{
-        margin-top:8px;
+        margin-top:5px;
         display:flex;
         align-items:center;
         gap:6px;
         flex-wrap:wrap;
-        font-size:.88rem;
+        font-size:.76rem;
         font-weight:700;
         color:var(--ink-soft);
       }
@@ -819,14 +823,14 @@
         white-space:nowrap;
       }
       .post-desc{
-        margin:8px 0 0;
+        margin:5px 0 0;
         font-family:"Archivo", system-ui, sans-serif;
-        font-size:1rem;
+        font-size:.84rem;
         font-weight:500;
-        line-height:1.5;
+        line-height:1.35;
         color:var(--ink);
         display:-webkit-box;
-        -webkit-line-clamp:4;
+        -webkit-line-clamp:2;
         -webkit-box-orient:vertical;
         overflow:hidden;
       }
@@ -848,22 +852,22 @@
       .detalhe-meta{font-weight:700; color:var(--muted); margin-top:6px}
       .post-actions{
         display:flex;
-        gap:10px;
+        gap:7px;
         margin-top:auto;
-        padding-top:16px;
+        padding-top:10px;
         flex-wrap:wrap;
       }
       .btn-contact{
-        flex:1 1 150px;
+        flex:1 1 104px;
         display:inline-flex;
         align-items:center;
         justify-content:center;
         gap:8px;
-        min-height:48px;
-        padding:11px 16px;
+        min-height:38px;
+        padding:8px 10px;
         border-radius:12px;
         font-weight:800;
-        font-size:.95rem;
+        font-size:.82rem;
         text-decoration:none;
         border:2px solid transparent;
         cursor:pointer;
@@ -884,6 +888,11 @@
         line-height:1.5;
       }
       .empty.show{display:block}
+      @media (max-width:559px){
+        #posts{grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px 10px}
+        .board{border-width:8px; padding:20px 10px 16px}
+        .feed{padding:10px 8px 40px}
+      }
       .foot-note{
         max-width:680px;
         margin:0 auto;
@@ -1017,6 +1026,10 @@
       @media (prefers-color-scheme: dark){
         .form-block-note{background:#3A3312; border-color:#8A7414; color:#F3E3A1}
       }
+      .aceite{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;line-height:1.5;font-weight:600;cursor:pointer}
+      .aceite input{width:20px;height:20px;flex:none;margin-top:2px}
+      .links-legais{font-size:.82rem;margin:-6px 0 0 30px;line-height:1.5}
+      .links-legais a{color:inherit;font-weight:800}
       .btn-postar{
         background:var(--yellow);
         color:#111;
@@ -1055,18 +1068,6 @@
   <body>
 
     <header class="topbar">
-      <div class="menu-bar">
-        <div class="menu-inner">
-          <a class="menu-brand" href="https://www.lojamercadomusical.com.br" target="_blank" rel="noopener" title="Voltar para o site da Loja Mercado Musical">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
-            Mercado Musical
-          </a>
-          <button class="btn-config" id="openConfig" type="button">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            Configuração
-          </button>
-        </div>
-      </div>
       <div class="mini-note left" aria-hidden="true">tô sem banda — procuro uma pra tocar rock!</div>
       <div class="mini-note right" aria-hidden="true">dou aulas de violão em Curitiba</div>
       <div class="topbar-inner">
@@ -1134,7 +1135,7 @@
       </article>
     </section>
 
-    <p class="foot-note">Mural da Loja Mercado Musical — Curitiba.<br><a href="https://wa.me/554132465900?text=Oi!%20Quero%20apagar%20ou%20editar%20meu%20an%C3%BAncio%20no%20Mural%20Musical." target="_blank" rel="noopener" style="font-size:0.72rem;color:#8a8a8a;text-decoration:underline">Precisa apagar ou editar seu anúncio? Chama a loja no WhatsApp</a></p>
+    <p class="foot-note">Mural da Loja Mercado Musical — Curitiba.<br><a href="https://wa.me/554132465900?text=Oi!%20Quero%20apagar%20ou%20editar%20meu%20an%C3%BAncio%20no%20Mural%20Musical." target="_blank" rel="noopener" style="font-size:0.72rem;color:#8a8a8a;text-decoration:underline">Precisa apagar ou editar seu anúncio? Chama a loja no WhatsApp (41) 3246-5900</a><br><a href="https://wa.me/554132465900?text=Oi!%20Quero%20denunciar%20um%20an%C3%BAncio%20no%20Mural%20Musical." target="_blank" rel="noopener" style="font-size:0.72rem;color:#8a8a8a;text-decoration:underline">Denunciar um anúncio</a> · <a href="https://www.lojamercadomusical.com.br/termos-de-uso/" target="_blank" rel="noopener" style="font-size:0.72rem;color:#8a8a8a;text-decoration:underline">Termos de Uso</a> · <a href="https://www.lojamercadomusical.com.br/politica-de-privacidade" target="_blank" rel="noopener" style="font-size:0.72rem;color:#8a8a8a;text-decoration:underline">Política de Privacidade</a></p>
 
     <!-- Formulário -->
     <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
@@ -1183,6 +1184,7 @@
           <div class="field">
             <label for="fWhats">WhatsApp</label>
             <input id="fWhats" type="tel" placeholder="Ex.: (41) 99999-9999" autocomplete="tel" inputmode="tel" maxlength="20" required />
+            <div class="hint">Seu nome, WhatsApp e bairro/cidade ficam <strong>públicos</strong> no anúncio.</div>
           </div>
 
           <div class="field">
@@ -1198,7 +1200,7 @@
           <div class="field">
             <label for="fCep">CEP <span class="opt">(opcional)</span></label>
             <input id="fCep" type="text" placeholder="Ex.: 81730-000" autocomplete="postal-code" inputmode="numeric" maxlength="9" />
-            <div class="hint">Com o CEP, seu anúncio aparece primeiro pra quem buscar perto de você no mural.</div>
+            <div class="hint">Opcional. Guardamos só o começo do CEP (ex.: 81730-000) pra ordenar por proximidade — não precisa ser o CEP exato da sua casa.</div>
           </div>
 
           <div class="field">
@@ -1207,7 +1209,16 @@
             <div class="hint charcount"><span id="charCount">0</span>/140</div>
           </div>
 
+          <label style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true">
+            Site <input id="fWebsite" type="text" tabindex="-1" autocomplete="off" />
+          </label>
           <p class="form-note">Anúncio só em texto, sem foto.</p>
+
+          <label class="aceite" for="fAceite">
+            <input id="fAceite" type="checkbox" required />
+            <span>Li e aceito os Termos de Uso e a Política de Privacidade. Entendo que meu nome, WhatsApp, bairro/cidade e descrição — e o Instagram, se eu preencher — ficarão <strong>públicos</strong> enquanto o anúncio estiver publicado. Confirmo que os dados são meus, não de outra pessoa, e autorizo a publicação.</span>
+          </label>
+          <p class="links-legais"><a href="https://www.lojamercadomusical.com.br/termos-de-uso/" target="_blank" rel="noopener">Termos de Uso</a> · <a href="https://www.lojamercadomusical.com.br/politica-de-privacidade" target="_blank" rel="noopener">Política de Privacidade</a><br>Pra apagar, editar ou denunciar um anúncio, chama a loja no WhatsApp <a href="https://wa.me/554132465900" target="_blank" rel="noopener">(41) 3246-5900</a>.</p>
 
           <p class="form-block-note"><strong>Aviso:</strong> anúncios com palavrões, palavras obscenas ou discurso de ódio são bloqueados automaticamente e não são enviados. Se o texto tiver alguma palavra não permitida, o envio é interrompido e você precisa revisar o que escreveu.</p>
 
@@ -1312,6 +1323,8 @@
       ];
 
       var BACKEND_URL = "https://script.google.com/macros/s/AKfycbwHuIGW9-VnKP0hA1B8UDRFKVl1GOm2ke1k6j8vDZeSuLB_4fTKCptFC2F8SOd1J5unYQ/exec"; // <-- colar URL /exec do Apps Script do mural
+      var formIniciadoEm = Date.now();
+      var ACEITE_VERSAO = "2026-12-12-v1"; // versão do texto de aceite do formulário
       var filtroAtual = "todos";
       var buscaAtual = "";
       // Busca por CEP ("Perto de mim"): quando ativa, ordena por distância.
@@ -1336,7 +1349,7 @@
       function linkWhatsAnuncio(p){
         var texto = "Oi! Vim pelo Mural Musical da Loja Mercado Musical e vi o anúncio de vocês (" +
           rotuloCategoria(p.procura) + " — " + p.instrumento + "). Pode me passar mais informações?";
-        return "https://wa.me/" + p.whats + "?text=" + encodeURIComponent(texto);
+        return "https://wa.me/" + String(p.whats || "").replace(/\D/g, "") + "?text=" + encodeURIComponent(texto);
       }
 
       function inicial(nome){
@@ -1875,6 +1888,7 @@
       var errorBox = document.getElementById("formError");
 
       function abrirForm(){
+        formIniciadoEm = Date.now();
         overlay.classList.add("open");
         document.body.style.overflow = "hidden";
         setTimeout(function(){ document.getElementById("fProcura").focus(); }, 60);
@@ -1921,6 +1935,8 @@
         var cepRaw = document.getElementById("fCep").value.trim();
         var cep8 = cepDigitos(cepRaw);
         var desc = descEl.value.trim();
+        var aceiteEl = document.getElementById("fAceite");
+        var aceite = !!(aceiteEl && aceiteEl.checked);
 
         var whatsDigits = whatsRaw.replace(/\D/g, "");
         if (whatsDigits.length === 10 || whatsDigits.length === 11) whatsDigits = "55" + whatsDigits;
@@ -1942,6 +1958,7 @@
         if (bairro.length < 2) erros.push("coloca seu bairro / cidade");
         if (cepRaw && cep8.length !== 8) erros.push("confere o CEP (8 dígitos) ou deixa em branco");
         if (desc.length < 10) erros.push("escreve uma descrição curtinha (mín. 10 caracteres)");
+        if (!aceite) erros.push("marque o aceite dos Termos de Uso e da Política de Privacidade");
 
         if (erros.length) {
           errorBox.textContent = "Faltou: " + erros.join(", ") + ".";
@@ -1956,7 +1973,10 @@
           fetch(BACKEND_URL, { method: "POST", headers: { "Content-Type": "text/plain" },
             body: JSON.stringify({ acao: editando ? "editar" : "publicar", codigo: editando || "", nome: nome, procura: procura,
               instrumento: instrumento, descricao: desc, whats: whatsDigits,
-              insta: insta, bairro: bairro, cep: cepRaw }) })
+              insta: insta, bairro: bairro, cep: cepRaw,
+              aceite: aceite, aceiteVersao: ACEITE_VERSAO,
+              website: document.getElementById("fWebsite").value,
+              formStartedAt: formIniciadoEm }) })
           .then(function(r){ return r.json(); })
           .then(function(j){
             if (j && j.ok) {
@@ -1965,6 +1985,12 @@
               form.reset(); document.getElementById("charCount").textContent = "0";
               fecharForm(); mostrarToast(j.codigo ? "Anúncio publicado no mural! 🎉" : "Anúncio atualizado! ✅");
               carregarBackend();
+            } else if (j && j.erro === "aceite") {
+              errorBox.textContent = "Marque o aceite dos Termos de Uso e da Política de Privacidade — se já marcou, recarrega a página e tenta de novo.";
+              errorBox.classList.add("show");
+            } else if (j && j.erro === "anti_spam") {
+              errorBox.textContent = "Muitas tentativas em pouco tempo. Aguarde alguns minutos e tenta de novo.";
+              errorBox.classList.add("show");
             } else if (j && j.erro === "ja_publicou") {
               errorBox.textContent = "Esse WhatsApp já tem um anúncio no mural — é um por número. Pra alterar, chama a loja no (41) 3246-5900.";
               errorBox.classList.add("show");
@@ -1990,7 +2016,8 @@
           "WhatsApp: " + whatsRaw + "\n" +
           "Instagram: " + (insta ? "@" + insta : "—") + "\n" +
           "Bairro / cidade: " + bairro + "\n" +
-          "CEP: " + (cep8.length === 8 ? mascaraCep(cep8) : "—");
+          "CEP: " + (cep8.length === 8 ? mascaraCep(cep8) : "—") + "\n" +
+          "Aceite dos Termos/Privacidade: sim (" + ACEITE_VERSAO + ")";
         window.open(
           "https://wa.me/554132465900?text=" + encodeURIComponent(mensagem),
           "_blank",
@@ -2018,9 +2045,9 @@
         configOverlay.classList.remove("open");
         document.body.style.overflow = "";
         configMsg.classList.remove("show");
-        document.getElementById("openConfig").focus();
+        var _oc=document.getElementById("openConfig"); if(_oc) _oc.focus();
       }
-      document.getElementById("openConfig").addEventListener("click", abrirConfig);
+      var _openConfig=document.getElementById("openConfig"); if(_openConfig) _openConfig.addEventListener("click", abrirConfig);
       document.getElementById("closeConfig").addEventListener("click", fecharConfig);
       configOverlay.addEventListener("click", function(e){ if (e.target === configOverlay) fecharConfig(); });
       document.addEventListener("keydown", function(e){
