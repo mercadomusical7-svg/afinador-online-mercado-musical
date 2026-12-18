@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sistema de Contratos — Mercado Musical</title>
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+  
 <style>
   :root { --amarelo: #FED42A; --preto: #1a1a1a; --cinza-fundo: #f2f2f2; --cinza-borda: #d9d9d9; --texto: #222; --muted: #666; }
   * { box-sizing: border-box; }
@@ -388,11 +390,12 @@ function limparVendedor() {
 }
 
 var timerBuscaVendedor = null;
+var seqBuscaVendedor = 0;
 function buscarVendedores(termo) {
   var lista = $('listaVendedores');
-  if (termo.trim().length < 2) { lista.style.display = 'none'; return; }
-  chamarBackend('vendedor', { termo: termo }).then(function (resp) {
-    if (!resp.ok) { lista.innerHTML = '<div class="sem-resultado">Erro ao buscar vendedor.</div>'; lista.style.display = 'block'; return; }
+  if (termo.trim().length < 2 && !/^\d+$/.test(termo.trim())) { lista.style.display = 'none'; return; }
+  var seqBusca = ++seqBuscaVendedor; chamarBackend('vendedor', { termo: termo }).then(function (resp) {
+    if (seqBusca !== seqBuscaVendedor) return; if (!resp.ok) { lista.innerHTML = '<div class="sem-resultado">Erro ao buscar vendedor.</div>'; lista.style.display = 'block'; return; }
     if (!resp.resultados.length) {
       lista.innerHTML = '<div class="sem-resultado">Nenhum vendedor encontrado. Preencha os dados abaixo para cadastrar um novo.</div>';
     } else {
@@ -407,7 +410,7 @@ function buscarVendedores(termo) {
     }
     lista.style.display = 'block';
   }).catch(function () {
-    lista.innerHTML = '<div class="sem-resultado">Não foi possível buscar o vendedor.</div>';
+    if (seqBusca !== seqBuscaVendedor) return; lista.innerHTML = '<div class="sem-resultado">Não foi possível buscar o vendedor.</div>';
     lista.style.display = 'block';
   });
 }
