@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contrato — Mercado Musical</title>
+<link rel="preconnect" href="https://script.google.com" crossorigin>
 <style>
   :root { --amarelo: #FED42A; --preto: #1a1a1a; --cinza-fundo: #f2f2f2; --cinza-borda: #d9d9d9; --texto: #222; --muted: #666; }
   * { box-sizing: border-box; }
@@ -197,7 +198,7 @@ function mostrarErro(msg) {
 // Proteção: o link tem um código único por contrato. Sem o código certo,
 // nem trocando o número no endereço dá para abrir outro contrato.
 // A página é só leitura — não tem como editar, alterar ou apagar nada.
-function carregarContrato(tentativa) { chamarBackend('contrato', { numero: NUMERO, token: TOKEN }).then(function (resp) { if (resp.ok && resp.contrato) mostrar(resp.contrato); else mostrarErro(resp.erro || 'Contrato não encontrado.'); }).catch(function () { if (tentativa < 3) setTimeout(function () { carregarContrato(tentativa + 1); }, 3000); else mostrarErro('Não consegui carregar o contrato agora. Tente de novo em alguns instantes.'); }); } if (!NUMERO || !TOKEN) {
+function carregarContrato(tentativa) { chamarBackend('contrato', { numero: NUMERO, token: TOKEN }).then(function (resp) { if (resp.ok && resp.contrato) mostrar(resp.contrato); else mostrarErro(resp.erro || 'Contrato não encontrado.'); }).catch(function () { if (tentativa < 2) setTimeout(function () { carregarContrato(tentativa + 1); }, 5000); else mostrarErro('Não consegui carregar o contrato agora. Tente de novo em alguns instantes.'); }); } if (!NUMERO || !TOKEN) {
   mostrarErro('Link incompleto. Abra o link enviado pela loja.');
 } else {
   carregarContrato(0); /* trecho antigo: chamarBackend('contrato', { numero: NUMERO, token: TOKEN }).then(function (resp) {
