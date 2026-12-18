@@ -307,11 +307,11 @@ function chamarBackend(action, params) {
   params.action = action;
   if (state.mock) return Promise.resolve(mockBackend_(action, params));
   if (!CONFIG.API_URL) return Promise.reject(new Error('Backend não configurado. Cole a URL do Web App em CONFIG.API_URL.'));
-  // Tempo máximo de 90 s por chamada: sem isso, se o servidor travar, o
+  // Tempo máximo de 120 s por chamada: sem isso, se o servidor travar, o
   // botão fica em "Gerando..." para sempre sem nenhuma mensagem.
   var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
   var timer = null;
-  if (ctrl) timer = setTimeout(function () { ctrl.abort(); }, 90000);
+  if (ctrl) timer = setTimeout(function () { ctrl.abort(); }, 120000);
   var opcoes = {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -319,7 +319,7 @@ function chamarBackend(action, params) {
   };
   if (ctrl) opcoes.signal = ctrl.signal;
   return fetch(CONFIG.API_URL, opcoes).then(function (r) { return r.json(); }).catch(function (err) {
-    if (err && err.name === 'AbortError') throw new Error('O servidor demorou demais para responder. Tente de novo.');
+    if (err && err.name === 'AbortError') { var e = new Error('O servidor demorou demais para responder. Pode ter salvado — clique em Gerar de novo que não duplica.'); e.timeout = true; throw e; }
     throw err;
   }).finally(function () { if (timer) clearTimeout(timer); });
 }
@@ -336,7 +336,7 @@ function mockBackend_(action, p) {
   if (action === 'cep') return { ok: true, rua: 'Rodovia BR-116', bairro: 'Xaxim', cidade: 'Curitiba', estado: 'PR' };
   if (action === 'cadastrarVendedor') return { ok: true, id: '251' };
   if (action === 'cadastrarProduto') return { ok: true, id: '294' };
-  if (action === 'criarContrato') return { ok: true, numero: '125', produtoId: '294', vendedor: 'Marcos Silva' };
+  if (action === 'criarContrato' || action === 'criarContratoCompleto') return { ok: true, numero: '125', produtoId: '294', vendedor: 'Marcos Silva' };
   if (action === 'listarContratos') return { ok: true, resultados: MOCK.contratos.slice(0, p.limite || 5) };
   return { ok: false, erro: 'Ação desconhecida no mock: ' + action };
 }
@@ -537,7 +537,7 @@ function executarBusca() {
 }
 
 
-function gerarContrato() {
+var chaveContratoAtual = ''; function novaChaveContrato_() { return 'c-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10) + '-' + Math.random().toString(36).slice(2, 6); } function chamarCriarCompleto_(payload, tentOcupado, tentTimeout, btn) { return chamarBackend('criarContratoCompleto', payload).then(function (resp) { if (resp && resp.ocupado && tentOcupado < 3) { btn.textContent = 'Confirmando se salvou...'; return new Promise(function (resolve) { setTimeout(resolve, 4000); }).then(function () { return chamarCriarCompleto_(payload, tentOcupado + 1, tentTimeout, btn); }); } return resp; }).catch(function (err) { if (err && err.timeout && tentTimeout < 2) { btn.textContent = 'Confirmando se salvou...'; return new Promise(function (resolve) { setTimeout(resolve, 3000); }).then(function () { return chamarCriarCompleto_(payload, tentOcupado, tentTimeout + 1, btn); }); } throw err; }); } function gerarContrato() {
   mostrarErro(''); mostrarOk('');
   var f = lerFormulario();
   var val = validarContrato(f);
@@ -592,12 +592,12 @@ function gerarContrato() {
     return;
   }
 
-  var fluxo = Promise.resolve();
-  // Vendedor novo (nome digitado, sem seleção): cadastra antes do contrato.
+  if (!chaveContratoAtual) chaveContratoAtual = novaChaveContrato_(); var payload = montarPayloadContrato(lerFormulario()); payload.chave = chaveContratoAtual; var fluxo = Promise.resolve();
+  // Vendedor novo (nome digitado, sem seleção): vai no payload e cadastra junto, numa chamada só.
   if (!state.vendedorId) {
     fluxo = fluxo.then(function () {
       var end = state.endereco || {};
-      return chamarBackend('cadastrarVendedor', {
+      payload.vendedor = {
         nome: $('vendNome').value.trim(),
         rg: '',
         cpf: $('vendCpf').value,
@@ -609,7 +609,7 @@ function gerarContrato() {
         rua: end.rua || '',
         bairro: end.bairro || '',
         cidade: end.cidade || '',
-        estado: end.estado || ''
+        estado: end.estado || '' }; /* Cadastro do vendedor novo vai junto no criarContratoCompleto; trecho antigo desativado:
       });
     }).then(function (resp) {
       // CPF já cadastrado (ex.: tentativa anterior criou o vendedor mas a
@@ -621,14 +621,14 @@ function gerarContrato() {
       }
       if (!resp.ok) throw new Error(resp.erro || 'Não foi possível cadastrar o vendedor.');
       state.vendedorId = resp.id;
-      $('vendStatus').textContent = 'Novo vendedor cadastrado (id ' + resp.id + ').';
+      $('vendStatus').textContent = 'Novo vendedor cadastrado (id ' + resp.id + ').'; */
     });
   }
   fluxo.then(function () {
-    return chamarBackend('criarContrato', montarPayloadContrato(lerFormulario()));
+    return chamarCriarCompleto_(payload, 0, 0, btn);
   }).then(function (resp) {
     if (!resp.ok) throw new Error(resp.erro || 'Não foi possível gerar o contrato.');
-    mostrarOk('Contrato nº ' + resp.numero + ' gerado com sucesso!');
+    chaveContratoAtual = ''; mostrarOk('Contrato nº ' + resp.numero + ' gerado com sucesso!');
     mostrarZapContrato(resp.numero, resp.token);
     // Limpa o produto para o próximo contrato; mantém o vendedor.
     $('prodNome').value = ''; $('prodMarca').value = ''; $('prodCor').value = ''; $('prodAcessorios').value = '';
