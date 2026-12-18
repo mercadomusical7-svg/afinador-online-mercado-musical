@@ -95,16 +95,16 @@ function esc(s) {
 function moeda(v) {
   return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 }
-function chamarBackend(action, p) {
+function chamarBackend(action, p) { var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null; var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 120000) : null;
   p = p || {};
   p.action = action;
   if (state.mock) return Promise.resolve(mockBackend_(action, p));
   if (!CONFIG.API_URL) return Promise.reject(new Error('Backend não configurado.'));
-  return fetch(CONFIG.API_URL, {
+  return fetch(CONFIG.API_URL, { signal: ctrl ? ctrl.signal : undefined,
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify(p)
-  }).then(function (r) { return r.json(); });
+  }).then(function (r) { if (timer) clearTimeout(timer); return r.json(); }).catch(function (err) { if (timer) clearTimeout(timer); if (err && err.name === 'AbortError') { var e = new Error('timeout'); e.timeout = true; throw e; } throw err; });
 }
 function mockBackend_(action, p) {
   if (action === 'contrato') {
@@ -197,14 +197,14 @@ function mostrarErro(msg) {
 // Proteção: o link tem um código único por contrato. Sem o código certo,
 // nem trocando o número no endereço dá para abrir outro contrato.
 // A página é só leitura — não tem como editar, alterar ou apagar nada.
-if (!NUMERO || !TOKEN) {
+function carregarContrato(tentativa) { chamarBackend('contrato', { numero: NUMERO, token: TOKEN }).then(function (resp) { if (resp.ok && resp.contrato) mostrar(resp.contrato); else mostrarErro(resp.erro || 'Contrato não encontrado.'); }).catch(function () { if (tentativa < 3) setTimeout(function () { carregarContrato(tentativa + 1); }, 3000); else mostrarErro('Não consegui carregar o contrato agora. Tente de novo em alguns instantes.'); }); } if (!NUMERO || !TOKEN) {
   mostrarErro('Link incompleto. Abra o link enviado pela loja.');
 } else {
-  chamarBackend('contrato', { numero: NUMERO, token: TOKEN }).then(function (resp) {
+  carregarContrato(0); /* trecho antigo: chamarBackend('contrato', { numero: NUMERO, token: TOKEN }).then(function (resp) {
     if (resp.ok && resp.contrato) mostrar(resp.contrato);
     else mostrarErro(resp.erro || 'Contrato não encontrado.');
   }).catch(function () {
-    mostrarErro('Não consegui carregar o contrato agora. Tente de novo em alguns instantes.');
+    mostrarErro('Não consegui carregar o contrato agora. Tente de novo em alguns instantes.'); */ (function () {
   });
 }
 </script>
