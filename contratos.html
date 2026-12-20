@@ -248,7 +248,7 @@ function mostrarZapContrato(numero, token) {
   var valorTxt = valor > 0 ? valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : '';
   var link = 'https://mercadomusical7-svg.github.io/afinador-online-mercado-musical/contrato.html?n=' + encodeURIComponent(numero) + (token ? '&t=' + encodeURIComponent(token) : '');
   var msg = 'Olá, ' + nome + '! Aqui é da Mercado Musical. Seu contrato nº ' + numero + ' foi gerado: ' + $('prodNome').value.trim() + (valorTxt ? ' — ' + valorTxt : '') + ' (' + $('contratoTipo').value + '). Veja o contrato aqui: ' + link + ' Qualquer dúvida, chama a gente aqui. Obrigado!';
-  var url = 'https://web.whatsapp.com/send?phone=' + fone + '&text=' + encodeURIComponent(msg);
+  var url = 'https://wa.me/' + fone + '?text=' + encodeURIComponent(msg);
   zap.innerHTML = '<a class="btn-amarelo" href="' + url + '" target="_blank" rel="noopener">Enviar contrato no WhatsApp</a>';
 }
 /** Monta o payload do contrato a partir dos valores do formulário. */
@@ -428,7 +428,7 @@ function urlZapReenvio_(c) {
   var valorTxt = c.valor > 0 ? Number(c.valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : '';
   var produto = String(c.produto || '').replace(/^\d+ - /, '').replace(/ - Disponível$/, '');
   var msg = 'Olá, ' + nome + '! Aqui é da Mercado Musical. Seu contrato nº ' + c.numero + ' foi gerado: ' + produto + (valorTxt ? ' — ' + valorTxt : '') + ' (' + (c.tipo || '') + '). Veja o contrato aqui: ' + linkContrato_(c.numero, c.token) + ' Qualquer dúvida, chama a gente aqui. Obrigado!';
-  return 'https://web.whatsapp.com/send?phone=' + fone + '&text=' + encodeURIComponent(msg);
+  return 'https://wa.me/' + fone + '?text=' + encodeURIComponent(msg);
 }
 /** Célula com "Ver", "Reenviar" e "Editar" (abre o WhatsApp Web / o formulário). */
 function celulaReenvio_(c) {
