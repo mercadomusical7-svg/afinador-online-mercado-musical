@@ -11,7 +11,7 @@ window.addEventListener('message',function(e){if(e.origin!=='https://www.faceboo
 document.getElementById('btn').onclick=function(){
  FB.login(function(r){document.getElementById('out').textContent=JSON.stringify(r,null,2);},{
   config_id:'3014807795584768',response_type:'code',override_default_response_type:true,
-  extras:{setup:{},featureType:'whatsapp_business_app_onboarding',sessionInfoVersion:'3'}
+  extras:{setup:{},featureType:'whatsapp_business_app_onboarding',sessionInfoVersion:'4'}
  });
 };
 </script></body></html>
