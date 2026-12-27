@@ -1,0 +1,17 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Conectar WhatsApp — Mercado Musical</title></head>
+<body style="font-family:sans-serif;text-align:center;padding:40px">
+<h1>Conectar WhatsApp da Loja Mercado Musical</h1>
+<p>Clique no botão, escolha conectar o aplicativo WhatsApp Business existente e escaneie o QR Code com o celular da loja.</p>
+<button id="btn" style="font-size:20px;padding:16px 32px">Conectar WhatsApp</button>
+<pre id="out"></pre>
+<script async defer crossorigin="anonymous" src="https://connect.facebook.net/pt_BR/sdk.js"></script>
+<script>
+window.fbAsyncInit=function(){FB.init({appId:'101944496188855',autoLogAppEvents:true,xfbml:true,version:'v23.0'});};
+window.addEventListener('message',function(e){if(e.origin!=='https://www.facebook.com')return;try{var d=JSON.parse(e.data);if(d.type==='WA_EMBEDDED_SIGNUP'){document.getElementById('out').textContent=JSON.stringify(d,null,2);}}catch(_){}});
+document.getElementById('btn').onclick=function(){
+ FB.login(function(r){document.getElementById('out').textContent=JSON.stringify(r,null,2);},{
+  config_id:'3014807795584768',response_type:'code',override_default_response_type:true,
+  extras:{setup:{},featureType:'whatsapp_business_app_onboarding',sessionInfoVersion:'3',version:'v3'}
+ });
+};
+</script></body></html>
